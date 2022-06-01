@@ -5,10 +5,6 @@
   <img width="500" src="https://github.com/olutosinbanjo/Hello_World_dpcpp/blob/54a0c12004b84aa333a6537e911d95500aca2c56/images/logo-oneapi-rwd.png" alt="Intel oneAPI logo">
 </p>
 
-# Contents
-**[1.0. What is DPC++ ?](#what-is-dpc++-?)**<br>
-**[1.1. Features of DPC++ ](#features-of-dpc++)**<br>
-**[1.2. Some Domain Specific Applications of DPC++](#some-dpmain_specific-applications-of-dpc++)**<br>
 
 # 1.0. What is DPC++ ?
 
