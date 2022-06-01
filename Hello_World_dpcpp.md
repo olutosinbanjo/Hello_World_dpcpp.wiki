@@ -321,7 +321,7 @@ From the image shown above,
     
     That is, the string value is printed with respect to the index of the thread and not with respect to the timing of thread finishes. 
     
-> The Threads carrying the string values could get to the RED line in any order (due to different timingso of thread finishes), but the "WAIT" expression exnsures correct ordering of thread Indexes. Computations that  More paralell computations: Vector-Vector addition , MatrixvVector multiplication, Matrix-Matrix Multiplication
+> The Threads carrying the string values could get to the RED line in any order (due to different timings of thread finishes), but the "WAIT" expression exnsures correct ordering of thread Indexes. Computations that  More paralell computations: Vector-Vector addition , MatrixvVector multiplication, Matrix-Matrix Multiplication
     
    
 # References
