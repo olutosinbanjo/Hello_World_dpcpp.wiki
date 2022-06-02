@@ -9,6 +9,8 @@ In this tutorial, we will be printing out the Hello World! statement; I Know it'
 
 Hello World! is a string value made up of 12 characters as seen above. 
 
+Criteria for parallelism in array copy - it can be done simultaneously.
+
 ### 4.1.1. 🥳 A Fun Way of Explaining
 ---
 
@@ -76,9 +78,9 @@ Then:
    
 > Persons here represent resources in parallel computing systems - CPU cores, GPU cores, heterogeneous processors.
 
-   2. The assignment of a leader if n > 1 ensures coordination of the team.
+   2. The assignment of a leader if n > 1 ensures coordination of the team. The leader ensures that every member of the team must get to position B, before calling on the team to shout *Hello World!*
    
-> In parallel computing, this is called synchronization. Synchronization is usually performed by designated clauses, for example - ".wait( )" in DPC++, "#pragma omp barrier" in OpenMP, e.t.c.
+> In parallel computing, this is synchronization method. Synchronization is usually performed by designated clauses, for example - ".wait( )" in DPC++, "#pragma omp barrier" in OpenMP, e.t.c.
 
    3. Idleness of resources adds an additional cost to task completion time. We see this in Condition 1, when 9 persons are used. 
       From position A, 9 persons move *Hello Wor* to position B; 6 persons wait at position B (Idleness), while 3 persons return to position A, to move *ld!* to
@@ -90,6 +92,8 @@ Then:
 ### 4.1.2. 💻 A Computational Way of Explaining
 ---
 
+**Thread level parallelism**
+
 <p align="center">
   
   <img width="" src="https://github.com/olutosinbanjo/Hello_World_dpcpp/blob/19da242acc8d01fe25253882bbb1332f7d3e0475/images/Screenshot%20(607).png" alt="Hello World!">
@@ -98,9 +102,15 @@ Then:
 
 From the image shown above,
 
-    Let the total number of string value = _n_;
-    
-    Now, 
+Assumption:
+
+The computation is performed on a single processor with 12 cores (threads)
+
+Now, 
+
+    Let the total number of string value = _n_
+
+    Let,
 
     i = index of iterations, which is greater than or equal to _n_.
         Therefore, i = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}
@@ -129,19 +139,23 @@ From the image shown above,
 ---
 
   1. The total number of threads = 12, which in the illustration above, is equal to the number of individual string values, so that each iteration
-  is assigned to each thread.
+  is assigned to each thread. The array copy can be performed simultaneously.
   
-  > In parallel computing, threads are resources - cpu cores, gpu cores.
+  > In parallel computing, this is called multithreading - also known as thread-level parallelism; it a form of parallelism achieved by utilizing more than one thread. Examples of processors that can achieved thread-level parallelism - Single processor with multiple cores, multiple processors with multiple cores.
   
   2. The threads are carriers of the iteration index, which in turn are readers of the string values stored in source container A.
   
-  <!-- Readers - what helps us access the individual elements in th array-->
+  <!-- Readers - what helps us access the individual elements in the array-->
 
-    Now, the threads are carriers of the string values and they have been assigned to the string values in an order of magnitude.
+  3. The red line ensures that all threads finish their assigned task before exiting the parallel region so that the required output is correct. Another way of explaining it is that - any thread must stop at the red line and wait for other threads to reach the red line. 
+
+  > In parallel computing, this is a type of synchronization. 
     
-    The threads do not finish at the same time as indicated by C; but the expression 'WAIT' ensures that the string value is printing correctly. 
-    
-    That is, the string value is printed with respect to the index of the thread and not with respect to the timing of thread finishes. 
-    
-> The Threads carrying the string values could get to the RED line in any order (due to different timings of thread finishes), but the "WAIT" expression ensures correct ordering of thread Indexes. Computations that  More paralell computations: Vector-Vector addition , Matrix-Vector multiplication, Matrix-Matrix Multiplication
-    
+   
+**Data Parallelism**
+
+Exposing data parallelism in this example, follows the same trend as the explanation above, except for the concepts of threads.
+
+In data parallelism, we are concerned with efficiently mapping data to the architecture of the processor;
+
+Data is divided 
