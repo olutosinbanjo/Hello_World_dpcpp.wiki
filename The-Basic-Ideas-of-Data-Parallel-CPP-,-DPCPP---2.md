@@ -1,6 +1,6 @@
 <p align="center">
 
-<img width = "500" src="https://github.com/olutosinbanjo/Hello_World_dpcpp/blob/4d701aaa2595a6033ac09cc8329f22469a675c54/images/photo_2022-05-31_14-49-38.jpg" alt="git logo">
+<img width = src="https://github.com/olutosinbanjo/Hello_World_dpcpp/blob/4d701aaa2595a6033ac09cc8329f22469a675c54/images/photo_2022-05-31_14-49-38.jpg" alt="git logo">
 
 </p>
 
