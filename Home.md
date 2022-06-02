@@ -9,15 +9,15 @@ The task for this tutorial is to print out *Hello World!* using an array copy.
 Printing out Hello World! with a programming model as DPC++ might seem pretty naive, sorry. But, do not forget that - 
 
 
-                                         **"Little drops of water make a might ocean." - Julia A. F. Carney.**
+✔️ **"Little drops of water make a might ocean." - Julia A. F. Carney.**
 
-                                         **“Any fool can know. The point is to understand.” ― Albert Einstein.**
+✔️ **“Any fool can know. The point is to understand.” ― Albert Einstein.**
 
-                                         **"Great answers can be found in the simplest of minds." - Oluwatosin Odubanjo.**
+✔️ **"Great answers can be found in the simplest of minds." - Oluwatosin Odubanjo.**
 
-                                         **“If you can’t explain it simply, you don’t understand it well enough.” - Albert Einstein.**
+✔️ **“If you can’t explain it simply, you don’t understand it well enough.” - Albert Einstein.**
 
-                                         **"Wisdom is the principal thing; therefore get wisdom: and with all thy getting, get understanding." - King Solomon**
+✔️ **"Wisdom is the principal thing; therefore get wisdom: and with all thy getting, get understanding." - King Solomon**
 
 
 Thank you in advance for following this tutorial!
