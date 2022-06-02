@@ -9,6 +9,7 @@ The task for this tutorial is to print out *Hello World!* using an array copy.
 Printing out Hello World! with a programming model as DPC++ might seem pretty naive, sorry. But, do not forget that - 
 
 
+
 ✔️ **"Little drops of water make a might ocean." - Julia A. F. Carney.**
 
 ✔️ **“Any fool can know. The point is to understand.” ― Albert Einstein.**
