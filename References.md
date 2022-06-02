@@ -5,3 +5,4 @@
 
 https://www.pctechkits.com/what-are-cores-and-threads-in-a-processor/#:~:text=A%20single%20core%20can%20have%20up%20to%202,threads%20in%20a%20CPU%20for%20performing%20a%20task.
 
+http://www.danielmoth.com/Blog/threadingconcurrency-vs-parallelism.aspx
