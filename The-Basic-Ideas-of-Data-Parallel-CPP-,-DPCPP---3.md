@@ -1,9 +1,4 @@
-# 4.0. Let's get to work!
-
-In this tutorial, we will be printing out the Hello World! statement; I Know it's pretty naive for a data parallel programming model. But Hello World! is data, and we simply want to get started with something really simple.
-
-
-## 4.1. Hello World! from a parallel perspective - ARRAY COPY
+# 4.0. Hello World! from a parallel perspective - AARAY COPY
 
 **Hello World! = 'H' + 'e' + 'l' + 'l' + 'o' + ' ' + 'W' + 'o' + 'r' + 'l' + 'd' + '!'**
 
@@ -11,7 +6,7 @@ Hello World! is a string value made up of 12 characters as seen above.
 
 Criteria for parallelism in array copy - it can be done simultaneously.
 
-### 4.1.1. 🥳 A Fun Way of Explaining
+## 4.1 🥳 A Fun Way of Explaining
 ---
 
 🤓 **Assumptions:**
@@ -91,7 +86,7 @@ Then:
 > In parallel computing, overcoming idleness, that is, getting every resource to always have a task to perform increases performance.
 
 
-### 4.1.2. 💻 A Computational Way of Explaining
+## 4.2. 💻 A Computational Way of Explaining
 ---
 
 <!-- 
@@ -154,10 +149,11 @@ Now,
 
   <!-- 3. The red line ensures that all threads finish their assigned task before exiting the parallel region so that the required output is correct. Another way of explaining it is that - any thread must stop at the red line and wait for other threads to reach the red line. 
 
-  > In parallel computing, this is a type of synchronization. -->
+  > In parallel computing, this is a type of synchronization. 
     
    
 **Data Parallelism**
+---
 
 Data parallelism a form of parallelism that focuses on the distribution of data across different computational nodes (processors) and the simultaneous execution of the same set of operations on the distributed data across different computational nodes.
 
