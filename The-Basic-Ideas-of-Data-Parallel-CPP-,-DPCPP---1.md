@@ -3,7 +3,7 @@
 </p>
 
 
-# 1.0. What is DPC++ ?
+# 2.0. What is DPC++ ?
 
 DPC++ is a project under Intel® oneAPI; it is Intel’s adaption / implementation of SYCL - an industry-driven standard that adds data parallelism to C++ for heterogeneous systems. It is a friendly relationship between C++, SYCL and added extensions (- such as Unified Shared Memory, use of sub-groups, e.t.c).
 
@@ -14,7 +14,7 @@ Therefore, learning DPC++ is simply learning ”data-parallel programming with C
 </p>
 
 
-## 1.1. Features of DPC++ 
+## 2.1. Features of DPC++ 
 
 :heavy_check_mark: Accelerated Computing
 
@@ -33,7 +33,7 @@ Therefore, learning DPC++ is simply learning ”data-parallel programming with C
 For a detailed expansion of the points above, see section 1.2. in this [article](https://medium.com/@olutosinbanjo/intel-oneapi-a-new-name-for-expressing-programming-across-multiple-architectures-17e2bce63bfe).
 
 
- ## 1.2. Some Domain Specific Applications of DPC++
+ ## 2.2. Some Domain Specific Applications of DPC++
 
 :white_check_mark: High Performance Computing : [Example: Evaluation of Intel's DPC++ Compatibility Tool in heterogeneous computing (Rodinia Application Benchmark suite)](https://www.sciencedirect.com/science/article/pii/S0743731522000727) (see also example in 3 below)
 
