@@ -182,7 +182,7 @@ For example:
        node 1 + node 2 + node 3 + node 4 + node 5 = 55
 
 
-**2.** Task copy a string array A into string array B ( string - Hello World!)
+**2.** Task: copy a string array A into string array B ( string - Hello World!)
 
 <p align = "center">
 
