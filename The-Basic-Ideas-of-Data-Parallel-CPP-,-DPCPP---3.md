@@ -1,4 +1,4 @@
-# 4.0. Hello World! from a parallel perspective - AARAY COPY
+# 4.0. Hello World! from a parallel perspective - ARRAY COPY
 
 **Hello World! = 'H' + 'e' + 'l' + 'l' + 'o' + ' ' + 'W' + 'o' + 'r' + 'l' + 'd' + '!'**
 
@@ -7,7 +7,6 @@ Hello World! is a string value made up of 12 characters as seen above.
 Criteria for parallelism in array copy - it can be done simultaneously.
 
 ## 4.1 🥳 A Fun Way of Explaining
----
 
 🤓 **Assumptions:**
 ---
@@ -87,7 +86,6 @@ Then:
 
 
 ## 4.2. 💻 A Computational Way of Explaining
----
 
 <!-- 
 **Thread level parallelism**
@@ -157,34 +155,35 @@ Data parallelism a form of parallelism that focuses on the distribution of data 
 
 For example:
 
-Task: sum all elements in A
+*1.*
+       Task: sum all elements in A
 
-A = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+       A = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-computational node = 5;
+       computational node = 5;
 
-Step 1 = Divide A into *n* number of chunks:
+       Step 1 = Divide A into *n* number of chunks:
 
-A1 = [1, 2]; A2 = [3, 4]; A3 = [5, 6], A4 = [7, 8], A5 = [9, 10]
+       A1 = [1, 2]; A2 = [3, 4]; A3 = [5, 6], A4 = [7, 8], A5 = [9, 10]
 
-step 2 = Distribute sub-divided data across computational nodes:
+       step 2 = Distribute sub-divided data across computational nodes:
 
-node 1 = A1; node 2 = A2, node 3 = A3, node 4 = A4, node 5 = A5
+       node 1 = A1; node 2 = A2, node 3 = A3, node 4 = A4, node 5 = A5
 
-step 3 = perform sum computation:
+       step 3 = perform sum computation:
+ 
+       node 1 = sum[1, 2]; node 2 = sum[3, 4], node 3 = sum[5, 6], node 4 = sum[7, 8], node 5 = sum[9, 10]
 
-node 1 = sum[1, 2]; node 2 = sum[3, 4], node 3 = sum[5, 6], node 4 = sum[7, 8], node 5 = sum[9, 10]
+       From above, we see that every node can execute the sum computation simultaneously (this is a parallel computation):
 
-From above, we see that every node can execute the sum computation simultaneously (this is a parallel computation):
+       node 1 = 3, node 2 = 7, node 3 = 11, node 4 = 15, node 5 = 19
 
-node 1 = 3, node 2 = 7, node 3 = 11, node 4 = 15, node 5 = 19
+       step 3: Get final sum - (this is a sequential computation)
 
-step 3: Get final sum - (this is a sequential computation)
-
-node 1 + node 2 + node 3 + node 4 + node 5 = 55
+       node 1 + node 2 + node 3 + node 4 + node 5 = 55
 
 
-Using Hello World! - Array copy as an example:
+*2.* Using Hello World! - Array copy as an example:
 
 
 
@@ -192,7 +191,10 @@ Using Hello World! - Array copy as an example:
 
 Recap: The following are the main ideas of data parallelism:
 
-✔️ A form of parallelism
-✔️ Data distribution - Efficiently mapping data to different computational node.
+✔️ A form of parallelism;
+
+✔️ Data distribution - Efficiently mapping data to different computational node;
+
 ✔️ Encapsulation of distributed data in a Parallel execution environment;
+
 ✔️ Simultaneously performing the same set of operations on the distributed data across each node.
