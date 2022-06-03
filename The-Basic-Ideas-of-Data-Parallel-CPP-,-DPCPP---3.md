@@ -187,7 +187,7 @@ For example:
 
 <p align = "center">
 
-  <img width = "", src="https://github.com/olutosinbanjo/Hello_World_dpcpp/blob/be3ef9440007b26e7162ed8878a772e6d661fdb7/images/Screenshot%20(623).png" alt="hello_world">
+<img width = " ", src="https://github.com/olutosinbanjo/Hello_World_dpcpp/blob/be3ef9440007b26e7162ed8878a772e6d661fdb7/images/Screenshot%20(623).png" alt="hello_world">
 
 </p>
 
