@@ -80,7 +80,9 @@ Then:
 
    2. The assignment of a leader if n > 1 ensures coordination of the team. The leader ensures that every member of the team must get to position B, before calling on the team to shout *Hello World!*
    
-> In parallel computing, this is synchronization method. Synchronization is usually performed by designated clauses, for example - ".wait( )" in DPC++, "#pragma omp barrier" in OpenMP, e.t.c.
+> In parallel computing, this is synchronization method. Synchronization is usually performed by designated clauses, for example - ".wait( )" in DPC++, "#pragma omp barrier" in OpenMP, e.t.c. 
+
+
 
    3. Idleness of resources adds an additional cost to task completion time. We see this in Condition 1, when 9 persons are used. 
       From position A, 9 persons move *Hello Wor* to position B; 6 persons wait at position B (Idleness), while 3 persons return to position A, to move *ld!* to
@@ -148,6 +150,10 @@ Now,
   
   <!-- Readers - what helps us access the individual elements in the array-->
 
+-->
+
+
+<!--
   3. The red line ensures that all threads finish their assigned task before exiting the parallel region so that the required output is correct. Another way of explaining it is that - any thread must stop at the red line and wait for other threads to reach the red line. 
 
   > In parallel computing, this is a type of synchronization. 
