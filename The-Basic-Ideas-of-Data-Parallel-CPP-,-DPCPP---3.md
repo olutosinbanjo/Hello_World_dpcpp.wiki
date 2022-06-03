@@ -1,6 +1,6 @@
 # 4.0. Basic structure of a DPC++ program
 
-## Header File and namespace
+## 4.1 Header File and namespace
 
 In a DPC++ program, the header file is <CL/sycl.hpp>, which must be included at the beginning of any DPC++ source file. It contains the functions, data type and macros used in DPC++. 
 
@@ -18,4 +18,27 @@ using namespace cl::sycl;
 
 ```
 
+## 4.2 The try{...}catch structure
+
+The DPC++ program uses a try catch mechanism for handling exceptions. Exceptions could be synchronous or asynchronous.
+
+```c++
+
+#include <CL/sycl.hpp>
+
+using namespace cl::sycl; 
+
+int main()
+{
+   try{
+        // variable declaration
+
+        // compute something 
+
+   }catch{exception};
+
+   return 0;
+}
+
+```
 
