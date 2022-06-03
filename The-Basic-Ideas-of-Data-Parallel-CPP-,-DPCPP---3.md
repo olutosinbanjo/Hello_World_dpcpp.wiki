@@ -192,12 +192,12 @@ For example:
 
 From the image above, 
 
-The iterations, i = [1,2,3,4,5,6,7,8,9,10,11,12], have been mapped to 12 computational nodes, thus we have 12 streams of data. Every stream simultaneously performs the same operation - a copy operation. 
+In the *Parallel Execution Environment*, the iterations, i = [1,2,3,4,5,6,7,8,9,10,11,12], have been mapped to 12 computational nodes, thus we have 12 streams of data. Every stream simultaneously performs the same operation - a copy operation. 
 
 The wait line, is a barrier, to ensure that any stream must stop at the barrier and wait for other streams to reach the barrier - this is called synchronization. Synchronization, in this example, ensures the correctness of data output outside the parallel execution environment.
 
 
-Recap: The following are the main ideas of data parallelism:
+**Recap: The following are the main ideas of data parallelism:**
 
 ✔️ A form of parallelism;
 
