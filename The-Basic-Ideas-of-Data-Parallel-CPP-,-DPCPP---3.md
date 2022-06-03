@@ -67,18 +67,17 @@ Then:
 
 📝 **What we should learn**
 ---
+   1. The ideas in this example can be applied to parallelism.
 
-   1. The more the persons the lesser amount of time it takes to complete the task. 
+   2. The more the persons the lesser amount of time it takes to complete the task. 
    
-> Persons here represent resources in parallel computing systems - CPU cores, GPU cores, heterogeneous processors.
+> Persons here represent resources in parallel computing systems - CPU cores, GPU cores, heterogeneous processors, e,t,c.
 
-   2. The assignment of a leader if n > 1 ensures coordination of the team. The leader ensures that every member of the team must get to position B, before calling on the team to shout *Hello World!*
+   3. The assignment of a leader if n > 1 ensures coordination of the team. The leader ensures that every member of the team must get to position B, before calling on the team to shout *Hello World!*
    
 > In parallel computing, this is synchronization method. Synchronization is usually performed by designated clauses, for example - ".wait( )" in DPC++, "#pragma omp barrier" in OpenMP, e.t.c. 
 
-
-
-   3. Idleness of resources adds an additional cost to task completion time. We see this in Condition 1, when 9 persons are used. 
+   4. Idleness of resources adds an additional cost to task completion time. We see this in Condition 1, when 9 persons are used. 
       From position A, 9 persons move *Hello Wor* to position B; 6 persons wait at position B (Idleness), while 3 persons return to position A, to move *ld!* to
       position B.
      
@@ -183,7 +182,7 @@ For example:
        node 1 + node 2 + node 3 + node 4 + node 5 = 55
 
 
-**2.** Using Hello World! - Array copy as an example:
+**2.** Task copy a string array A into string array B ( string - Hello World!)
 
 <p align = "center">
 
@@ -191,12 +190,11 @@ For example:
 
 </p>
 
+From the image above, 
 
+The iterations, i = [1,2,3,4,5,6,7,8,9,10,11,12], have been mapped to 12 computational nodes, thus we have 12 streams of data. Every stream simultaneously performs the same operation - a copy operation. 
 
-
-
-
-
+The wait line, is a barrier, to ensure that any stream must stop at the barrier and wait for other streams to reach the barrier - this is called synchronization. Synchronization, in this example, ensures the correctness of data output outside the parallel execution environment.
 
 
 Recap: The following are the main ideas of data parallelism:
