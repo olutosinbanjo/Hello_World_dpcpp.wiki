@@ -27,7 +27,7 @@ Printing out Hello World! with a programming model as DPC++ might seem pretty na
 
 ✔️ **"Wisdom is the principal thing; therefore get wisdom: and with all thy getting, get understanding." - King Solomon**
 
-# 1.3. Tools for Following this tutorial
+# 1.3. Tools for following this material
 
 <p align="center">
 
@@ -49,7 +49,7 @@ The DevCloud is a free remote development environment for learning about and pro
 Please note that: You can also set up the Intel® oneAPI Base Toolkit on your computer by downloading the installer from [here](https://www.intel.com/content/www/us/en/developer/tools/oneapi/toolkits.html#base-kit)
 
 
-# 1.4. Following the tutorial
+# 1.4. Following the material
 
 Having signed up for a free devcloud account: please do the following: 
 
