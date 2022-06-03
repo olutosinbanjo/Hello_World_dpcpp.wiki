@@ -155,7 +155,7 @@ Data parallelism a form of parallelism that focuses on the distribution of data 
 
 For example:
 
-*1.*
+**1.**
        Task: sum all elements in A
 
        A = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
@@ -183,7 +183,9 @@ For example:
        node 1 + node 2 + node 3 + node 4 + node 5 = 55
 
 
-*2.* Using Hello World! - Array copy as an example:
+**2.** Using Hello World! - Array copy as an example:
+
+
 
 
 
