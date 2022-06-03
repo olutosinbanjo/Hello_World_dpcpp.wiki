@@ -145,11 +145,9 @@ Now,
   
   <!-- Readers - what helps us access the individual elements in the array-->
 
--->
+  <!-- 3. The red line ensures that all threads finish their assigned task before exiting the parallel region so that the required output is correct. Another way of explaining it is that - any thread must stop at the red line and wait for other threads to reach the red line. -->
 
-  <!-- 3. The red line ensures that all threads finish their assigned task before exiting the parallel region so that the required output is correct. Another way of explaining it is that - any thread must stop at the red line and wait for other threads to reach the red line. 
-
-  > In parallel computing, this is a type of synchronization. 
+  <!-- > In parallel computing, this is a type of synchronization. --> 
     
    
 **Data Parallelism**
