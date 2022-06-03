@@ -8,10 +8,14 @@ Including the use of a namespace is optional. The namespace used can be based on
 
 (For the codes used in this material, I have intentionally not used the line *using namesapce*, I instead, chose to verbosely called all functions in the DPC++ with cl::sycl::...)
 
-' #include <CL/sycl.hpp>
+```
+
+#include <CL/sycl.hpp>
 
 using namespace sycl;
 
-using namespace cl::sycl; `
+using namespace cl::sycl; 
+
+```
 
 
