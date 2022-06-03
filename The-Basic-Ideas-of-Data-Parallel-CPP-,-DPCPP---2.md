@@ -1,4 +1,4 @@
-# 4.0. Hello World! from a parallel perspective - ARRAY COPY
+# 3.0. Hello World! from a parallel perspective - ARRAY COPY
 
 **Hello World! = 'H' + 'e' + 'l' + 'l' + 'o' + ' ' + 'W' + 'o' + 'r' + 'l' + 'd' + '!'**
 
@@ -6,7 +6,7 @@ Hello World! is a string value made up of 12 characters as seen above.
 
 Criteria for parallelism in array copy - it can be done simultaneously.
 
-## 4.1 🥳 A Fun Way of Explaining
+## 3.1 🥳 A Fun Way of Explaining
 
 🤓 **Assumptions:**
 ---
@@ -84,7 +84,7 @@ Then:
 > In parallel computing, overcoming idleness, that is, getting every resource to always have a task to perform increases performance.
 
 
-## 4.2. 💻 A Computational Way of Explaining
+## 3.2. 💻 A Computational Way of Explaining
 
 <!-- 
 **Thread level parallelism**
@@ -120,7 +120,7 @@ Now,
         The threads are carriers of the iteration index, which in turn are readers of the string values stored in source container A.
     
     y = Timing of thread finishes in an arbitrary unit of time (UT) to indicate that the threads advance towards the end of the parallel region at different times 
-        such that 1 = first thread to finish, 5 = 5th thread to finish, and so on. (However, the time difference between the threads finishes might be neglligible - 
+        such that 1 = first thread to finish, 5 = 5th thread to finish, and so on. (However, the time difference between the threads finishes might be negligible - 
         e.g - first thread finish = 0.000050UT, second thread finish = 0.000051UT, third thread finish = 0.000056UT e.t.c.). 
     
     Grey box = Parallel region
