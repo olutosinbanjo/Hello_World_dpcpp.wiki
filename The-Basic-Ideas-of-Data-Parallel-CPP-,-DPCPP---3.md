@@ -92,7 +92,8 @@ Then:
 ### 4.1.2. 💻 A Computational Way of Explaining
 ---
 
-<!-- **Thread level parallelism**
+<!-- 
+**Thread level parallelism**
 
 <p align="center">
   
