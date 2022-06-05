@@ -38,7 +38,7 @@ int main()
 
         // compute something 
 
-   }catch{exception};
+   }catch{exception e};
 
    return 0;
 }
