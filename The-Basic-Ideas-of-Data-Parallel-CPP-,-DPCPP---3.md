@@ -27,7 +27,7 @@ The DPC++ program uses a try{...}catch statement for handling exceptions. Except
 
 #include <CL/sycl.hpp>
 
-using namespace cl::sycl; 
+using namespace sycl; 
 
 // can also use: using namespace cl::sycl; 
 
