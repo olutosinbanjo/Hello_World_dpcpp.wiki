@@ -115,7 +115,13 @@ int main()
 
 ## 4.4. Kernel programming
 
-Since DPC++ is about writing codes for specific devices, programming in DPC++ is kernel based as opposed loop based (seen in C/C++). Codes for specific devices are encapsulated in kernels.
+Since DPC++ is about writing data parallel codes for specific devices, programming in DPC++ is kernel based as opposed loop based (seen in C/C++). Codes for specific devices are encapsulated in kernels.
+
+Kernels can be expressed in three styles:
+
+* Basic
+* ND-range
+*...
 
 <!--Rather than computing using iterations for input data, instances of input data are used. -->
 
