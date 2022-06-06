@@ -129,17 +129,29 @@ There are three methods for managing memory and data in DPC++ -
 
 ## 4.5. Kernel-based programming
 
-Since DPC++ is about writing data parallel codes for specific devices, programming in DPC++ is kernel based as opposed to loop based (seen in C/C++). A a kernel is not a loop and does not have iterations. In a kernel, a single computation is defined which can be executed by a number of instances which applies to different input data. A parallel kernel, executes multiple instances of the computation simultaneously. 
+Since DPC++ is about writing data parallel codes for specific devices, programming in DPC++ is kernel based as opposed to loop based (seen in C/C++). A a kernel is not a loop and does not have iterations. In a kernel, a unit (single) computation is defined which can be executed by a number of instances which applies to different input data. A parallel kernel, executes multiple instances of the computation simultaneously. 
 
 Kernels in DPC++ are codes for specific devices and are defined through calls to `parallel_for` or `single_task` method. They are designed to - 1. focus on the distribution of data and 2. focus on massively parallel computations, and as such features such as dynamic memory allocations, error/exception handling,  declaration of function pointers and static variables, runtime time information and dynamic polymorphism are not supported in kernel code. These features if used should be implemented outside the kernel code - on the host code. Read more [reference [2], page 14]. 
 
 
-Furthermore, kernels in DPC++ can be expressed in three styles:
+Furthermore, in DPC++, kernels can be expressed in three styles as well as represented in three ways:
+
+*3 styles of expressing kernels:*  
 
 * Basic data-parallel kernel - offers no control over low-level performance tuning features. Mapping of instances of input data (kernel instances) to hardware resources is implementation determined.
+
 * ND-range (N-Dimensional range) data-parallel kernel - offers low-level performance tuning features. Offers more control for mapping of instances of input data to hardware resources.
-*Hierarchical data-parallel kernel - an extension of the ND-range data-parallel kernel, it offers an alternative syntax to simplify the expression
+
+* Hierarchical data-parallel kernel - an extension of the ND-range data-parallel kernel, it offers an alternative syntax to simplify the expression
 of ND-range kernels using nested kernel constructs.
+
+*3 ways of representing kernels:*  
+
+* Kernels as Lambda Expressions;
+
+* Kernels as Named Function Objects;
+
+* Kernels written to support interoperability with other API's.
 
 <!--Rather than computing using iterations for input data, instances of input data are used. -->
 
@@ -177,10 +189,14 @@ int main()
         // multiple instances of i are executed simultaneously
         // instances of i applies to data in arrays a and b
        queue_gpu.submit([&] (handler &h) {
+                        // start of kernel lambda expression
 			h.parallel_for(5, [=](id<1> idx) {	
 				int i = idx[0];
 				// compute something with arrays a and b in parallel
-				});
+
+				}
+                        // end of kernel lambda expression
+                        );
 			}).wait();   // synchronization to ensure that the command group finishes execution
 
        // do something with array b on host
