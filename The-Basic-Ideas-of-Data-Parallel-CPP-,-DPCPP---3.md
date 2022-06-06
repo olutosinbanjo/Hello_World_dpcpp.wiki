@@ -115,7 +115,8 @@ int main()
 
 ## 4.4. Kernel programming
 
-Since DPC++ is about writing data parallel codes for specific devices, programming in DPC++ is kernel based as opposed loop based (seen in C/C++). Kernels are codes for specific devices. They are designed to - 1. focus on the distribution of data and 2. focus on massively parallel computations, and as such features such as dynamic memory allocations, error/exception handling,  declaration of function pointers and static variables, runtime time information and dynamic polymorphism are not supported in kernel code. These features if used should be implemented outside the kernel code - on the host code. Read more [reference [2], page 14]. 
+Since DPC++ is about writing data parallel codes for specific devices, programming in DPC++ is kernel based as opposed loop based (seen in C/C++). Kernels are codes for specific devices and are defined through calls to `parallel_for` or `single_task` method. They are designed to - 1. focus on the distribution of data and 2. focus on massively parallel computations, and as such features such as dynamic memory allocations, error/exception handling,  declaration of function pointers and static variables, runtime time information and dynamic polymorphism are not supported in kernel code. These features if used should be implemented outside the kernel code - on the host code. Read more [reference [2], page 14]. 
+
 
 Kernels can be expressed in three styles:
 
