@@ -81,4 +81,8 @@ clean:
       rm -i $(OBJECT_FILE)  
           
 ```
+
+```c++
+compiler
+```
 To execute a DPC++ program, the source file is compiled and the object file is then executed by entering `./OBJECT_FILE` in a command line.
