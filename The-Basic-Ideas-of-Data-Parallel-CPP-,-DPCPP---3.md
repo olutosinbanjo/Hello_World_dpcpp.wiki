@@ -64,11 +64,11 @@ As a way of handling device-code (also architecture-code) mapping, DPC++ uses `q
 
 1. The use of device selection with `sycl::queue queue{sycl::device_selector{}}` (device in dpc++ can be replaced with host, gpu, e.t.c).
 
-*`sycl::queue` is the queue identifier in the sycl namespace;
+* `sycl::queue` is the queue identifier in the sycl namespace;
 
-*`queue` is a user defined naming (can be anything - queue_cpu, queue_gpu, cpu, gpu) to be used throughout the program when referring to selected device. For example executing a particular section of code on the selected device, this is done by submitting the code to the queue using `queue.submit()`
+* `queue` is a user defined naming (can be anything - queue_cpu, queue_gpu, cpu, gpu) to be used throughout the program when referring to selected device. For example executing a particular section of code on the selected device, this is done by submitting the code to the queue using `queue.submit()`
 
-*`sycl::device_selector{}` is the device identifier in the sycl namespace. `device` can be `default`, `cpu`, `gpu`, `accelerator`, depending on what device a code is to run.
+* `sycl::device_selector{}` is the device identifier in the sycl namespace. `device` can be `default`, `cpu`, `gpu`, `accelerator`, depending on what device a code is to run.
 
 2. Queues can only be mapped to a single device at a time. That is, one queue per device.
 
