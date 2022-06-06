@@ -54,19 +54,27 @@ int main()
 ```
 ## 4.3 Device Management
 
-DPC++ is a programming model that targets both homogeneous and heterogeneous systems (also processors). Homogeneous systems employ the use of a single kind of architecture, for example - CPU, GPU, FPGA, AI ASICs, e.t.c; whereas, heterogeneous systems employ the use of multiple architectures, for example - CPU-GPU, CPU-FPGA, CPU-GPU-FPGA, integrated graphics, integrated FPGA's, e.t.c
+DPC++ is a programming model that targets both homogeneous and heterogeneous systems (also processors). 
+
+Homogeneous systems employ the use of a single kind of architecture, for example - CPU, GPU, FPGA, AI ASICs, e.t.c; whereas, heterogeneous systems employ the use of multiple architectures, for example - CPU-GPU, CPU-FPGA, CPU-GPU-FPGA, integrated graphics, integrated FPGA's, e.t.c
 
 Device management comes in handy when dealing with heterogeneous systems - where there is a need to write architecture specific code. DPC++ makes this easy by allowing the single source code files - device and host code can be written in the same file. 
 
-As a way of handling device-code (also architecture-code) mapping, DPC++ uses `queues`. Queues are device-code managers, they are used to specify on what device a code should run. They encapsulate device specific codes. To be able to use queues in dpc++ one must know the following :
+As a way of handling device-code (also architecture-code) mapping, DPC++ uses `queues`. Queues are device-code managers, they are used to specify on what device a code should run. They encapsulate device specific codes. Codes could be computation, data accesses, as we would soon see. To be able to use queues in dpc++ one must know the following :
 
 1. The use of device selection with `sycl::queue queue{sycl::device_selector{}}` (device in dpc++ can be replaced with host, gpu, e.t.c).
 
-*sycl::queue is the queue identifier in the sycl namespace;
+*`sycl::queue` is the queue identifier in the sycl namespace;
 
-*queue is a user defined naming (can be anything - queue_cpu, queue_gpu, cpu, gpu) to be used throughout the program when referring to selected device. For example executing a particular section of code on the selected device, this is done by submitting the code to the queue using `queue.submit()`
+*`queue` is a user defined naming (can be anything - queue_cpu, queue_gpu, cpu, gpu) to be used throughout the program when referring to selected device. For example executing a particular section of code on the selected device, this is done by submitting the code to the queue using `queue.submit()`
 
-2. 
+*`sycl::device_selector{}` is the device identifier in the sycl namespace. `device` can be `default`, `cpu`, `gpu`, `accelerator`, depending on what device a code is to run.
+
+2. Queues can only be mapped to a single device at a time. That is, one queue per device.
+
+3. Multiple queues can be created for multiple devices in a single source file.
+
+4. Multiple different queues can be created for a single device. The codes submitted to the different queues for a single device are aggregated and performed on the device.
 
 ## Memory and Data Management
 
