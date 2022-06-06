@@ -115,14 +115,17 @@ int main()
 
 ## 4.4. Kernel programming
 
-Since DPC++ is about writing data parallel codes for specific devices, programming in DPC++ is kernel based as opposed loop based (seen in C/C++). Kernels are codes for specific devices and are defined through calls to `parallel_for` or `single_task` method. They are designed to - 1. focus on the distribution of data and 2. focus on massively parallel computations, and as such features such as dynamic memory allocations, error/exception handling,  declaration of function pointers and static variables, runtime time information and dynamic polymorphism are not supported in kernel code. These features if used should be implemented outside the kernel code - on the host code. Read more [reference [2], page 14]. 
+Since DPC++ is about writing data parallel codes for specific devices, programming in DPC++ is kernel based as opposed to loop based (seen in C/C++). A a kernel is not a loop and does not have iterations. In a kernel, a single computation is defined which can be executed by a number of instances which applies to different input data. A parallel kernel, executes multiple instances of the computation simultaneously. 
+
+Kernels in DPC++ are codes for specific devices and are defined through calls to `parallel_for` or `single_task` method. They are designed to - 1. focus on the distribution of data and 2. focus on massively parallel computations, and as such features such as dynamic memory allocations, error/exception handling,  declaration of function pointers and static variables, runtime time information and dynamic polymorphism are not supported in kernel code. These features if used should be implemented outside the kernel code - on the host code. Read more [reference [2], page 14]. 
 
 
-Kernels can be expressed in three styles:
+Furthermore, kernels in DPC++ can be expressed in three styles:
 
-* Basic
-* ND-range
-*...
+* Basic data-parallel kernel - offers no control over low-level performance tuning features. Mapping of instances of input data (kernel instances) to hardware resources is implementation determined.
+* ND-range (N-Dimensional range) data-parallel kernel - offers low-level performance tuning features. Offers more control for mapping of instances of input data to hardware resources.
+*Hierarchical data-parallel kernel - an extension of the ND-range data-parallel kernel, it offers an alternative syntax to simplify the expression
+of ND-range kernels using nested kernel constructs.
 
 <!--Rather than computing using iterations for input data, instances of input data are used. -->
 
