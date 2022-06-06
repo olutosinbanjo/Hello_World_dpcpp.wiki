@@ -1,7 +1,7 @@
 # 4.0. Basic structure of a DPC++ program
 
  
-## 4.1 Header File and namespace
+## 4.1. Header File and namespace
 
 As of now, the feature specifications in DPC++ are based on SYCL* 2020 and SYCL *1.2.1. In a DPC++ program, the header file is `<CL/sycl.hpp>`, which must be included at the beginning of any DPC++ source file. <!--It contains the functions, data type and macros used in DPC++. -->
 
@@ -19,7 +19,7 @@ using namespace sycl;
 
 ```
 
-## 4.2 The try{...}catch statement
+## 4.2. The try{...}catch statement
 
 In DPC++ two kinds of exceptions otherwise referred to as errors can be handled - 
 * Synchronous errors. 
@@ -52,7 +52,7 @@ int main()
 }
 
 ```
-## 4.3 Device Management
+## 4.3. Device Management
 
 DPC++ is a programming model that targets both homogeneous and heterogeneous systems (also processors). 
 
@@ -62,13 +62,13 @@ Device management comes in handy when dealing with heterogeneous systems - where
 
 As a way of handling device-code (also architecture-code) mapping, DPC++ uses `queues`. Queues are device-code managers, they are used to specify on what device a code should run. They encapsulate device specific codes. Codes could be computation, data accesses, as we would soon see. To be able to use queues in dpc++ one must know the following :
 
-1. The use of device selection with `sycl::queue queue{sycl::device_selector{}}` (device in dpc++ can be replaced with host, gpu, e.t.c).
+1. The use of device selection with `sycl::queue queue_device{sycl::device_selector{}}`.
 
-* `sycl::queue` is the queue identifier in the sycl namespace;
+* `sycl::queue` is the queue class in the sycl namespace;
 
-* `queue` is a user defined naming (can be anything - queue_cpu, queue_gpu, cpu, gpu) to be used throughout the program when referring to selected device. For example executing a particular section of code on the selected device, this is done by submitting the code to the queue using `queue.submit()`
+* `queue_device` is a user defined object (it can be anything - queue_cpu, queue_gpu, cpu, gpu), a type of `sycl::queue` to be used throughout the program when referring to a selected device. For example executing a particular section of code on the selected device - this is done by submitting the code to the queue using `queue.submit()`
 
-* `sycl::device_selector{}` is the device identifier in the sycl namespace. `device` can be `default`, `cpu`, `gpu`, `accelerator`, depending on what device a code is to run.
+* `sycl::device_selector{}` is the device class in the sycl namespace. `device` can be `default`, `cpu`, `gpu`, `accelerator`, INTEL::fpga_selector, depending on what device a code is to run.
 
 2. Queues can only be mapped to a single device at a time. That is, one queue per device.
 
@@ -76,9 +76,25 @@ As a way of handling device-code (also architecture-code) mapping, DPC++ uses `q
 
 4. Multiple different queues can be created for a single device. The codes submitted to the different queues for a single device are aggregated and performed on the device.
 
-## Memory and Data Management
+## 4.4. Kernel programming
 
-## 4.3 Compiling and executing a DPC++ program
+Programming in DPC++ is kernel based as opposed loop based (seen in C/C++). Rather than computing using iterations for input data, instances of input data are used. 
+
+## 4.5. Memory and Data Management
+
+There are three methods for managing memory and data in DPC++ - 
+
+1. Unified Shared Memory (USM) - pointer-based approach (like in C/C++) for dynamically allocated data. Memory can be allocated with -
+
+* `malloc_host` : Memory allocated on host and accessible by host only.
+* `malloc_device` : Memory allocated on device and accessible by device only.
+* `malloc_shared` : Memory allocated on either host or device, shared by host and device and accessible by host and device.
+
+2. Buffers - one-, two-, three- dimensional containers for data. Accessor objects are needed to access buffers in a DPC++ program. Daughter buffers (sub-buffers) can be created from parent buffers as a way of splitting data across multiple kernels.
+
+3. Images - special type of buffer that provides extra functionality specific to image processing. 
+
+## 4.6. Compiling and executing a DPC++ program
 
 A DPC++ source file is saved with a C++ extension - for example hello.cpp, hello.cc. 
 
