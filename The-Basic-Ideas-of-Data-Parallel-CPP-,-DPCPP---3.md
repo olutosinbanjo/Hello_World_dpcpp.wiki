@@ -149,8 +149,6 @@ of ND-range kernels using nested kernel constructs.
 
 using namespace sycl; 
 
-// can also use: using namespace cl::sycl; 
-
 int main()
 {
    try{
@@ -174,15 +172,18 @@ int main()
        int *a = malloc_shared<int>(5 , queue_gpu);
        int *b = malloc_shared<int>(5 , queue_gpu);
 
+        // This is a kernel - device specific code
         // A kernel is not a loop
         // multiple instances of i are executed simultaneously
+        // instances of i applies to data in arrays a and b
        queue_gpu.submit([&] (handler &h) {
 			h.parallel_for(5, [=](id<1> idx) {	
 				int i = idx[0];
 				// compute something with arrays a and b in parallel
 				});
-			}).wait();
-	}
+			}).wait();   // synchronization to ensure that the command group finishes execution
+
+       // do something with array b on host
 
        //free allocated memory
       free(a, queue_gpu);
