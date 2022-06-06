@@ -70,7 +70,7 @@ As a way of handling device-code (also architecture-code) mapping, DPC++ uses `q
 
 * `sycl::device_selector{}` is the device class in the sycl namespace. `device` can be `default`, `cpu`, `gpu`, `accelerator`, INTEL::fpga_selector, depending on what device a code is to run.
 
-* The name and type of device can be obtained using the .get_device() member
+* The information about the device on which a specific code is run can be obtained using the .get_device().get_info<sycl::info::device::name>() member.
 
 2. Queues can only be mapped to a single device at a time. That is, one queue per device.
 
@@ -95,6 +95,15 @@ int main()
         queue queue_cpu{host_selector{}};
         queue queue_gpu{{gpu_selector}};
 
+        // print device information
+        std::cout << "DEVICE A = "
+                  << queue_cpu.get_device().get_info<sycl::info::device::name>()
+                  << "\n" << std::endl;
+
+       std::cout << "DEVICE B = "
+                  << queue_gpu.get_device().get_info<sycl::info::device::name>()
+                  << "\n" << std::endl;
+
         // compute something 
 
    }catch{exception e};
@@ -106,7 +115,9 @@ int main()
 
 ## 4.4. Kernel programming
 
-Programming in DPC++ is kernel based as opposed loop based (seen in C/C++). Rather than computing using iterations for input data, instances of input data are used. 
+Since DPC++ is about writing codes for specific devices, programming in DPC++ is kernel based as opposed loop based (seen in C/C++). Codes for specific devices are encapsulated in kernels.
+
+<!--Rather than computing using iterations for input data, instances of input data are used. -->
 
 ## 4.5. Memory and Data Management
 
