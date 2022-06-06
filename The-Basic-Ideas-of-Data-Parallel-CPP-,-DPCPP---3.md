@@ -70,7 +70,7 @@ As a way of handling device-code (also architecture-code) mapping, DPC++ uses `q
 
 * `sycl::device_selector{}` is the device class in the sycl namespace. `device` can be `default`, `cpu`, `gpu`, `accelerator`, INTEL::fpga_selector, depending on what device a code is to run.
 
-* The information about the device on which a specific code is run can be obtained using the .get_device().get_info<sycl::info::device::name>() member.
+* The information about the device on which a specific code is run can be obtained using the `get_info` member function.
 
 2. Queues can only be mapped to a single device at a time. That is, one queue per device.
 
