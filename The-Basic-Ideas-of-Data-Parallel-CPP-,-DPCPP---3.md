@@ -66,6 +66,7 @@ The following DPC++ optimizations are available to use when compiling a DPC++ pr
 
 A simple makefile for compiling a DPC++ program can be written as follows:
     
+```c++
          COMPILER = dpcpp
          DPC_OPTIMIZATION = -fsycl -fsycl-device-code-split=per_kernel
 
@@ -76,6 +77,6 @@ A simple makefile for compiling a DPC++ program can be written as follows:
                $(COMPILER) $(DPC_OPTIMIZATION) -o $(OBJECT_FILE) $(SOURCE_FILE)
 
          clean:
-               rm -i $(OBJECT_FILE)
-               
+               rm -i $(OBJECT_FILE)            
+```
 To execute a DPC++ program, the source file is compiled and the object file is then executed by entering `./OBJECT_FILE` in a command line.
