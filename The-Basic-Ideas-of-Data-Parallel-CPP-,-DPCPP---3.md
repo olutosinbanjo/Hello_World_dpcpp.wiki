@@ -113,7 +113,21 @@ int main()
 
 ```
 
-## 4.4. Kernel programming
+## 4.4. Memory and Data Management
+
+There are three methods for managing memory and data in DPC++ - 
+
+1. Unified Shared Memory (USM) - pointer-based approach (like in C/C++) for dynamically allocated data. Memory can be allocated with -
+
+* `malloc_host` : Memory allocated on host and accessible by host only.
+* `malloc_device` : Memory allocated on device and accessible by device only.
+* `malloc_shared` : Memory allocated on either host or device, shared by host and device and accessible by host and device.
+
+2. Buffers - one-, two-, three- dimensional containers for data. Accessor objects are needed to access buffers in a DPC++ program. Daughter buffers (sub-buffers) can be created from parent buffers as a way of splitting data across multiple kernels.
+
+3. Images - special type of buffer that provides extra functionality specific to image processing. 
+
+## 4.5. Kernel programming
 
 Since DPC++ is about writing data parallel codes for specific devices, programming in DPC++ is kernel based as opposed to loop based (seen in C/C++). A a kernel is not a loop and does not have iterations. In a kernel, a single computation is defined which can be executed by a number of instances which applies to different input data. A parallel kernel, executes multiple instances of the computation simultaneously. 
 
@@ -129,19 +143,58 @@ of ND-range kernels using nested kernel constructs.
 
 <!--Rather than computing using iterations for input data, instances of input data are used. -->
 
-## 4.5. Memory and Data Management
+```c++
 
-There are three methods for managing memory and data in DPC++ - 
+#include <CL/sycl.hpp>
 
-1. Unified Shared Memory (USM) - pointer-based approach (like in C/C++) for dynamically allocated data. Memory can be allocated with -
+using namespace sycl; 
 
-* `malloc_host` : Memory allocated on host and accessible by host only.
-* `malloc_device` : Memory allocated on device and accessible by device only.
-* `malloc_shared` : Memory allocated on either host or device, shared by host and device and accessible by host and device.
+// can also use: using namespace cl::sycl; 
 
-2. Buffers - one-, two-, three- dimensional containers for data. Accessor objects are needed to access buffers in a DPC++ program. Daughter buffers (sub-buffers) can be created from parent buffers as a way of splitting data across multiple kernels.
+int main()
+{
+   try{
+        // variable declaration
+        
 
-3. Images - special type of buffer that provides extra functionality specific to image processing. 
+        // device selection
+        queue queue_cpu{host_selector{}};
+        queue queue_gpu{{gpu_selector}};
+
+        // print device information
+        std::cout << "DEVICE A = "
+                  << queue_cpu.get_device().get_info<sycl::info::device::name>()
+                  << "\n" << std::endl;
+
+        std::cout << "DEVICE B = "
+                  << queue_gpu.get_device().get_info<sycl::info::device::name>()
+                  << "\n" << std::endl;
+
+       // allocate memory with Unified Shared Memory
+       int *a = malloc_shared<int>(5 , queue_gpu);
+       int *b = malloc_shared<int>(5 , queue_gpu);
+
+        // A kernel is not a loop
+        // multiple instances of i are executed simultaneously
+       queue_gpu.submit([&] (handler &h) {
+			h.parallel_for(5, [=](id<1> idx) {	
+				int i = idx[0];
+				// compute something with arrays a and b in parallel
+				});
+			}).wait();
+	}
+
+       //free allocated memory
+      free(a, queue_gpu);
+      free(b, queue_gpu);
+
+   }catch{exception e};
+
+   return 0;
+}
+
+```
+
 
 ## 4.6. Compiling and executing a DPC++ program
 
