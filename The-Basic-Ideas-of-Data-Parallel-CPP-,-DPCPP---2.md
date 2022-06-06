@@ -150,7 +150,7 @@ Now,
 **Data Parallelism**
 ---
 
-Data parallelism a form of parallelism that focuses on the distribution of data across different computational nodes (processors) and the simultaneous execution of the same set of operations on the distributed data across different computational nodes.
+Data parallelism a form of parallelism that focuses on the distribution of data across different computational resources (- nodes, processors) and the simultaneous execution of the same set of operations on the distributed data across different computational resources.
 
 For example:
 
@@ -201,8 +201,8 @@ The wait line, is a barrier, to ensure that any stream must stop at the barrier 
 
 ✔️ A form of parallelism;
 
-✔️ Data distribution - Efficiently mapping data to different computational node;
+✔️ Data distribution - Efficiently dividing and mapping divided data to different computational resources;
 
 ✔️ Encapsulation of distributed data in a Parallel execution environment;
 
-✔️ Simultaneously performing the same set of operations on the distributed data across each node.
+✔️ Simultaneously performing the same set of operations on the distributed data across each computational resource.
