@@ -21,7 +21,15 @@ using namespace sycl;
 
 ## 4.2 The try{...}catch statement
 
-The DPC++ program uses a try{...}catch statement for handling exceptions. Exceptions could be synchronous or asynchronous.
+In DPC++ two kinds of exceptions otherwise referred to as errors can be handled - 
+* Synchronous errors. 
+* Asynchronous errors.
+
+The DPC++ program uses a try{...}catch statement for handling exceptions thrown by the runtime in the host CPU (host code exceptions) including DPC++ synchronous exceptions. 
+
+On the other hand, asynchronous exception handling is achieved by creating an error handler object, which is then associated with a device.  
+
+In this material, only synchronous error handling is considered. If you wish to see how asynchronous errors are handled, see the source files in this [project](https://github.com/olutosinbanjo/oneMKL_getrs).
 
 ```c++
 
@@ -44,4 +52,30 @@ int main()
 }
 
 ```
+## Device Management
 
+## Memory and Data Management
+
+## 4.3 Compiling and executing a DPC++ program
+
+A DPC++ source file is saved with a C++ extension - for example hello.cpp, hello.cc. 
+
+It is compiled with `dpcpp` compiler - `dpcpp -o object_file source_file`
+
+The following DPC++ optimizations are available to use when compiling a DPC++ program - `-fsycl -fsycl-device-code-split=per_kernel`
+
+A simple makefile for compiling a DPC++ program can be written as follows:
+    
+         COMPILER = dpcpp
+         DPC_OPTIMIZATION = -fsycl -fsycl-device-code-split=per_kernel
+
+         OBJECT_FILE = hello
+         SOURCE_FILE = hello.cpp
+         
+         build:
+               $(COMPILER) $(DPC_OPTIMIZATION) -o $(OBJECT_FILE) $(SOURCE_FILE)
+
+         clean:
+               rm -i $(OBJECT_FILE)
+               
+To execute a DPC++ program, the source file is compiled and the object file is then executed by entering `./OBJECT_FILE` in a command line.
