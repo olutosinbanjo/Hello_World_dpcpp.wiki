@@ -127,7 +127,7 @@ There are three methods for managing memory and data in DPC++ -
 
 3. Images - special type of buffer that provides extra functionality specific to image processing. 
 
-## 4.5. Kernel programming
+## 4.5. Kernel-based programming
 
 Since DPC++ is about writing data parallel codes for specific devices, programming in DPC++ is kernel based as opposed to loop based (seen in C/C++). A a kernel is not a loop and does not have iterations. In a kernel, a single computation is defined which can be executed by a number of instances which applies to different input data. A parallel kernel, executes multiple instances of the computation simultaneously. 
 
@@ -199,7 +199,7 @@ int main()
 
 ## 4.6. Compiling and executing a DPC++ program
 
-A DPC++ source file is saved with a C++ extension - for example hello.cpp, hello.cc. 
+A DPC++ source file is a C++ source file. It is saved with a c++ extension - *.cpp, *.cc . 
 
 It is compiled with `dpcpp` compiler - `dpcpp -o object_file source_file`
 
