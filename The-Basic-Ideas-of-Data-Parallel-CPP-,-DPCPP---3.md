@@ -76,6 +76,32 @@ As a way of handling device-code (also architecture-code) mapping, DPC++ uses `q
 
 4. Multiple different queues can be created for a single device. The codes submitted to the different queues for a single device are aggregated and performed on the device.
 
+```c++
+
+#include <CL/sycl.hpp>
+
+using namespace sycl; 
+
+// can also use: using namespace cl::sycl; 
+
+int main()
+{
+   try{
+        // variable declaration
+
+        // device selection
+        queue queue_cpu{host_selector{}};
+        queue queue_gpu{{gpu_selector}};
+
+        // compute something 
+
+   }catch{exception e};
+
+   return 0;
+}
+
+```
+
 ## 4.4. Kernel programming
 
 Programming in DPC++ is kernel based as opposed loop based (seen in C/C++). Rather than computing using iterations for input data, instances of input data are used. 
@@ -118,9 +144,5 @@ build:
 clean:
       rm -i $(OBJECT_FILE)  
           
-```
-
-```c++
-compiler
 ```
 To execute a DPC++ program, the source file is compiled and the object file is then executed by entering `./OBJECT_FILE` in a command line.
