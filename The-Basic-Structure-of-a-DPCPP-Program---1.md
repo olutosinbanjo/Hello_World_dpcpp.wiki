@@ -32,7 +32,12 @@ In the example of a heterogeneous system having CPU-GPU architectures, the CPU i
 
 Thus far, in heterogeneous systems, the host is always the CPU, and devices are co-processors (such as - GPU, FPGA, DSP, ASIC, AI chip e.t.c) which need the host in order to do work (computation). In an heterogeneous code, the host offloads (or - transfers, submits) specific code to the device, hence, the host code is the driver code of the device code.
 
-## 4.3. Synchronous and Asynchronous Program Execution
+## 4.3. Offloading Device Code
+
+
+Offloading refers to the host transferring / submitting work to a device. 
+
+## 4.4. Synchronous and Asynchronous Program Execution
 
 An heterogeneous application executing on a heterogeneous system is always initialized by the host. Synchronous program execution refers to the host side program execution; whereas asynchronous program execution refers to the device side program execution.
 
@@ -40,6 +45,6 @@ In a DPC++ program, the host code runs synchronously from the device code; it ru
 
 The device code on the other hand runs asynchronously from the host code; it executes kernels and other actions on devices when the necessary dependences are met. Whatever program that is executed on the device is asynchronous to the host code, thus, to access device data on the host, a blocking mechanism like the `sycl::host_accessor`, a `queue.memcpy` is called for all enqueued kernels (device codes).
 
-## 4.4. Single Source
+## 4.5. Single Source
 
 DPC++ eliminates the need to maintain separate code bases for host and device code respectively. A source file does not have to be divided into source file for host code and source file for device (kernel) code (it is also possible to divide, but there is no need to!).
