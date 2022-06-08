@@ -1,4 +1,4 @@
-## 4.4. Device Management
+## 4.5. Device Management
 
 DPC++ is a programming model that targets both homogeneous and heterogeneous systems (also processors). 
 
@@ -59,7 +59,7 @@ int main()
 
 ```
 
-## 4.5. Memory and Data Management
+## 4.6. Memory and Data Management
 
 There are three methods for managing memory and data in DPC++ - 
 
@@ -73,7 +73,7 @@ There are three methods for managing memory and data in DPC++ -
 
 3. Images - special type of buffer that provides extra functionality specific to image processing. 
 
-## 4.5. Kernel-based programming
+## 4.7. Kernel-based programming
 
 Since DPC++ is about writing data parallel codes for specific devices, programming in DPC++ is kernel based as opposed to loop based (seen in C/C++). A a kernel is not a loop and does not have iterations. In a kernel, a unit (single) computation is defined which can be executed by a number of instances which applies to different input data. A parallel kernel, executes multiple instances of the computation simultaneously. 
 
