@@ -121,20 +121,8 @@ using namespace sycl;
 int main()
 {
 
-  // start of synchronous error hanlder
-   try{
         // variable declaration
         ...
-
-        // user defined asynchronous error handler
-        auto async_error_handler = [&] (cl::sycl::exception_list exceptions) {
-          for (auto const& e : exceptions) {
-			try{
-				std::rethrow_exception(e);
-			} catch(exception const e) {
-				std::cout << "Unexpected exception caught during asynchronous operation:\n" << e.what() << std::endl;
-			}
-		}
 
         // device selection
         queue queue_cpu{host_selector{}, async_error_handler};
@@ -172,11 +160,6 @@ int main()
        //free allocated memory
       free(a, queue_gpu);
       free(b, queue_gpu);
-
-   }catch{exception const e} {
-      std::cout << "Unexpected exception caught during synchronous call to SYCL API:\n" << e.what() << std::endl;
-   }
-   // end of synchronous error handler
 
    return 0;
 }
