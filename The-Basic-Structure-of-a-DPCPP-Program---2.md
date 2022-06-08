@@ -120,13 +120,26 @@ using namespace sycl;
 
 int main()
 {
+
+  // start of synchronous error hanlder
    try{
         // variable declaration
-        
+        ...
+
+        // user defined asynchronous error handler
+        auto async_error_handler = [&] (cl::sycl::exception_list exceptions) {
+          for (auto const& e : exceptions) {
+			try{
+				std::rethrow_exception(e);
+			} catch(exception const e) {
+				std::cout << "Unexpected exception caught during asynchronous operation:\n" << e.what() << std::endl;
+				INFO = -1;
+			}
+		}
 
         // device selection
-        queue queue_cpu{host_selector{}};
-        queue queue_gpu{{gpu_selector}};
+        queue queue_cpu{host_selector{}, async_error_handler};
+        queue queue_gpu{{gpu_selector{}, async_error_handler};
 
         // print device information
         std::cout << "DEVICE A = "
@@ -141,8 +154,7 @@ int main()
        int *a = malloc_shared<int>(5 , queue_gpu);
        int *b = malloc_shared<int>(5 , queue_gpu);
 
-        // This is a kernel - device specific code
-        // A kernel is not a loop
+        // This is a basic data-parallel kernel 
         // multiple instances of i are executed simultaneously
         // instances of i applies to data in arrays a and b
        queue_gpu.submit([&] (handler &h) {
@@ -154,7 +166,7 @@ int main()
 				}
                         // end of kernel lambda expression
                         );
-			}).wait();   // synchronization to ensure that the command group finishes execution
+			}).wait();   // coarse-grained synchronization to ensure that the command group finishes execution
 
        // do something with array b on host
 
@@ -162,7 +174,10 @@ int main()
       free(a, queue_gpu);
       free(b, queue_gpu);
 
-   }catch{exception e};
+   }catch{exception const e} {
+      std::cout << "Unexpected exception caught during synchronous call to SYCL API:\n" << e.what() << std::endl;
+   }
+   // end of synchronous error handler
 
    return 0;
 }
