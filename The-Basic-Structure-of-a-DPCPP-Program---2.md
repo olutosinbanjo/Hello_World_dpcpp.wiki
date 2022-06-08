@@ -133,7 +133,6 @@ int main()
 				std::rethrow_exception(e);
 			} catch(exception const e) {
 				std::cout << "Unexpected exception caught during asynchronous operation:\n" << e.what() << std::endl;
-				INFO = -1;
 			}
 		}
 
