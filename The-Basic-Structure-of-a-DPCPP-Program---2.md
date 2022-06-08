@@ -101,6 +101,17 @@ of ND-range kernels using nested kernel constructs.
 
 <!--Rather than computing using iterations for input data, instances of input data are used. -->
 
+
+## 4.8. Synchronization
+
+The aim of synchronization is to synergize device code with host code. Synchronization ensures that device data is available on host and also ensures correctness of output on host. In DPC++, synchronization of queue objects can be categorized under two methods:
+
+* Coarse grain method - The use of `wait()`, `wait_and_throw()`. These methods block execution until every submitted command group (submitted where ? To the queue) has finished its task.
+
+* Fine grain method - The use of - `wait` on events; the static method `wait` on an events class, `sycl::host_accessors`, `use_mutex` when creating buffers.
+
+Read more on pages 209 - 211 - reference [2]. 
+
 ```c++
 
 #include <CL/sycl.hpp>
