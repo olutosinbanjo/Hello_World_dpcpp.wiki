@@ -36,7 +36,7 @@ Thus far, in heterogeneous systems, the host is always the CPU, and devices are 
 
 An heterogeneous application executing on a heterogeneous system is always initialized by the host. Synchronous program execution refers to the host side program execution; whereas asynchronous program execution refers to the device side program execution.
 
-In a DPC++ program, the host code runs synchronously from the device code; it runs sequentially; it is the driver code of the device code - responsible for offloading (or - transferring, submitting) work to the device, and keeps going to the end of the program. 
+In a DPC++ program, the host code runs synchronously from the device code; it runs sequentially; it is the driver code of the device code - responsible for offloading (or - transferring, submitting) work to the device, and keeps going before the submitted work is started on a device. This makes the execution on devices is asynchronous to host program execution (however, the programmer can always explicitly tie the host and device program together. But, keeping all devices active is an important criteria to high performance in any system having multiple devices. So tying host and device code execution together, might not be the most brilliant idea.
 
 The device code on the other hand runs asynchronously from the host code; it executes kernels and other actions on devices when the necessary dependences are met. Whatever program that is executed on the device is asynchronous to the host code, thus, to access device data on the host, a blocking mechanism like the `sycl::host_accessor`, a `queue.memcpy` is called for all enqueued kernels (device codes).
 
@@ -87,7 +87,7 @@ Homogeneous systems employ the use of a single kind of architecture, for example
 
 Device management comes in handy when dealing with heterogeneous systems - where there is a need to write architecture specific code. DPC++ makes this easy by allowing the single source code files - device and host code can be written in the same file. 
 
-As a way of handling device-code (also architecture-code) mapping, DPC++ uses `queues`. Queues are device-code managers, they are used to specify on what device a code should run. They encapsulate device specific codes. Codes could be computation, data accesses, as we would soon see. To be able to use queues in dpc++ one must know the following :
+As a way of handling device-code (also architecture-code) mapping, DPC++ uses `queues`. *Queues* are device-code managers, they are used to specify on what device a code should run. They encapsulate device specific codes. Codes could be computation, data accesses, as we would soon see. To be able to use queues in dpc++ one must know the following :
 
 1. The use of device selection with `sycl::queue queue_device{sycl::device_selector{}}`.
 
