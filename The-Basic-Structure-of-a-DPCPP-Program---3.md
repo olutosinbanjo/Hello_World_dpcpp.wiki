@@ -7,7 +7,7 @@ In DPC++ two kinds of exceptions otherwise referred to as errors can be handled 
 
 For synchronous errors, DPC++ uses the C++ exception handling mechanism - a try{...}catch statement for handling exceptions thrown by the runtime in the host CPU - host code exceptions (including DPC++ synchronous exceptions). 
 
-On the other hand, asynchronous exception handling is achieved by creating an error handler object, which is then associated with a device. Because by the time an asynchronous error is detected, the host code has already moved on with its program execution. And since the try{...}catch mechanism detects host code exceptions, device code exceptions would be outside the scope of the mechanism. 
+On the other hand, asynchronous exception handling is achieved by creating an error handler object, which is then associated with a device. A user defined error handler object also uses the C++ try{...}catch mechanism.
 
 
 **NOTE:** Easy pointer for differentiating synchronous errors from asynchronous errors:
@@ -22,22 +22,70 @@ In this material, only synchronous error handling is considered. If you wish to 
 
 using namespace sycl; 
 
-// can also use: using namespace cl::sycl; 
-
 int main()
 {
+
+  // start of synchronous error hanlder
    try{
         // variable declaration
+        ...
 
-        // compute something 
+        // user defined asynchronous error handler
+        auto async_error_handler = [&] (exception_list exceptions) {
+          for (auto const& e : exceptions) {
+			try{
+				std::rethrow_exception(e);
+			} catch(exception const e) {
+				std::cout << "Unexpected exception caught during asynchronous operation:\n" << e.what() << std::endl;
+			}
+		}
 
-   }catch{exception e};
+        // device selection
+        queue queue_cpu{host_selector{}, async_error_handler};
+        queue queue_gpu{{gpu_selector{}, async_error_handler};
+
+        // print device information
+        std::cout << "DEVICE A = "
+                  << queue_cpu.get_device().get_info<sycl::info::device::name>()
+                  << "\n" << std::endl;
+
+        std::cout << "DEVICE B = "
+                  << queue_gpu.get_device().get_info<sycl::info::device::name>()
+                  << "\n" << std::endl;
+
+       // allocate memory with Unified Shared Memory
+       int *a = malloc_shared<int>(5 , queue_gpu);
+       int *b = malloc_shared<int>(5 , queue_gpu);
+
+        // This is a basic data-parallel kernel 
+        // multiple instances of i are executed simultaneously
+        // instances of i applies to data in arrays a and b
+       queue_gpu.submit([&] (handler &h) {
+                        // start of kernel lambda expression
+			h.parallel_for(5, [=](id<1> idx) {	
+				int i = idx[0];
+				// compute something with arrays a and b in parallel
+
+				}
+                        // end of kernel lambda expression
+                        );
+			}).wait();   // coarse-grained synchronization to ensure that the command group finishes execution
+
+       // do something with array b on host
+
+       //free allocated memory
+      free(a, queue_gpu);
+      free(b, queue_gpu);
+
+   }catch{exception const e} {
+      std::cout << "Unexpected exception caught during synchronous call to SYCL API:\n" << e.what() << std::endl;
+   }
+   // end of synchronous error handler
 
    return 0;
 }
 
 ```
-
 ## 4.9. Compiling and executing a DPC++ program
 
 A DPC++ source file is a C++ source file. It is saved with a c++ extension - *.cpp, *.cc . 
