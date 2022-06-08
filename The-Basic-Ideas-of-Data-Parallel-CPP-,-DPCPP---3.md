@@ -1,5 +1,10 @@
 # 4.0. Basic structure of a DPC++ program
 
+DPC++ addresses problems that can be expressed as a data parallel computation. So, when we study how to use DPC++, we are studying how to efficiently solve a data-parallel problem with DPC++ programming.
+
+DPC++ is especially adapted for heterogeneous computing systems - a suite of processor architectures used to execute an application. Examples of processor architecture could be a mix of CPUs, GPUs, FPGAs, (Field Programmable Gate Arrays), DSPs (Digital Signal Processors), ASICs (Application-Specific Integrated Circuits), and AI chips (graph, neuromorphic, e.t.c.).
+
+In this section, we look at the basic structure of a DPC++ program.
  
 ## 4.1. Header File and namespace
 
@@ -19,15 +24,37 @@ using namespace sycl;
 
 ```
 
-## 4.2. The try{...}catch statement
+## 4.2. Host code and Device Code
+
+A DPC++ program typically contains a *host code* and a *device code*. Earlier, we have learnt that "DPC++ is especially adapted for heterogeneous computing systems - a suite of processor architectures used to execute an application".
+
+In the example of a heterogeneous system having CPU-GPU architectures, the CPU is the host while the GPU is the device, therefore, any code running on the CPU is called the host code, while any code running on the GPU is called the device code. 
+
+In most heterogeneous system, the host is always the CPU, and devices are co-processors (such as - GPU, FPGA, other accelerators e.t.c) which need the host in order to do work (computation). In an heterogeneous code the host offloads specific code to the device, hence, the host code is the driver code of the device code.
+
+## 4.3. Synchronous and Asynchronous Program Execution
+
+An heterogeneous application executing on a heterogeneous system is always initialized by the host. Synchronous program execution refers to the host side program execution; whereas asynchronous program execution refers to the device side program execution.
+
+In a DPC++ program, the host program runs synchronously from the device code; it runs sequentially; it is the driver code of the device code - responsible for offloading (or submitting) work to the device, and keeps going to the end of the program. 
+
+The device code on the other hand runs asynchronously from the host code; it executes kernels and other actions on devices when the necessary dependences are met. Whatever program that is executed on the device is asynchronous, for example, when using buffers, to access device data on the host, a blocking mechanism like the `sycl::host_accessor` is to be used for all enqueued kernels (device codes).
+
+## 4.4. Error handling
 
 In DPC++ two kinds of exceptions otherwise referred to as errors can be handled - 
-* Synchronous errors. 
-* Asynchronous errors.
 
-The DPC++ program uses a try{...}catch statement for handling exceptions thrown by the runtime in the host CPU (host code exceptions) including DPC++ synchronous exceptions. 
+* Synchronous errors - Errors that occur as the host program executes an operation, such as an API call or object constructor.
+* Asynchronous errors - Errors that occur on a device or when trying to launch work on a device.
 
-On the other hand, asynchronous exception handling is achieved by creating an error handler object, which is then associated with a device.  
+For synchronous errors, DPC++ uses the C++ exception handling mechanism - a try{...}catch statement for handling exceptions thrown by the runtime in the host CPU (host code exceptions) <!--including DPC++ synchronous exceptions-->. 
+
+On the other hand, asynchronous exception handling is achieved by creating an error handler object, which is then associated with a device. Because by the time an asynchronous error is detected, the host code has already moved on with its program execution. And since the try{...}catch mechanism detects host code exceptions, device code exceptions would be outside the scope of the mechanism. 
+
+
+**NOTE:** Easy pointer for differentiating synchronous errors from asynchronous errors:
+ * Synchronous error - host code error
+ *  Asynchronous error - device code error 
 
 In this material, only synchronous error handling is considered. If you wish to see how asynchronous errors are handled, see the source files in this [project](https://github.com/olutosinbanjo/oneMKL_getrs).
 
