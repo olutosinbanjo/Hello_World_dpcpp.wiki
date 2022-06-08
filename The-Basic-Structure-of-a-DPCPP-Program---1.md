@@ -26,11 +26,11 @@ using namespace sycl;
 
 ## 4.2. Host code and Device Code
 
-A DPC++ program typically contains a *host code* and a *device code*. Earlier, we have learnt that "DPC++ is especially adapted for heterogeneous computing systems - a suite of processor architectures used to execute an application".
+A DPC++ program typically contains a *host code* and a *device code* (also known as - kernel code : code specified for a device). Earlier, we have learnt that "DPC++ is especially adapted for heterogeneous computing systems - a suite of processor architectures used to execute an application".
 
 In the example of a heterogeneous system having CPU-GPU architectures, the CPU is the host while the GPU is the device, therefore, any code running on the CPU is called the host code, while any code running on the GPU is called the device code. 
 
-Thus far, in heterogeneous systems, the host is always the CPU, and devices are co-processors (such as - GPU, FPGA, e.t.c) which need the host in order to do work (computation). In an heterogeneous code the host offloads (or - transfers, submits) specific code to the device, hence, the host code is the driver code of the device code.
+Thus far, in heterogeneous systems, the host is always the CPU, and devices are co-processors (such as - GPU, FPGA, DSP, ASIC, AI chip e.t.c) which need the host in order to do work (computation). In an heterogeneous code, the host offloads (or - transfers, submits) specific code to the device, hence, the host code is the driver code of the device code.
 
 ## 4.3. Synchronous and Asynchronous Program Execution
 
@@ -42,3 +42,4 @@ The device code on the other hand runs asynchronously from the host code; it exe
 
 ## 4.4. Single Source
 
+DPC++ eliminates the need to maintain separate code bases for host and device code respectively. A source file does not have to be divided into source file for host code and source file for device (kernel) code (it is also possible to divide, but there is no need to!).
