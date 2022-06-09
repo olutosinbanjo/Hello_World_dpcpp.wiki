@@ -36,11 +36,19 @@ Thus far, in heterogeneous systems, the host is always the CPU, and devices are 
 
 Offloading refers to the host transferring / submitting work to a device. Work submitted to a device is termed *device code*; in DPC++ (and in other offload accelerator languages such as OpenCL and CUDA) a device code is a kernel; a kernel represents the parallel execution environment for the device code; it is defined through calls to `parallel_for` or `single_task` method. 
 
+In DPC++, a `queue` is the mechanism for submitting work to a device; the host program submits work to the device in form of requested `actions` and does not wait (
+
+in this chapter, we will cover task graphs, the mechanism
+that is used to run complex sequences of kernels correctly and efficiently.
+There are two things that need sequencing in an application: kernels and
+data movement. Task graphs are the mechanism that we use to achieve
+proper sequencing
+
 ## 4.4. Synchronous and Asynchronous Program Execution
 
 An heterogeneous application executing on a heterogeneous system is always initialized by the host. Synchronous program execution refers to the host side program execution; whereas asynchronous program execution refers to the device side program execution.
 
-In a DPC++ program, the host code runs synchronously from the device code; it runs sequentially; it is the driver code of the device code - responsible for offloading (or - transferring, submitting) work to the device, and keeps going before the submitted work is started on a device. This makes the execution on devices is asynchronous to host program execution (however, the programmer can always explicitly tie the host and device program together. But, keeping all devices active is an important criteria to high performance in any system having multiple devices. So tying host and device code execution together, might not be the most brilliant idea.
+In a DPC++ program, the host code runs synchronously from the device code; it runs sequentially; it is the driver code of the device code - responsible for offloading (or - transferring, submitting) work to the device, and keeps going before the submitted work is started on a device. This makes the execution on devices is asynchronous to host program execution (however, the programmer can always explicitly tie the host and device program together. But, keeping all devices active is an important criteria for high performance (page 16, reference [2]). So tying host and device code execution together, might not be the most brilliant idea.
 
 The device code on the other hand runs asynchronously from the host code; it executes kernels and other actions on devices when the necessary dependences are met. Whatever program that is executed on the device is asynchronous to the host code, thus, to access device data on the host, a blocking mechanism like the `sycl::host_accessor`, a `queue.memcpy` is called for all enqueued kernels (device codes).
 
