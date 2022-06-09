@@ -32,10 +32,9 @@ In the example of a heterogeneous system having CPU-GPU architectures, the CPU i
 
 Thus far, in heterogeneous systems, the host is always the CPU, and devices are co-processors (such as - GPU, FPGA, DSP, ASIC, AI chip e.t.c) which need the host in order to do work (computation). In an heterogeneous code, the host offloads (or - transfers, submits) specific code to the device, hence, the host code is the driver code of the device code.
 
-## 4.3. Offloading Device Code
+## 4.3. Offloading Code to A Device 
 
-
-Offloading refers to the host transferring / submitting work to a device. 
+Offloading refers to the host transferring / submitting work to a device. Work submitted to a device is termed *device code*; in DPC++ (and in other offload accelerator languages such as OpenCL and CUDA) a device code is a kernel; a kernel represents the parallel execution environment for the device code; it is defined through calls to `parallel_for` or `single_task` method. 
 
 ## 4.4. Synchronous and Asynchronous Program Execution
 
