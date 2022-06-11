@@ -34,11 +34,15 @@ Thus far, in heterogeneous systems, the host is always the CPU, and devices are 
 
 ## 4.3. Offloading Code to A Device 
 
-Offloading refers to the host transferring / submitting work to a device. Work here refers to actions that have been requested by the host program to be done on a device. Work submitted to a device is termed *device code*; a device code can include different tasks : 1. A kernel code (computational work) 2. Data transfer task (such as a memory copy) 3. Other memory operations for more control in a program (such as data access specifications). 
+Offloading refers to the host transferring / submitting work to a device. Work here refers to actions that have been requested by the host program to be done on a device. 
+
+Work submitted to a device is termed *device code*; a device code can include different tasks : 1. A kernel code (computational work) 2. Data transfer task (such as a memory copy) 3. Other memory operations for more control in a program (such as data access specifications). 
 
 In order to execute the tasks mentioned above, a mechanism that allows the host connect to the device is needed. This mechanism is a `queue`. In DPC++, a `queue` is the mechanism by which an application directs actions to a device; hence a host program will offload (direct) code to a device by the means of `queues`. As soon as the host submits the actions to the queue, it does not wait; it will continue to execute the program; while the device will execute the actions requested by the host via the `queue` asynchronously (more on this in the next section).
 
 ***Actions***
+
+Actions are work including device code that have been submitted to the device. 
 
 A `queue` can perform two kind of actions: 
 * code execution - code encapsulated by a single_task or parallel_for or parallel_for_work_group method.
@@ -50,10 +54,7 @@ In DPC++ (and in other offload accelerator languages such as OpenCL and CUDA) an
 
 ***Tasking***
 
-In DPC++, we should see every actions submitted to a queue as a task which can be ordered (or scheduled). We will soon learn in greater detail that a heterogeneous application can have multiple kernels [section 4.7. kernel-based programming]; let us talk about a task-graph here. 
- 
-in this chapter, we will cover task graphs, the mechanism
-that is used to run complex sequences of kernels correctly and efficiently.
+In DPC++, we should see every actions submitted to a queue as a task which can be ordered (or scheduled). We will soon learn in greater detail that a heterogeneous application can have multiple queues [section 4.7. kernel-based programming]. In order A task-graph is used to run complex sequences of kernels correctly and efficiently.
 There are two things that need sequencing in an application: kernels and
 data movement. Task graphs are the mechanism that we use to achieve
 proper sequencing
