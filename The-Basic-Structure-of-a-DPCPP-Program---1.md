@@ -34,15 +34,11 @@ Thus far, in heterogeneous systems, the host is always the CPU, and devices are 
 
 ## 4.3. Offloading Code to A Device 
 
-Offloading refers to the host transferring / submitting work to a device. Work here refers to actions that have been requested by the host program to be done on a device. 
+Offloading refers to the host transferring / submitting work to a device. Work here refers to actions that have been requested by the host program to be done on a device. Actions submitted to a device is termed *device code*; a device code can include different tasks : 1. A kernel code (computational work) 2. Data transfer task (such as a memory copy) 3. Other memory operations for more control in a program (such as data access specifications) 4. Some SYCL function queries.
 
-Work submitted to a device is termed *device code*; a device code can include different tasks : 1. A kernel code (computational work) 2. Data transfer task (such as a memory copy) 3. Other memory operations for more control in a program (such as data access specifications). 
+In order to execute the tasks mentioned above on a device, a mechanism that allows the host (host program) connect to the device (device program) is needed. This mechanism is a `queue`. In DPC++, a `queue` is the mechanism by which an application directs actions to a device; hence a host program will offload (direct) code to a device by the means of `queues`. As soon as the host submits the actions to the queue, it does not wait; it will continue to execute the program; while the device will execute the actions requested by the host via the `queue` only when all dependences for execution are satisfied (asynchronous execution).
 
-In order to execute the tasks mentioned above, a mechanism that allows the host connect to the device is needed. This mechanism is a `queue`. In DPC++, a `queue` is the mechanism by which an application directs actions to a device; hence a host program will offload (direct) code to a device by the means of `queues`. As soon as the host submits the actions to the queue, it does not wait; it will continue to execute the program; while the device will execute the actions requested by the host via the `queue` asynchronously (more on this in the next section).
-
-***Actions***
-
-Actions are work including device code that have been submitted to the device. 
+***More on Actions***
 
 A `queue` can perform two kind of actions: 
 * code execution - code encapsulated by a single_task or parallel_for or parallel_for_work_group method.
