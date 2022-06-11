@@ -36,7 +36,9 @@ Thus far, in heterogeneous systems, the host is always the CPU, and devices are 
 
 Offloading refers to the host transferring / submitting work to a device. Work submitted to a device is termed *device code*; in DPC++ (and in other offload accelerator languages such as OpenCL and CUDA) a device code is a kernel; a kernel represents the parallel execution environment for the device code; it is defined through calls to `parallel_for` or `single_task` method. 
 
-In DPC++, a `queue` is the mechanism for submitting work to a device; the host program submits work to the device in form of requested `actions` and does not wait (
+In DPC++, a `queue` is the mechanism by which an application directs work to a device; hence a host program will offload (direct) code to a device by the means of `queues`. A queue can perform two kind of tasks : 
+* code execution
+* memory operations 
 
 in this chapter, we will cover task graphs, the mechanism
 that is used to run complex sequences of kernels correctly and efficiently.
