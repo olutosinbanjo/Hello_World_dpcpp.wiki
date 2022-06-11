@@ -46,31 +46,18 @@ A `queue` can perform two kind of actions:
 
 ***kernel and kernel code***
 
-In DPC++ (and in other offload accelerator languages such as OpenCL and CUDA) any computational code that would run on a device is a kernel code (device codes for memory allocations should be stated before and after a kernel is invoked to ensure that kernels focus on massively parallel computations); a DPC++ kernel is a parallel execution environment for computational code executed on a device; it is defined through calls to `parallel_for` or `single_task` method. 
+In DPC++ (and in other offload accelerator languages such as OpenCL and CUDA) any computational code that would run on a device is a kernel code. The main duty pf kernels is to massively parallelize computational work, therefore, device codes for memory allocations, transfers, accesses should be stated before and after (this is with respect to the needs of a program - for example memory accesses are stated before a kernel invocation) a kernel is invoked to ensure that kernels focus on massively parallel computations. A DPC++ kernel is a parallel execution environment for computational code executed on a device; it is defined through calls to `parallel_for` or `single_task` method; and it is embedded into a queue (or wrapped by a queue submission). 
 
-Since, 
-1. a queue is a mechanism for submitting code to a device
-2. A device code is a kernel;
+***Tasking***
 
-***We can say that a kernel is embedded into a queue or say that a kernel is wrapped by a queue***. 
-
-A `queue` can perform two kind of actions: 
-* code execution - code encapsulated by a single_task or parallel_for or parallel_for_work_group method.
-* memory operations - copy operations between host and devices, fill operations to initialize memory. It should be noted that memory operations are needed we want more control.
-
-Since, 
-1. a queue is a mechanism for submitting code to a device
-2. A device code is a kernel;
-
-***We can say that a kernel is embedded into a queue or say that a kernel is wrapped by a queue***. 
-
-We will soon learn in greater detail that a heterogeneous application can have multiple kernels [section 4.7. kernel-based programming]; let us talk about a task-graph here. 
+In DPC++, we should see every actions submitted to a queue as a task which can be ordered (or scheduled). We will soon learn in greater detail that a heterogeneous application can have multiple kernels [section 4.7. kernel-based programming]; let us talk about a task-graph here. 
  
 in this chapter, we will cover task graphs, the mechanism
 that is used to run complex sequences of kernels correctly and efficiently.
 There are two things that need sequencing in an application: kernels and
 data movement. Task graphs are the mechanism that we use to achieve
 proper sequencing
+
 
 ## 4.4. Synchronous and Asynchronous Program Execution
 
