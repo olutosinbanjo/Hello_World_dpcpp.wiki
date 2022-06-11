@@ -34,7 +34,6 @@ using namespace sycl;
 
 int main()
 {
-   try{
         // variable declaration
 
         // device selection
@@ -51,8 +50,6 @@ int main()
                   << "\n" << std::endl;
 
         // compute something 
-
-   }catch{exception e};
 
    return 0;
 }
@@ -141,7 +138,8 @@ int main()
        int *a = malloc_shared<int>(5 , queue_gpu);
        int *b = malloc_shared<int>(5 , queue_gpu);
 
-        // This is a basic data-parallel kernel 
+        // This is a queue
+        // a basic data-parallel kernel is embedded in a queue 
         // multiple instances of i are executed simultaneously
         // instances of i applies to data in arrays a and b
        queue_gpu.submit([&] (handler &h) {
