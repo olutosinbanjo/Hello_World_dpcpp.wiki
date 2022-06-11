@@ -38,12 +38,13 @@ Offloading refers to the host transferring / submitting work to a device. Work h
 
 In order to execute the tasks mentioned above, a mechanism that allows the host connect to the device is needed. This mechanism is a `queue`. In DPC++, a `queue` is the mechanism by which an application directs actions to a device; hence a host program will offload (direct) code to a device by the means of `queues`. As soon as the host submits the actions to the queue, it does not wait; it will continue to execute the program; while the device will execute the actions requested by the host via the `queue` asynchronously (more on this in the next section).
 
-**Actions**
+***Actions***
+
 A `queue` can perform two kind of actions: 
 * code execution - code encapsulated by a single_task or parallel_for or parallel_for_work_group method.
-* memory operations - copy operations between host and devices, fill operations to initialize memory. It should be noted that memory operations are needed we want more control.
+* memory operations - copy operations between host and devices, fill operations to initialize memory. It should be noted that memory operations are needed when we want more control in our programs.
 
-*kernel and kernel code* 
+***kernel and kernel code***
 
 In DPC++ (and in other offload accelerator languages such as OpenCL and CUDA) any computational code that would run on a device is a kernel code (device codes for memory allocations should be stated before and after a kernel is invoked to ensure that kernels focus on massively parallel computations); a DPC++ kernel is a parallel execution environment for computational code executed on a device; it is defined through calls to `parallel_for` or `single_task` method. 
 
