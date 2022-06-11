@@ -26,7 +26,7 @@ using namespace sycl;
 
 ## 4.2. Host code and Device Code
 
-A DPC++ program typically contains a *host code* and a *device code* (also known as - kernel code : code specified for a device). Earlier, we have learnt that "DPC++ is especially adapted for heterogeneous computing systems - a suite of processor architectures used to execute an application".
+A DPC++ program typically contains a *host code* and a *device code*. Earlier, we have learnt that "DPC++ is especially adapted for heterogeneous computing systems - a suite of processor architectures used to execute an application".
 
 In the example of a heterogeneous system having CPU-GPU architectures, the CPU is the host while the GPU is the device, therefore, any code running on the CPU is called the host code, while any code running on the GPU is called the device code. 
 
@@ -34,11 +34,14 @@ Thus far, in heterogeneous systems, the host is always the CPU, and devices are 
 
 ## 4.3. Offloading Code to A Device 
 
-Offloading refers to the host transferring / submitting work to a device. Work submitted to a device is termed *device code*; in DPC++ (and in other offload accelerator languages such as OpenCL and CUDA) a device code is a kernel (another way of saying this is - a kernel code runs on a device); a kernel represents the parallel execution environment for the device code; it is defined through calls to `parallel_for` or `single_task` method. 
+Offloading refers to the host transferring / submitting work to a device. Work here refers to actions that have been requested by the host program to be done on a device. Work submitted to a device is termed *device code*; a device code can include different tasks : 1. A kernel code (computational work) 2. Data transfer task (such as a memory copy) 3. Other memory operations for more control in a program (such as data access specifications). 
 
-In DPC++, a `queue` is the mechanism by which an application directs work to a device; hence a host program will offload (direct) code to a device by the means of `queues`. A queue can perform two kind of tasks : 
-* code execution
-* memory operations 
+In order to execute the tasks mentioned above, a mechanism that allows the host connect to the device is needed. This mechanism is a `queue`. In DPC++, a `queue` is the mechanism by which an application directs actions to a device; hence a host program will offload (direct) code to a device by the means of `queues`. As soon as the host submits the actions to the queue, it does not wait; it will continue to execute the program; while the device will execute the actions requested by the host via the `queue` asynchronously (more on this in the next section).
+
+**Actions**
+A `queue` can perform two kind of actions: 
+* code execution - code encapsulated by a single_task or parallel_for or parallel_for_work_group method.
+* memory operations - copy operations between host and devices, fill operations to initialize memory. It should be noted that memory operations are needed we want more control.
 
 Since, 
 1. a queue is a mechanism for submitting code to a device
@@ -46,6 +49,22 @@ Since,
 
 ***We can say that a kernel is embedded into a queue or say that a kernel is wrapped by a queue***. 
 
+*kernel and kernel code* 
+
+In DPC++ (and in other offload accelerator languages such as OpenCL and CUDA) any computational code that would run on a device is a kernel code (device codes for memory allocations should be stated before and after a kernel is invoked to ensure that kernels focus on massively parallel computations); a DPC++ kernel is a parallel execution environment for computational code executed on a device; it is defined through calls to `parallel_for` or `single_task` method. 
+
+A `queue` can perform two kind of actions: 
+* code execution - code encapsulated by a single_task or parallel_for or parallel_for_work_group method.
+* memory operations - copy operations between host and devices, fill operations to initialize memory. It should be noted that memory operations are needed we want more control.
+
+Since, 
+1. a queue is a mechanism for submitting code to a device
+2. A device code is a kernel;
+
+***We can say that a kernel is embedded into a queue or say that a kernel is wrapped by a queue***. 
+
+We will soon learn in greater detail that a heterogeneous application can have multiple kernels [section 4.7. kernel-based programming]; let us talk about a task-graph here. 
+ 
 in this chapter, we will cover task graphs, the mechanism
 that is used to run complex sequences of kernels correctly and efficiently.
 There are two things that need sequencing in an application: kernels and
