@@ -43,15 +43,15 @@ A `queue` can perform two kind of actions:
 * code execution - code encapsulated by a single_task or parallel_for or parallel_for_work_group method.
 * memory operations - copy operations between host and devices, fill operations to initialize memory. It should be noted that memory operations are needed we want more control.
 
+*kernel and kernel code* 
+
+In DPC++ (and in other offload accelerator languages such as OpenCL and CUDA) any computational code that would run on a device is a kernel code (device codes for memory allocations should be stated before and after a kernel is invoked to ensure that kernels focus on massively parallel computations); a DPC++ kernel is a parallel execution environment for computational code executed on a device; it is defined through calls to `parallel_for` or `single_task` method. 
+
 Since, 
 1. a queue is a mechanism for submitting code to a device
 2. A device code is a kernel;
 
 ***We can say that a kernel is embedded into a queue or say that a kernel is wrapped by a queue***. 
-
-*kernel and kernel code* 
-
-In DPC++ (and in other offload accelerator languages such as OpenCL and CUDA) any computational code that would run on a device is a kernel code (device codes for memory allocations should be stated before and after a kernel is invoked to ensure that kernels focus on massively parallel computations); a DPC++ kernel is a parallel execution environment for computational code executed on a device; it is defined through calls to `parallel_for` or `single_task` method. 
 
 A `queue` can perform two kind of actions: 
 * code execution - code encapsulated by a single_task or parallel_for or parallel_for_work_group method.
