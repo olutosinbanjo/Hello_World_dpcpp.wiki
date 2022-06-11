@@ -46,7 +46,9 @@ A `queue` can perform two kind of actions:
 
 ***kernel and kernel code***
 
-In DPC++ (and in other offload accelerator languages such as OpenCL and CUDA) any computational code that would run on a device is a kernel code. The main duty pf kernels is to massively parallelize computational work, therefore, device codes for memory allocations, transfers, accesses should be stated before and after (this is with respect to the needs of a program - for example memory accesses are stated before a kernel invocation) a kernel is invoked to ensure that kernels focus on massively parallel computations. A DPC++ kernel is a parallel execution environment for computational code executed on a device; it is defined through calls to `parallel_for` or `single_task` method; and it is embedded into a queue (or wrapped by a queue submission). 
+In DPC++ (and in other offload accelerator languages such as OpenCL and CUDA) any computational code that would run on a device is a kernel code. The main duty pf kernels is to massively parallelize computational work, therefore, device codes for memory allocations, transfers, accesses should be stated before and after (this is with respect to the needs of a program - for example memory accesses are stated before a kernel invocation) a kernel is invoked to ensure that kernels focus on massively parallel computations. 
+
+A DPC++ kernel is a parallel execution environment for computational code executed on a device; it is defined through calls to `parallel_for` or `single_task` method; and it is embedded into a queue (or wrapped by a queue submission). 
 
 ***Tasking***
 
