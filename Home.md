@@ -6,19 +6,19 @@ Hello!
 
 The aim of this material is to explore the basic concepts of DPC++ with the most simple example!
 
-This material can be studied by anyone who is interested in getting started heterogeneous application development.
+This material can be studied by anyone who is familiar with C/C++ and is interested in getting started heterogeneous application development.
 
 
 # 1.1. Pre-requisite knowledge: 
 
-Basic understanding of C/C++.
+Basic - Intermediate understanding of C/C++.
 
 
 # 1.2. Task
 
-To print out *Hello World!* using an array copy.
+To print out *Hello World!* using an array / vector copy.
 
-Printing out Hello World! with a programming model as DPC++ might seem pretty naive, sorry. But, - 
+Printing out Hello World! with a programming model as DPC++ might seem pretty naive. But, - 
 
 
 ✔️ **"Little drops of water make a might ocean." - Julia A. F. Carney.**
