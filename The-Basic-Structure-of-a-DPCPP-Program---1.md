@@ -54,7 +54,7 @@ A DPC++ kernel is a parallel execution environment for computational code execut
 
 In a heterogeneous application can have multiple queues each performing different tasks (- such as kernels, data movements) [section 4.7. kernel-based programming]. It is therefore important in DPC++, to see every action requested by the host program through queue as a task which can be ordered (or scheduled). Doing this, enables the program run complex sequences of kernels correctly and efficiently. 
 
-The mechanism used to achieving proper sequencing of queues is called a `Task graph`. The `task graph` ensures that a program will execute correctly based on the dependences expressed. 
+The mechanism used to achieving proper sequencing of queues is called a `Task graph`. The `task graph` ensures that a program will execute correctly based on the dependences expressed. Dependences could be expressed with the use of `in-order queues`, `out-of-order queues`, `events` and ``buffers & accessors`. (Later we will see how to use buffers and accessors, I do not cover in-order and out-of-order queues and events, see the DPC++ textbook, chapter 8, for more details). 
 
 For example, take a program with three kernels - A, B and C.
 
@@ -93,7 +93,7 @@ execution 3: kernel B (depends on A)
 
 ```
 
-From the execution above, we see that kernel A must always execute before B, and kernel C can execute in any of the three positions. `Task graphs` in DPC++ help with this kinds of situations.
+From the execution above, we see that kernel A must always execute before B, and kernel C can execute in any of the three positions. `Task graphs` in DPC++ help with these kinds of situations.
 
 Now, how does a `task graph` work. It works using `command groups`
 
