@@ -54,7 +54,44 @@ A DPC++ kernel is a parallel execution environment for computational code execut
 
 In a heterogeneous application can have multiple queues each performing different tasks (- such as kernels, data movements) [section 4.7. kernel-based programming]. It is therefore important in DPC++, to see every action requested by the host program through queue as a task which can be ordered (or scheduled). Doing this, enables the program run complex sequences of kernels correctly and efficiently. 
 
-The mechanism used to achieving proper sequencing of queues is called a `Task graph`
+The mechanism used to achieving proper sequencing of queues is called a `Task graph`. The `task graph` ensures that a program will execute correctly based on the dependences expressed. 
+
+For example, take a program with three kernels - A, B and C.
+
+Given that the correct order of execution is A -> B , C.  (-> means depends on).
+
+There will be 2! + 1 ways to execute this program  (! - factorial and A -> B = 2! , C = 1 )
+
+We can either execute this program as:
+
+```
+execution 1: kernel A
+
+execution 2: kernel B (depends on A)
+
+execution 3: kernel C
+
+```
+
+```
+execution 1: kernel C
+
+execution 2: kernel A 
+
+execution 3: kernel B (depends on A)
+
+```
+
+```
+execution 1: kernel A
+
+execution 2: kernel C 
+
+execution 3: kernel B (depends on A)
+
+```
+
+ 
 
 
 ## 4.4. Synchronous and Asynchronous Program Execution
