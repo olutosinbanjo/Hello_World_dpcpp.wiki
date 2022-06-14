@@ -58,11 +58,11 @@ The mechanism used to achieving proper sequencing of queues is called a `Task gr
 
 For example, take a program with three kernels - A, B and C.
 
-Given that the correct order of execution is A -> B , C.  (-> means depends on).
+Given that the order of execution of the program is A <- B , C.  (<- means depends on).
 
-There will be 2! + 1 ways to execute this program  (! - factorial and A -> B = 2! , C = 1 )
+There will be 2! + 1 ways (= 3 Ways) to correctly execute this program  (! - factorial and A -> B = 2! , C = 1 )
 
-We can either execute this program as:
+**Way 1**
 
 ```
 execution 1: kernel A
@@ -73,6 +73,7 @@ execution 3: kernel C
 
 ```
 
+**Way 2**
 ```
 execution 1: kernel C
 
@@ -82,6 +83,7 @@ execution 3: kernel B (depends on A)
 
 ```
 
+**Way 3**
 ```
 execution 1: kernel A
 
@@ -91,7 +93,11 @@ execution 3: kernel B (depends on A)
 
 ```
 
- 
+From the execution above, we see that kernel A must always execute before B, and kernel C can execute in any of the three positions. `Task graphs` in DPC++ help with this kinds of situations.
+
+Now, how does a `task graph` work. It works using `command groups`
+
+Task graph 
 
 
 ## 4.4. Synchronous and Asynchronous Program Execution
