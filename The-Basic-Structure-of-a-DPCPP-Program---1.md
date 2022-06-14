@@ -48,14 +48,13 @@ A `queue` can perform two kind of actions:
 
 The concept of kernel and kernel code is not unique to DPC++, it is present in other offload accelerator languages such as OpenCL and CUDA. The main duty of kernels is to massively parallelize computational work, therefore, device codes for memory allocations, transfers, accesses should be stated before and after (this is with respect to the needs of a program - for example memory accesses are stated before a kernel invocation) a kernel is invoked to ensure that kernels focus on massively parallel computations. 
 
-A DPC++ kernel is a parallel execution environment for computational code executed on a device; it is defined through calls to `parallel_for` or `single_task` method; and it is embedded into a queue (or wrapped by a queue submission). By inference, any code wrapped by a `parallel_for` or `single_task` method is a kernel code.
+A DPC++ kernel is a parallel execution environment for computational code executed on a device; it is defined through calls to `parallel_for` or `single_task` method; and it is embedded into a queue or wrapped by a queue submission; and any code wrapped by a `parallel_for` or `single_task` method is a kernel code.
 
 ***Tasking***
 
-In DPC++, we should see every actions submitted to a queue as a task which can be ordered (or scheduled). We will soon learn in greater detail that a heterogeneous application can have multiple queues [section 4.7. kernel-based programming]. In order A task-graph is used to run complex sequences of kernels correctly and efficiently.
-There are two things that need sequencing in an application: kernels and
-data movement. Task graphs are the mechanism that we use to achieve
-proper sequencing
+In a heterogeneous application can have multiple queues each performing different tasks (- such as kernels, data movements) [section 4.7. kernel-based programming]. It is therefore important in DPC++, to see every action requested by the host program through queue as a task which can be ordered (or scheduled). Doing this, enables the program run complex sequences of kernels correctly and efficiently. 
+
+The mechanism used to achieving proper sequencing of queues is called a `Task graph`
 
 
 ## 4.4. Synchronous and Asynchronous Program Execution
