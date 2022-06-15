@@ -16,11 +16,9 @@ Furthermore, DPC++/SYCL* 2020 uses the `sycl` namespace (DPC++/SYCL* 1.2.1 uses 
 
 ```c++
 
-#include <CL/sycl.hpp>
-
-using namespace sycl;
-
-// can also use: using namespace cl::sycl; 
+1 #include <CL/sycl.hpp>
+2
+3 using namespace sycl;   // can also use: using namespace cl::sycl; 
 
 ```
 
