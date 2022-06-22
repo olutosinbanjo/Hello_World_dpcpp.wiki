@@ -126,7 +126,7 @@ int main()
 
         // device selection
         queue queue_cpu{host_selector{}};
-        queue queue_gpu{{gpu_selector{}};
+        queue queue_gpu{gpu_selector{}};
 
         // print device information
         std::cout << "DEVICE A = "
