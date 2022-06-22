@@ -97,6 +97,8 @@ of ND-range kernels using nested kernel constructs.
 
 * Kernels written to support interoperability with other API's.
 
+The codes in this material use kernels represented as lambda expressions. Dig deep about kernel representations in chapter 10, reference 2.
+
 <!--Rather than computing using iterations for input data, instances of input data are used. -->
 
 
@@ -139,26 +141,35 @@ int main()
        int *a = malloc_shared<int>(5 , queue_gpu);
        int *b = malloc_shared<int>(5 , queue_gpu);
 
-        // This is a queue
-        // a basic data-parallel kernel is embedded in a queue 
-        // multiple instances of i are executed simultaneously
-        // instances of i applies to data in arrays a and b
+        /* *******************************************************
+         * At this point code is offloaded to the device.
+         * This is a queue;
+         * a basic data-parallel kernel is embedded in a queue 
+         * multiple instances of i are executed simultaneously
+         * instances of i applies to data in arrays a and b
+         *
+         *********************************************************/
+
+       // start of command group
        queue_gpu.submit([&] (handler &h) {
+                        // start of device code
                         // start of kernel lambda expression
 			h.parallel_for(5, [=](id<1> idx) {	
 				int i = idx[0];
 				// compute something with arrays a and b in parallel
-
-				}
-                        // end of kernel lambda expression
-                        );
+                                ...
+				});
+                       // end of kernel lambda expression
+                       // end of device code
 			}).wait();   // coarse-grained synchronization to ensure that the command group finishes execution
+     // end of command group
 
-       // do something with array b on host
+    // do something with array b on host
+    ...
 
-       //free allocated memory
-      free(a, queue_gpu);
-      free(b, queue_gpu);
+   //free allocated memory
+    free(a, queue_gpu);
+    free(b, queue_gpu);
 
    return 0;
 }
