@@ -112,14 +112,14 @@ A simple makefile for compiling a DPC++ program can be written as follows:
 ```c++
 
 COMPILER = dpcpp
-DPC_FLAGS = -fsycl -fsycl-device-code-split=per_kernel
-# DPC_FLAG_UNNAMED_LAMBDA = -fsycl-unnamed-lambda
+DPCPP_FLAGS = -fsycl -fsycl-device-code-split=per_kernel
+# DPCPP_FLAG_UNNAMED_LAMBDA = -fsycl-unnamed-lambda
 
 OBJECT_FILE = hello
 SOURCE_FILE = hello.cpp
          
 build:
-      $(COMPILER) $(DPC_FLAGS) -o $(OBJECT_FILE) $(SOURCE_FILE)
+      $(COMPILER) $(DPCPP_FLAGS) -o $(OBJECT_FILE) $(SOURCE_FILE)
 
 clean:
       rm -i $(OBJECT_FILE)  
