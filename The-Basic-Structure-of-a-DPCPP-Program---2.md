@@ -28,13 +28,12 @@ As a way of handling device-code (also architecture-code) mapping, DPC++ uses `q
 
 #include <CL/sycl.hpp>
 
-using namespace sycl; 
-
-// can also use: using namespace cl::sycl; 
+using namespace sycl;  // can also use: using namespace cl::sycl; 
 
 int main()
 {
         // variable declaration
+        ...
 
         // device selection
         queue queue_cpu{host_selector{}};
@@ -49,7 +48,9 @@ int main()
                   << queue_gpu.get_device().get_info<sycl::info::device::name>()
                   << "\n" << std::endl;
 
-        // compute something 
+        // compute something
+        ...
+
 
    return 0;
 }
