@@ -8,12 +8,12 @@ The aim of this material is to explore the basic concepts of DPC++ with the most
 
 This material can be studied by anyone who is familiar with C/C++ and is interested in getting started heterogeneous application development.
 
-
+---
 # 1.1. Pre-requisite knowledge: 
 
 Basic - Intermediate understanding of C/C++.
 
-
+---
 # 1.2. Task
 
 To print out *Hello World!* using an array / vector copy.
@@ -27,6 +27,7 @@ Printing out Hello World! with a programming model as DPC++ might seem pretty na
 
 ✔️ **"Wisdom is the principal thing; therefore get wisdom: and with all thy getting, get understanding." - King Solomon**
 
+---
 # 1.3. Tools for following this material
 
 <p align="center">
@@ -48,13 +49,14 @@ The DevCloud is a free remote development environment for learning about and pro
 
 Please note that: You can also set up the Intel® oneAPI Base Toolkit on your computer by downloading the installer from [here](https://www.intel.com/content/www/us/en/developer/tools/oneapi/toolkits.html#base-kit)
 
-
+---
 # 1.4. Following the material
 
 Having signed up for a free devcloud account: please do the following: 
 
 (*To know how to configure the DevCloud to use HTTPS and SSH for git clone, please check this article: [Cloning a git repository hosted on github.com or gitlab.com in Intel® DevCloud](https://devmesh.intel.com/post/1025129/cloning-a-git-repository-hosted-on-github-com-or-gitlab-com-in-intel-devcloud))*.
 
+---
 ## 1.4.1. With git clone - DevCloud 
 
          >> On your local terminal (linux, cygwin, mingw64, e.t.c), communicate with your remote devcloud account (terminal - programming and runtime environment) :
@@ -99,7 +101,8 @@ Having signed up for a free devcloud account: please do the following:
          
          
 Read about the Intel® Xeon® E-2176G CPU [here](https://www.intel.com/content/www/us/en/products/sku/134860/intel-xeon-e2176g-processor-12m-cache-up-to-4-70-ghz/specifications.html).
-          
+
+---          
 ## 1.4.2. Without git clone - DevCloud
 
           >> download zip folder from github.com
