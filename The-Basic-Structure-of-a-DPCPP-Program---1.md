@@ -93,10 +93,6 @@ execution 3: kernel B (depends on A)
 
 From the execution above, we see that kernel A must always execute before B, and kernel C can execute in any of the three positions. `Task graphs` in DPC++ help with these kinds of situations.
 
-Now, how does a `task graph` work. It works using `command groups`
-
-Task graph 
-
 
 ## 4.4. Synchronous and Asynchronous Program Execution
 
