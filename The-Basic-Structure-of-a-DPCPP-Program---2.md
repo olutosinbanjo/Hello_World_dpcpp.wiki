@@ -152,15 +152,17 @@ int main()
 
        // start of command group
        queue_gpu.submit([&] (handler &h) {
+                        // This is the start of the DPC++ kernel
                         // start of device code
-                        // start of kernel lambda expression
-			h.parallel_for(5, [=](id<1> idx) {	
+			h.parallel_for(5, [=](id<1> idx) {
+                                // start of kernel code	
 				int i = idx[0];
 				// compute something with arrays a and b in parallel
                                 ...
+                                // end of kernel code
 				});
-                       // end of kernel lambda expression
                        // end of device code
+                       // This is the end of the DPC++ kernel
 			}).wait();   // coarse-grained synchronization to ensure that the command group finishes execution
      // end of command group
 
