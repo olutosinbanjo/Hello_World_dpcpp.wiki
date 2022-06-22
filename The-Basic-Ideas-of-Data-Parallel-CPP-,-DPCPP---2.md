@@ -50,7 +50,7 @@ Then:
 
 
 
-➕ **Condition 1 : Two boxes can be moved at a time**
+➕ **Condition 2 : Two boxes can be moved at a time**
 ---
 
 Then:
