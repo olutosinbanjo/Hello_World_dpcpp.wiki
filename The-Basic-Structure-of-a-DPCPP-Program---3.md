@@ -57,25 +57,38 @@ int main()
        int *a = malloc_shared<int>(5 , queue_gpu);
        int *b = malloc_shared<int>(5 , queue_gpu);
 
-        // This is a basic data-parallel kernel 
-        // multiple instances of i are executed simultaneously
-        // instances of i applies to data in arrays a and b
+        /* *******************************************************
+         * At this point code is offloaded to the device.
+         * This is a queue;
+         * a basic data-parallel kernel is embedded in a queue 
+         * multiple instances of i are executed simultaneously
+         * instances of i applies to data in arrays a and b
+         *
+         *********************************************************/
+
+       // start of command group
        queue_gpu.submit([&] (handler &h) {
-                        // start of kernel lambda expression
-			h.parallel_for(5, [=](id<1> idx) {	
+                        // This is the start of the DPC++ kernel
+                        // start of device code
+			h.parallel_for(5, [=](id<1> idx) {
+                                // start of kernel code	
 				int i = idx[0];
 				// compute something with arrays a and b in parallel
-
-				}
-                        // end of kernel lambda expression
-                        );
+                                ...
+                                // end of kernel code
+				});
+                       // end of device code
+                       // This is the end of the DPC++ kernel
 			}).wait();   // coarse-grained synchronization to ensure that the command group finishes execution
+     // end of command group
 
-       // do something with array b on host
 
-       //free allocated memory
-      free(a, queue_gpu);
-      free(b, queue_gpu);
+    // do something with array b on host
+    ...
+
+   //free allocated memory
+   free(a, queue_gpu);
+   free(b, queue_gpu);
 
    }catch{exception const e} {
       std::cout << "Unexpected exception caught during synchronous call to SYCL API:\n" << e.what() << std::endl;
@@ -99,13 +112,14 @@ A simple makefile for compiling a DPC++ program can be written as follows:
 ```c++
 
 COMPILER = dpcpp
-DPC_OPTIMIZATION = -fsycl -fsycl-device-code-split=per_kernel
+DPC_FLAGS = -fsycl -fsycl-device-code-split=per_kernel
+# DPC_FLAG_UNNAMED_LAMBDA = -fsycl-unnamed-lambda
 
 OBJECT_FILE = hello
 SOURCE_FILE = hello.cpp
          
 build:
-      $(COMPILER) $(DPC_OPTIMIZATION) -o $(OBJECT_FILE) $(SOURCE_FILE)
+      $(COMPILER) $(DPC_FLAGS) -o $(OBJECT_FILE) $(SOURCE_FILE)
 
 clean:
       rm -i $(OBJECT_FILE)  
