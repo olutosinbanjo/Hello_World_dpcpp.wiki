@@ -11,7 +11,7 @@ Let's get into talking about the code line-by-line.
 
 ## Preprocessor directives 
 
-***Lines 15 - 17:***
+*Lines 15 - 17:*
 
 ```c++ 
 #include <CL/sycl.hpp>
@@ -22,9 +22,9 @@ Let's get into talking about the code line-by-line.
 
 Line 15:  Contains the inclusion of the SYCL header file which controls every SYCL constructs in the program. One, might wonder why I do not explicitly include the standard c++ library for input and output (since the value of the receiver array will be outputted). This is because, the `CL/sycl.hpp` header includes other header files too; so, by including it, we get all of the additional header files it includes.
 
-Line 17: This is the size of the dynamically allocated array; it is defined using a macro. Any occurrence of the identifier, `N` in the `main` function is actively replaced by the constant value `12`. <--! and it belongs to the global scope.--> 
- 
----
+Line 17: This is the size of the dynamically allocated array; it is defined using a macro. Any occurrence of the identifier, `N` in the `main` function is actively replaced by the constant value `12`. <!-- and it belongs to the global scope.--> 
 
-*NOTE:* It is best practice to use explicit namespace prefixes to access identifiers defined in a namespace; so I do not include the directive statement `using namespace sycl` 
+## Namespace
+
+It is best practice to use explicit namespace prefixes to access identifiers defined in a namespace; so I do not include the directive statement `using namespace sycl` 
 
