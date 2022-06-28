@@ -1,4 +1,4 @@
-# src/usm_hello_world.cpp
+# 5.0. src/usm_hello_world.cpp
 
 In this program, we make use of two dynamically allocated arrays, a and b, the sender and receiver array respectively.
 
@@ -9,9 +9,9 @@ Finally, the value of the receiver array is printed on the host.
 Let's get into talking about the code line-by-line.
 
 
-## Preprocessor directives 
+## 5.1. Preprocessor directives 
 
-*Lines 15 - 17:*
+**Lines 15 - 17:**
 
 ```c++ 
 #include <CL/sycl.hpp>
@@ -24,7 +24,7 @@ Line 15:  Contains the inclusion of the SYCL header file which controls every SY
 
 Line 17: This is the size of the dynamically allocated array; it is defined using a macro. Any occurrence of the identifier, `N` in the `main` function is actively replaced by the constant value `12`. <!-- and it belongs to the global scope.--> 
 
-## Namespace
+## 5.2. Namespace
 
 It is best practice to use explicit namespace prefixes to access identifiers defined in a namespace; so I do not include the directive statement `using namespace sycl` 
 
