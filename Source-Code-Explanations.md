@@ -11,7 +11,7 @@ Let's get into talking about the code line-by-line.
 
 ## 5.1. Preprocessor directives 
 
-**Lines 15 - 17:**
+**Lines 15 - 17 :**
 
 ```c++ 
 #include <CL/sycl.hpp>
@@ -20,9 +20,9 @@ Let's get into talking about the code line-by-line.
 
 ```
 
-**Line 15** :  Contains the inclusion of the SYCL header file which controls every SYCL constructs in the program. One, might wonder why I do not explicitly include the standard c++ library for input and output (since the value of the receiver array will be outputted). This is because, the `CL/sycl.hpp` header includes other header files too; so, by including it, we get all of the additional header files it includes.
+**Line 15 :**  Contains the inclusion of the SYCL header file which controls every SYCL constructs in the program. One, might wonder why I do not explicitly include the standard c++ library for input and output (since the value of the receiver array will be outputted). This is because, the `CL/sycl.hpp` header includes other header files too; so, by including it, we get all of the additional header files it includes.
 
-**Line 17** : This is the size of the dynamically allocated array; it is defined using a macro. Any occurrence of the identifier, `N` in the `main` function is actively replaced by the constant value `12`. <!-- and it belongs to the global scope.--> 
+**Line 17 :** This is the size of the dynamically allocated array; it is defined using a macro. Any occurrence of the identifier, `N` in the `main` function is actively replaced by the constant value `12`. <!-- and it belongs to the global scope.--> 
 
 ## 5.2. Namespace
 
@@ -30,11 +30,11 @@ It is best practice to use explicit namespace prefixes to access identifiers def
 
 ## 5.3. main function
 
-**Lines 19 - 95** : Is a collection of statements that make up the main function.
+**Lines 19 - 95 :**  Is a collection of statements that make up the main function.
 
-**Lines 21 - 92** : The try{}catch{} block is a synchronous error handler; it catches host program related errors. (I do not create a user-defined object for device errors in this program). If you would like to see an instance of asynchronous error handling see this [project on tridiagonal solvers with oneMKL getrs()](https://github.com/olutosinbanjo/oneMKL_getrs).
+**Lines 21 - 92 :**  The try{}catch{} block is a synchronous error handler; it catches host program related errors. (I do not create a user-defined object for device errors in this program). If you would like to see an instance of asynchronous error handling see this [project on tridiagonal solvers with oneMKL getrs()](https://github.com/olutosinbanjo/oneMKL_getrs).
 
-**Line 25** : A queue is created to select the gpu device on which the copy will be performed on.
+**Line 25 :** A queue is created to select the gpu device on which the copy will be performed on.
 
 ```c++
         // select device
