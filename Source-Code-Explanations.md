@@ -41,10 +41,21 @@ It is best practice to use explicit namespace prefixes to access identifiers def
 	sycl::queue queue_device{sycl::gpu_selector{}};
 ```
 
-**Lines 28 - 29** : The sender and receiver arrays are both allocated using `malloc_shared`. Here, memory is allocated on device, shared by host and device and accessible by host and device.
+**Lines 28 - 29 :** The sender and receiver arrays are both allocated using `malloc_shared`. Here, memory is allocated on device, shared by host and device and accessible by host and device.
 
 ```c++
         // dynamically allocate arrays
         char *a = sycl::malloc_shared<char>(N , queue_device);
 	char *b = sycl::malloc_shared<char>(N , queue_device);
+```
+
+**Lines : Null array check 
+
+```c++
+        // check null array
+	if ( (a == NULL) || (b == NULL) ){
+		std::cout << "Could not allocate memory\n!" << std::endl;
+		std::cout << "NULL ARRAY FOUND IN main function()! Exiting...\n" << std::endl;
+		exit(EXIT_FAILURE);
+	}
 ```
