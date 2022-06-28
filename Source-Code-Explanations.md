@@ -20,9 +20,9 @@ Let's get into talking about the code line-by-line.
 
 ```
 
-Line 15:  Contains the inclusion of the SYCL header file which controls every SYCL constructs in the program. One, might wonder why I do not explicitly include the standard c++ library for input and output (since the value of the receiver array will be outputted). This is because, the `CL/sycl.hpp` header includes other header files too; so, by including it, we get all of the additional header files it includes.
+**Line 15** :  Contains the inclusion of the SYCL header file which controls every SYCL constructs in the program. One, might wonder why I do not explicitly include the standard c++ library for input and output (since the value of the receiver array will be outputted). This is because, the `CL/sycl.hpp` header includes other header files too; so, by including it, we get all of the additional header files it includes.
 
-Line 17: This is the size of the dynamically allocated array; it is defined using a macro. Any occurrence of the identifier, `N` in the `main` function is actively replaced by the constant value `12`. <!-- and it belongs to the global scope.--> 
+**Line 17** : This is the size of the dynamically allocated array; it is defined using a macro. Any occurrence of the identifier, `N` in the `main` function is actively replaced by the constant value `12`. <!-- and it belongs to the global scope.--> 
 
 ## 5.2. Namespace
 
@@ -37,13 +37,14 @@ It is best practice to use explicit namespace prefixes to access identifiers def
 **Line 25** : A queue is created to select the gpu device on which the copy will be performed on.
 
 ```c++
-// select device
+        // select device
 	sycl::queue queue_device{sycl::gpu_selector{}};
 ```
 
 **Lines 28 - 29** : The sender and receiver arrays are both allocated using `malloc_shared`. Here, memory is allocated on device, shared by host and device and accessible by host and device.
 
 ```c++
+        // dynamically allocate arrays
         char *a = sycl::malloc_shared<char>(N , queue_device);
 	char *b = sycl::malloc_shared<char>(N , queue_device);
 ```
