@@ -28,3 +28,9 @@ Line 17: This is the size of the dynamically allocated array; it is defined usin
 
 It is best practice to use explicit namespace prefixes to access identifiers defined in a namespace; so I do not include the directive statement `using namespace sycl` 
 
+## 5.3. main function
+
+
+**Lines 19 - 95** : Is a collection of statements that make up the main function.
+
+**Lines 21 - 92** : The try{}catch{} block is a synchronous error handler; it catches host program related errors. (I do not create a user-defined object for device errors in this program). If you would like to see an instance of asynchronous error handling see this [project on tridiagonal solvers with oneMKL getrs()](https://github.com/olutosinbanjo/oneMKL_getrs)
