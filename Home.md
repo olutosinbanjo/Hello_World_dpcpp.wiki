@@ -18,7 +18,8 @@ Basic - Intermediate understanding of C/C++.
 
 To print out *Hello World!* using an array / vector copy.
 
-Printing out Hello World! with a programming model as DPC++ might seem pretty naive. But, - 
+Printing out Hello World! with a programming model as DPC++ might seem pretty basic. This may make some of the concepts shown here seem too much.
+However, keep in mind that these concepts are designed to be used for computational and data intensive as well as more complex programs, and will be of much use in such a context. 
 
 
 ✔️ **"Little drops of water make a might ocean." - Julia A. F. Carney.**
