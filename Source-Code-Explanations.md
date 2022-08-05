@@ -6,12 +6,8 @@ On a selected device, the value of the sender array is copied into the receiver 
 
 Finally, the value of the receiver array is printed on the host. 
 
-Let's get into talking about the code line-by-line.
 
-
-## 5.1. Preprocessor directives 
-
-**Lines 15 - 17 :**
+## 5.1. Preprocessor directives
 
 ```c++ 
 #include <CL/sycl.hpp>
