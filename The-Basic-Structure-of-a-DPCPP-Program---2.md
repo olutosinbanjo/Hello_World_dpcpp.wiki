@@ -28,7 +28,7 @@ As a way of handling device-code (also architecture-code) mapping, DPC++ uses `q
 
 #include <CL/sycl.hpp>
 
-using namespace sycl;  // can also use: using namespace cl::sycl; 
+// using namespace sycl;  // avoid this; 
 
 int main()
 {
@@ -36,8 +36,8 @@ int main()
         ...
 
         // device selection
-        queue queue_cpu{host_selector{}};
-        queue queue_gpu{{gpu_selector}};
+        sycl::queue queue_cpu{sycl::host_selector()};
+        sycl::queue queue_gpu{sycl::gpu_selector()};
 
         // print device information
         std::cout << "DEVICE A = "
@@ -116,8 +116,6 @@ The aim of synchronization is to synergize device code with host code. Synchroni
 
 #include <CL/sycl.hpp>
 
-using namespace sycl; 
-
 int main()
 {
 
@@ -125,8 +123,8 @@ int main()
         ...
 
         // device selection
-        queue queue_cpu{host_selector{}};
-        queue queue_gpu{gpu_selector{}};
+        sycl::queue queue_cpu{sycl::host_selector()};
+        sycl::queue queue_gpu{sycl::gpu_selector()};
 
         // print device information
         std::cout << "DEVICE A = "
@@ -138,8 +136,8 @@ int main()
                   << "\n" << std::endl;
 
        // allocate memory with Unified Shared Memory
-       int *a = malloc_shared<int>(5 , queue_gpu);
-       int *b = malloc_shared<int>(5 , queue_gpu);
+       int *a = sycl::malloc_shared<int>(5 , queue_gpu);
+       int *b = sycl::malloc_shared<int>(5 , queue_gpu);
 
         /* *******************************************************
          * At this point code is offloaded to the device.
