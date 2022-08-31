@@ -20,8 +20,6 @@ In this material, only synchronous error handling is considered. If you wish to 
 
 #include <CL/sycl.hpp>
 
-using namespace sycl; 
-
 int main()
 {
 
@@ -41,8 +39,8 @@ int main()
 		}
 
         // device selection
-        queue queue_cpu{host_selector{}, async_error_handler};
-        queue queue_gpu{{gpu_selector{}, async_error_handler};
+        sycl::queue queue_cpu{sycl::host_selector(), async_error_handler};
+        sycl::queue queue_gpu{{sycl::gpu_selector(), async_error_handler};
 
         // print device information
         std::cout << "DEVICE A = "
@@ -54,8 +52,8 @@ int main()
                   << "\n" << std::endl;
 
        // allocate memory with Unified Shared Memory
-       int *a = malloc_shared<int>(5 , queue_gpu);
-       int *b = malloc_shared<int>(5 , queue_gpu);
+       int *a = sycl::malloc_shared<int>(5 , queue_gpu);
+       int *b = sycl::malloc_shared<int>(5 , queue_gpu);
 
         /* *******************************************************
          * At this point code is offloaded to the device.
