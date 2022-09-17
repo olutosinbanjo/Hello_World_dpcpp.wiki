@@ -1,6 +1,6 @@
 # 5.0. src/usm_hello_world.cpp
 
-In this program, we make use of two dynamically allocated arrays, a and b, the sender and receiver array respectively.
+This first program features two dynamically allocated arrays, a and b, the sender and receiver array respectively.
 
 On a selected device, the value of the sender array is copied into the receiver array. 
 
@@ -9,26 +9,22 @@ Finally, the value of the receiver array is printed on the host.
 
 ## 5.1. Preprocessor directives
 
+* The Header file
+
 ```c++ 
 #include <CL/sycl.hpp>
 
-#define N 12
-
 ```
 
-**Line 15 :**  Contains the inclusion of the SYCL header file which controls every SYCL constructs in the program. One, might wonder why I do not explicitly include the standard c++ library for input and output (since the value of the receiver array will be outputted). This is because, the `CL/sycl.hpp` header includes other header files too; so, by including it, we get all of the additional header files it includes.
+**Line 30 :**  Contains the inclusion of the SYCL header file which controls every SYCL constructs in the program. One, might wonder why I do not explicitly include the standard c++ library for input and output (since the value of the receiver array will be outputted). This is because, the `CL/sycl.hpp` header includes other c++ header files (remember dpc++ is based on c++); so, by including it, we get all of the additional c++ header files it includes.
 
 **Line 17 :** This is the size of the dynamically allocated array; it is defined using a macro. Any occurrence of the identifier, `N` in the `main` function is actively replaced by the constant value `12`. <!-- and it belongs to the global scope.--> 
 
-## 5.2. Namespace
+## 5.2. The main function
 
-It is best practice to use explicit namespace prefixes to access identifiers defined in a namespace; so I do not include the directive statement `using namespace sycl` 
+**Lines 33 - 128 :**  Is a collection of statements that make up the main function.
 
-## 5.3. main function
-
-**Lines 19 - 95 :**  Is a collection of statements that make up the main function.
-
-**Lines 21 - 92 :**  The try{}catch{} block is a synchronous error handler; it catches host program related errors. (I do not create a user-defined object for device errors in this program). If you would like to see an instance of asynchronous error handling see this [project on tridiagonal solvers with oneMKL getrs()](https://github.com/olutosinbanjo/oneMKL_getrs).
+**Lines 34 - 126 :**  This is the try{}catch{} block for catching both synchronous and asynchronous errors. The synchronous error handler is given from lines 123 - 126, it catches host program related errors, while the asynchronous error handler is given from lines 40 -49, and it catches device related errors. (I do not create a user-defined object for device errors in this program). If you would like to see an instance of asynchronous error handling see this [project on tridiagonal solvers with oneMKL getrs()](https://github.com/olutosinbanjo/oneMKL_getrs).
 
 **Line 25 :** A queue is created to select the gpu device on which the copy will be performed on.
 
