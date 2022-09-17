@@ -9,7 +9,7 @@ Finally, the value of the receiver array is printed on the host.
 
 ## 5.1. Preprocessor directives
 
-* The Header file
+* THE SYCL HEADER FILE
 
 ```c++ 
 #include <CL/sycl.hpp>
@@ -18,13 +18,23 @@ Finally, the value of the receiver array is printed on the host.
 
 **Line 30 :**  Contains the inclusion of the SYCL header file which controls every SYCL constructs in the program. One, might wonder why I do not explicitly include the standard c++ library for input and output (since the value of the receiver array will be outputted). This is because, the `CL/sycl.hpp` header includes other c++ header files (remember dpc++ is based on c++); so, by including it, we get all of the additional c++ header files it includes.
 
-**Line 17 :** This is the size of the dynamically allocated array; it is defined using a macro. Any occurrence of the identifier, `N` in the `main` function is actively replaced by the constant value `12`. <!-- and it belongs to the global scope.--> 
-
 ## 5.2. The main function
 
 **Lines 33 - 128 :**  Is a collection of statements that make up the main function.
 
-**Lines 34 - 126 :**  This is the try{}catch{} block for catching both synchronous and asynchronous errors. The synchronous error handler is given from lines 123 - 126, it catches host program related errors, while the asynchronous error handler is given from lines 40 -49, and it catches device related errors. (I do not create a user-defined object for device errors in this program). If you would like to see an instance of asynchronous error handling see this [project on tridiagonal solvers with oneMKL getrs()](https://github.com/olutosinbanjo/oneMKL_getrs).
+* ERROR HANDLING
+
+**Lines 34 - 126 :**  This is the try{}catch{} block for catching both synchronous and asynchronous errors. The synchronous error handler is given from lines 123 - 126, it catches host program related errors, while the asynchronous error handler is a user-defined object and is given from lines 40 -49, and it catches device related errors. 
+
+* DEVICE SELECTION AND INFORMATION
+
+**Line 52: ** This line selects a gpu device using the queue mechanism. Notice also the inclusion of the asynchronous error handler object. 
+
+**Lines 55 - 57: ** This line outputs the gpu device information.
+
+* SETTING UP HOST STORAGE
+
+**Line 37:** This is the size of the dynamically allocated arrays a and b.
 
 **Line 25 :** A queue is created to select the gpu device on which the copy will be performed on.
 
