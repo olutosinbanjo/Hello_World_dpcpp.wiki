@@ -1,6 +1,9 @@
 # 5.0. src/usm_hello_world.cpp
 
-This first program features two dynamically allocated arrays, a and b, the sender and receiver array respectively.
+**NOTE:** To read this page, it is advisable to have another window linking the source codes opened. 
+
+
+This first program makes use of the unified shared memory style for data and memory management. It features two dynamically allocated arrays, a and b, the sender and receiver array respectively.
 
 On a selected device, the value of the sender array is copied into the receiver array. 
 
@@ -28,22 +31,29 @@ Finally, the value of the receiver array is printed on the host.
 
 * DEVICE SELECTION AND INFORMATION
 
-**Line 52: ** This line selects a gpu device using the queue mechanism. Notice also the inclusion of the asynchronous error handler object. 
-
-**Lines 55 - 57: ** This line outputs the gpu device information.
-
-* SETTING UP HOST STORAGE
-
-**Line 37:** This is the size of the dynamically allocated arrays a and b.
-
-**Line 25 :** A queue is created to select the gpu device on which the copy will be performed on.
+**Line 52: ** This line selects a gpu device using the queue mechanism (A queue is created to select the gpu device on which the copy will be performed on). Notice also the inclusion of the asynchronous error handler object. 
 
 ```c++
         // select device
 	sycl::queue queue_device{sycl::gpu_selector{}};
 ```
 
-**Lines 28 - 29 :** The sender and receiver arrays are both allocated using `malloc_shared`. Here, memory is allocated on device, shared by host and device and accessible by host and device.
+**Lines 55 - 57: ** This line outputs the gpu device information.
+
+```c++
+std::cout << "DEVICE = "
+          << queue_device.get_device().get_info<sycl::info::device::name>()
+          << '\n' << std::endl;
+```
+
+
+* SETTING UP HOST STORAGE
+
+Recall: The host code is the driver code for the device code.
+
+**Line 37:** This is the size of the dynamically allocated arrays a and b.
+
+**Lines 60 - 61: ** Arrays a and b (The sender and receiver array) are one dimensional arrays allocated dynamically on the gpu device using the malloc_shared. The implication of using the malloc_shared as opposed to malloc_device and malloc_host is that the allocated memory is shared and accessible by the device and host. So, there would be no need for a memory copy from the device to the host when computation on the device is finished.
 
 ```c++
         // dynamically allocate arrays
@@ -51,13 +61,43 @@ Finally, the value of the receiver array is printed on the host.
 	char *b = sycl::malloc_shared<char>(N , queue_device);
 ```
 
-**Lines : Null array check 
+**Lines 66 - 80: ** : This part of the program performs a null array check on the host device. If memory allocated is not empty, it sets the allocated memory to zeroes on the device, since memory allocated by malloc is filled with garbage value. The .wait() method is a coarse-grained synchronization method, ensuring that .memset() completes its action.
 
 ```c++
-        // check null array
-	if ( (a == NULL) || (b == NULL) ){
-		std::cout << "Could not allocate memory\n!" << std::endl;
-		std::cout << "NULL ARRAY FOUND IN main function()! Exiting...\n" << std::endl;
-		exit(EXIT_FAILURE);
-	}
+               if(a != NULL){
+                queue_device.memset(a, 0, N).wait();
+                }else{
+                        std::cout << "Could not allocate memory!\n" << std::endl;
+                        std::cout << "Array a is NULL! Exiting...\n" << std::endl;
+                        exit(EXIT_FAILURE);
+                }
+
+                if(b != NULL){
+                queue_device.memset(b, 0, N).wait();
+                }else{
+                        std::cout << "Could not allocate memory!\n" << std::endl;
+                        std::cout << "Array b is NULL! Exiting...\n" << std::endl;
+                        exit(EXIT_FAILURE);
+                }
+
+```
+
+**Lines 83 - 97:** This part of the program is a simple for loop for filling the sender array, a with the string characters *Hello World!*.
+
+```c++
+                for(int i = 0; i < N; i++)
+                {
+                        a[0] = 'H';
+                        a[1] = 'e';
+                        a[2] = 'l';
+                        a[3] = 'l';
+                        a[4] = 'o';
+                        a[5] = ' ';
+                        a[6] = 'W';
+                        a[7] = 'o';
+                        a[8] = 'r';
+                        a[9] = 'l';
+                        a[10] = 'd';
+                        a[11] = '!';
+                }
 ```
