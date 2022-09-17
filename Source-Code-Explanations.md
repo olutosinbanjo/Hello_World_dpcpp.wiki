@@ -31,17 +31,17 @@ Finally, the value of the receiver array is printed on the host.
 
 * DEVICE SELECTION AND INFORMATION
 
-**Line 52: ** This line selects a gpu device using the queue mechanism (A queue is created to select the gpu device on which the copy will be performed on). Notice also the inclusion of the asynchronous error handler object. 
+**Line 52:** This line selects a gpu device using the queue mechanism (A queue is created to select the gpu device on which the copy will be performed on). Notice also the inclusion of the asynchronous error handler object. 
 
 ```c++
         // select device
 	sycl::queue queue_device{sycl::gpu_selector{}};
 ```
 
-**Lines 55 - 57: ** This line outputs the gpu device information.
+**Lines 55 - 57:** This line outputs the gpu device information.
 
 ```c++
-std::cout << "DEVICE = "
+          std::cout << "DEVICE = "
           << queue_device.get_device().get_info<sycl::info::device::name>()
           << '\n' << std::endl;
 ```
@@ -53,7 +53,7 @@ Recall: The host code is the driver code for the device code.
 
 **Line 37:** This is the size of the dynamically allocated arrays a and b.
 
-**Lines 60 - 61: ** Arrays a and b (The sender and receiver array) are one dimensional arrays allocated dynamically on the gpu device using the malloc_shared. The implication of using the malloc_shared as opposed to malloc_device and malloc_host is that the allocated memory is shared and accessible by the device and host. So, there would be no need for a memory copy from the device to the host when computation on the device is finished.
+**Lines 60 - 61:** Arrays a and b (The sender and receiver array) are one dimensional arrays allocated dynamically on the gpu device using the malloc_shared. The implication of using the malloc_shared as opposed to malloc_device and malloc_host is that the allocated memory is shared and accessible by the device and host. So, there would be no need for a memory copy from the device to the host when computation on the device is finished.
 
 ```c++
         // dynamically allocate arrays
@@ -61,7 +61,7 @@ Recall: The host code is the driver code for the device code.
 	char *b = sycl::malloc_shared<char>(N , queue_device);
 ```
 
-**Lines 66 - 80: ** : This part of the program performs a null array check on the host device. If memory allocated is not empty, it sets the allocated memory to zeroes on the device, since memory allocated by malloc is filled with garbage value. The .wait() method is a coarse-grained synchronization method, ensuring that .memset() completes its action.
+**Lines 66 - 80:**  This part of the program performs a null array check on the host device. If memory allocated is not empty, it sets the allocated memory to zeroes on the device, since memory allocated by malloc is filled with garbage value. The .wait() method is a coarse-grained synchronization method, ensuring that .memset() completes its action.
 
 ```c++
                if(a != NULL){
@@ -101,3 +101,27 @@ Recall: The host code is the driver code for the device code.
                         a[11] = '!';
                 }
 ```
+
+* DEVICE CODE COMPUTATION
+
+**Lines 100 - 108:** This part of the program is the device code. Let's break things down - 
+```c++
+               // define kernel to do array copy on selected device
+                sycl::range<1> size{N};
+                {
+                        queue_device.submit([&] (sycl::handler &h) {
+                                h.parallel_for(size, [=](sycl::id<1> idx) {
+                                        int i = idx[0];
+                                        b[i] = a[i];
+                                        });
+                                }).wait();
+                }
+``` 
+
+** Creating a command group handler - For encapsulating all actions to be performed by the device. 
+
+```c++
+     queue_device.submit([&] (sycl::handler &h) 
+```
+
+** 
