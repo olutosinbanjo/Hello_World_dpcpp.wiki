@@ -118,12 +118,10 @@ Recall: The host code is the driver code for the device code.
                 }
 ``` 
 
-* Creating a command group handler - For encapsulating all actions to be performed by the device. In the command group, dataThis helps in the correct executing of the device codeof 
-
-group is a way to encapsulate a device-side operation and all its data dependencies in a single object by grouping all the related commands (function calls). Effectively, what this achieves is preventing data race conditions, resource leaking and other problems by letting the SYCL runtime know the prerequisites for executing device-side code correctly.
-
+* Creating a command group handler - For encapsulating all actions (function calls, data dependencies) to be performed by the device. A command group is useful for preventing data race conditions as it helps it helps the device know the correct order of code execution. 
 ```c++
      queue_device.submit([&] (sycl::handler &h) 
 ```
 
+* DPC++ Kernel - Line 103 is the start of a DPC++ kernel; the kernel is expressed as a `Basic data-parallel kernel` and represented as a `Lambda Expression`
 ** 
