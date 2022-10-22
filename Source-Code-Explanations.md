@@ -123,5 +123,20 @@ Recall: The host code is the driver code for the device code.
      queue_device.submit([&] (sycl::handler &h) 
 ```
 
-* DPC++ Kernel - Line 103 is the start of a DPC++ kernel; the kernel is expressed as a `Basic data-parallel kernel` and represented as a `Lambda Expression`
+* DPC++ Kernel - *Line 103* is the start of a DPC++ kernel; the kernel is expressed as a `Basic data-parallel kernel` and represented as a `Lambda Expression`. The method used in distribution of work (data) is the `parallel-for` method. 
+```c++
+  h.parallel_for(size, [=](sycl::id<1> idx) {
+```
+
+* Kernel Code - *Lines 104 - 105* represent the kernel code (device code). This code does a simple computation - Copy the content of the sender array, A to the receiving array, B.
+```c++
+ int i = idx[0];
+ b[i] = a[i];
+```
+
+* End of DPC++ Device Code - *Line 105* is the end of the kernel code; *Line 106* is the end of the kernel code as well as the end of the device code. A coarse-grain synchronization method `.wait()` is used to ensure actions (- computation) in the DPC++ kernel is completed. 
+
+*NOTE* - The `sycl::range<>` used in *line 100* is not a compulsory style;
+
+
 ** 
