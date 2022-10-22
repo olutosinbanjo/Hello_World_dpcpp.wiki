@@ -128,15 +128,50 @@ Recall: The host code is the driver code for the device code.
   h.parallel_for(size, [=](sycl::id<1> idx) {
 ```
 
-* Kernel Code - *Lines 104 - 105* represent the kernel code (device code). This code does a simple computation - Copy the content of the sender array, A to the receiving array, B.
+* Kernel Code - **Lines 104 - 105** represent the kernel code (device code). This code does a simple computation - Copy the content of the sender array, A to the receiving array, B.
 ```c++
  int i = idx[0];
  b[i] = a[i];
 ```
 
-* End of DPC++ Device Code - *Line 105* is the end of the kernel code; *Line 106* is the end of the kernel code as well as the end of the device code. A coarse-grain synchronization method `.wait()` is used to ensure actions (- computation) in the DPC++ kernel is completed. 
+* End of DPC++ Device Code - **Line 105** is the end of the kernel code; **Line 106** is the end of the kernel code as well as the end of the device code. A coarse-grain synchronization method `.wait()` is used to ensure actions (- computation) in the DPC++ kernel is completed. 
 
-*NOTE* - The `sycl::range<>` used in *line 100* is not a compulsory style;
+*NOTE* - The `sycl::range<>` in **line 100** is used to define the size of work to be done in the kernel code.  The style in which it is used to encapsulate the device code is not a compulsory style; the device code can otherwise be written as 
+```c++
+
+ queue_device.submit([&] (sycl::handler &h) {
+         h.parallel_for(N, [=](sycl::id<1> idx) {
+              int i = idx[0];
+              b[i] = a[i];
+              });
+ }).wait();
+```
+
+as well as:
+
+```c++
+
+ queue_device.submit([&] (sycl::handler &h) {
+         h.parallel_for(sycl::range(N), [=](sycl::id<1> idx) {
+              int i = idx[0];
+              b[i] = a[i];
+              });
+ }).wait();
+```
+
+and even :
+
+```c++
+
+ queue_device.submit([&] (sycl::handler &h) {
+         h.parallel_for(sycl::range<1> {N}, [=](sycl::id<1> idx) {
+              int i = idx[0];
+              b[i] = a[i];
+              });
+ }).wait();
+```
+
+Depending on the programming style preferred.
 
 
 ** 
