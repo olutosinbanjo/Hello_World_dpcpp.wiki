@@ -123,7 +123,7 @@ Recall: The host code is the driver code for the device code.
      queue_device.submit([&] (sycl::handler &h) 
 ```
 
-* DPC++ Kernel - *Line 103* is the start of a DPC++ kernel; the kernel is expressed as a `Basic data-parallel kernel` and represented as a `Lambda Expression`. The method used in distribution of work (data) is the `parallel-for` method. 
+* DPC++ Kernel - **Line 103** is the start of a DPC++ kernel; the kernel is expressed as a `Basic data-parallel kernel` and represented as a `Lambda Expression`. The method used in distribution of work (data) is the `parallel-for` method. 
 ```c++
   h.parallel_for(size, [=](sycl::id<1> idx) {
 ```
