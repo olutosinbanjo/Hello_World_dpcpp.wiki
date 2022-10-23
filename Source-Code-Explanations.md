@@ -25,9 +25,9 @@ Finally, the value of the receiver array is printed on the host.
 
 **Lines 33 - 128 :**  Is a collection of statements that make up the main function.
 
-### ERROR HANDLING
+### 5.2.1. Error Handling
 
-**Lines 34 - 126 :** This is the try{}catch{} block for catching both synchronous and asynchronous errors. The synchronous error handler is given from lines 34 - 126, it catches host program related errors, while the asynchronous error handler is a user-defined object and is given from lines 40 -49, and it catches device related errors. 
+**Lines 34 - 126 :** This is the try{}catch{} block for catching both synchronous and asynchronous errors. The synchronous error handler is given from lines 34 - 126, it catches host program related errors, while the asynchronous error handler is a user-defined object and is given from lines 40 - 49, and it catches device related errors. 
 
 * Synchronous error handler
 
@@ -57,7 +57,7 @@ try{
 	        }; 
 ```
 
-### DEVICE SELECTION AND INFORMATION
+### 5.2.2. Device Selection and Information 
 
 **Line 52:** This line selects a gpu device using the queue mechanism (A queue is created to select the gpu device on which the copy will be performed on). Notice also the inclusion of the asynchronous error handler object. 
 
@@ -74,7 +74,7 @@ try{
           << '\n' << std::endl;
 ```
 
-### SETTING UP HOST STORAGE
+### 5.2.3. Setting Up Host Storage 
 
 Recall: The host code is the driver code for the device code.
 
@@ -129,7 +129,7 @@ Recall: The host code is the driver code for the device code.
                 }
 ```
 
-### DEVICE CODE COMPUTATION
+### 5.2.4. Device Code Computation 
 
 **Lines 100 - 108:** This part of the program is the device code. Let's break things down - 
 ```c++
@@ -154,7 +154,6 @@ Recall: The host code is the driver code for the device code.
               });
  }).wait();
 ```
-
 as well as:
 
 ```c++
@@ -179,7 +178,6 @@ and even :
 
 Depending on the programming style preferred.
 
-
 * Creating a command group handler - For encapsulating all actions (function calls, data dependencies) to be performed by the device. A command group is useful for preventing data race conditions as it helps it helps the device know the correct order of code execution. 
 ```c++
      queue_device.submit([&] (sycl::handler &h) 
@@ -198,7 +196,7 @@ Depending on the programming style preferred.
 
 * End of DPC++ Device Code - **Line 105** is the end of the kernel code; **Line 106** is the end of the kernel code as well as the end of the device code. A coarse-grain synchronization method `.wait()` is used to ensure actions (- computation) in the DPC++ kernel is completed. 
 
-### ACCESSING DEVICE CODE ON HOST DEVICE
+### 5.2.5. Accessing Device Code On Host Device 
 
 The memory allocated for the receiving array is done with `malloc_shared`; this type of memory is shared and accessible by the device and host. Therefore, data stored in the receiving array can be accessed directly from the host as shown in **lines 112 - 115**
 
@@ -209,7 +207,7 @@ The memory allocated for the receiving array is done with `malloc_shared`; this 
     }
 ```
 
-### FREEING ALLOCATED MEMORY
+### 5.2.6. Freeing Allocated Memory 
 
 **Lines 118 - 120** frees memory allocated to both the sender array, a, and receiving array, b.
 
@@ -219,7 +217,7 @@ The memory allocated for the receiving array is done with `malloc_shared`; this 
     sycl::free(b, queue_device);
 ```
 
-## 5.2. Expected Result
+## 5.3. Expected Result
 
 
 
