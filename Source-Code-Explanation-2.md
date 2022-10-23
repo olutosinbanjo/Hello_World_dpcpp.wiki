@@ -3,7 +3,7 @@
 **NOTE:** To read this page, it is advisable to have another window linking the source codes opened. 
 
 
-This second program makes use of the unified shared memory style for data and memory management. It illustrates the three modes of usm memory allocation `malloc_shared`, `malloc_device` and `malloc_host`.
+This second program makes use of the unified shared memory (usm) style for data and memory management. It illustrates the three modes of usm memory allocation `malloc_shared`, `malloc_device` and `malloc_host`.
 
 The program features three dynamically allocated arrays, a, b and c, the sender, receiver and copy array respectively.
 
