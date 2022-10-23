@@ -27,7 +27,35 @@ Finally, the value of the receiver array is printed on the host.
 
 ### ERROR HANDLING
 
-**Lines 34 - 126 :**  This is the try{}catch{} block for catching both synchronous and asynchronous errors. The synchronous error handler is given from lines 123 - 126, it catches host program related errors, while the asynchronous error handler is a user-defined object and is given from lines 40 -49, and it catches device related errors. 
+**Lines 34 - 126 :** This is the try{}catch{} block for catching both synchronous and asynchronous errors. The synchronous error handler is given from lines 34 - 126, it catches host program related errors, while the asynchronous error handler is a user-defined object and is given from lines 40 -49, and it catches device related errors. 
+
+* Synchronous error handler
+
+```c++
+
+try{
+     ...
+
+}catch(sycl::exception const &e) {
+                std::cout << "Unexpected exception caught during synchronous operation:\n" << e.what() << std::endl;
+                std::terminate();
+```
+
+* Asynchronous error handler
+
+```c++
+
+ auto async_error_handler = [&] (sycl::exception_list exceptions) {
+		        for (auto const& e : exceptions) {
+			        try{
+				        std::rethrow_exception(e);
+			        } catch(sycl::exception const& e) {
+				std::cout << "Unexpected exception caught during asynchronous operation:\n" << e.what() << std::endl;
+				std::terminate();
+			        }
+		        }
+	        }; 
+```
 
 ### DEVICE SELECTION AND INFORMATION
 
@@ -45,7 +73,6 @@ Finally, the value of the receiver array is printed on the host.
           << queue_device.get_device().get_info<sycl::info::device::name>()
           << '\n' << std::endl;
 ```
-
 
 ### SETTING UP HOST STORAGE
 
@@ -163,7 +190,7 @@ Depending on the programming style preferred.
   h.parallel_for(size, [=](sycl::id<1> idx) {
 ```
 
-* Kernel Code - **Lines 104 - 105** represent the kernel code (device code). This code does a simple computation - Copy the content of the sender array, A to the receiving array, B.
+* Kernel Code - **Lines 104 - 105** represent the kernel code (device code). This code does a simple computation - Copy the content of the sender array, a, to the receiving array, b.
 ```c++
  int i = idx[0];
  b[i] = a[i];
@@ -182,7 +209,20 @@ The memory allocated for the receiving array is done with `malloc_shared`; this 
     }
 ```
 
-### Freeing Allocated Memory
+### FREEING ALLOCATED MEMORY
+
+**Lines 118 - 120** frees memory allocated to both the sender array, a, and receiving array, b.
+
+```c++
+    // free allocated memory
+    sycl::free(a, queue_device);
+    sycl::free(b, queue_device);
+```
+
+## 5.2. Expected Result
+
+
+
 
 
 
