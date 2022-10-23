@@ -25,11 +25,11 @@ Finally, the value of the receiver array is printed on the host.
 
 **Lines 33 - 128 :**  Is a collection of statements that make up the main function.
 
-* ERROR HANDLING
+### ERROR HANDLING
 
 **Lines 34 - 126 :**  This is the try{}catch{} block for catching both synchronous and asynchronous errors. The synchronous error handler is given from lines 123 - 126, it catches host program related errors, while the asynchronous error handler is a user-defined object and is given from lines 40 -49, and it catches device related errors. 
 
-* DEVICE SELECTION AND INFORMATION
+### DEVICE SELECTION AND INFORMATION
 
 **Line 52:** This line selects a gpu device using the queue mechanism (A queue is created to select the gpu device on which the copy will be performed on). Notice also the inclusion of the asynchronous error handler object. 
 
@@ -47,7 +47,7 @@ Finally, the value of the receiver array is printed on the host.
 ```
 
 
-* SETTING UP HOST STORAGE
+### SETTING UP HOST STORAGE
 
 Recall: The host code is the driver code for the device code.
 
@@ -102,7 +102,7 @@ Recall: The host code is the driver code for the device code.
                 }
 ```
 
-* DEVICE CODE COMPUTATION
+### DEVICE CODE COMPUTATION
 
 **Lines 100 - 108:** This part of the program is the device code. Let's break things down - 
 ```c++
@@ -117,6 +117,41 @@ Recall: The host code is the driver code for the device code.
                                 }).wait();
                 }
 ``` 
+
+* Data size - The `sycl::range<>` in **line 100** is used to define the size of work to be done in the kernel code. The style in which it is used to encapsulate the device code is not a compulsory style; the device code can otherwise be written as - 
+```c++
+ queue_device.submit([&] (sycl::handler &h) {
+         h.parallel_for(N, [=](sycl::id<1> idx) {
+              int i = idx[0];
+              b[i] = a[i];
+              });
+ }).wait();
+```
+
+as well as:
+
+```c++
+ queue_device.submit([&] (sycl::handler &h) {
+         h.parallel_for(sycl::range(N), [=](sycl::id<1> idx) {
+              int i = idx[0];
+              b[i] = a[i];
+              });
+ }).wait();
+```
+
+and even :
+
+```c++
+ queue_device.submit([&] (sycl::handler &h) {
+         h.parallel_for(sycl::range<1> {N}, [=](sycl::id<1> idx) {
+              int i = idx[0];
+              b[i] = a[i];
+              });
+ }).wait();
+```
+
+Depending on the programming style preferred.
+
 
 * Creating a command group handler - For encapsulating all actions (function calls, data dependencies) to be performed by the device. A command group is useful for preventing data race conditions as it helps it helps the device know the correct order of code execution. 
 ```c++
@@ -136,42 +171,18 @@ Recall: The host code is the driver code for the device code.
 
 * End of DPC++ Device Code - **Line 105** is the end of the kernel code; **Line 106** is the end of the kernel code as well as the end of the device code. A coarse-grain synchronization method `.wait()` is used to ensure actions (- computation) in the DPC++ kernel is completed. 
 
-*NOTE* - The `sycl::range<>` in **line 100** is used to define the size of work to be done in the kernel code.  The style in which it is used to encapsulate the device code is not a compulsory style; the device code can otherwise be written as 
-```c++
+### ACCESSING DEVICE CODE ON HOST DEVICE
 
- queue_device.submit([&] (sycl::handler &h) {
-         h.parallel_for(N, [=](sycl::id<1> idx) {
-              int i = idx[0];
-              b[i] = a[i];
-              });
- }).wait();
-```
-
-as well as:
+The memory allocated for the receiving array is done with `malloc_shared`; this type of memory is shared and accessible by the device and host. Therefore, data stored in the receiving array can be accessed directly from the host as shown in **lines 112 - 115**
 
 ```c++
-
- queue_device.submit([&] (sycl::handler &h) {
-         h.parallel_for(sycl::range(N), [=](sycl::id<1> idx) {
-              int i = idx[0];
-              b[i] = a[i];
-              });
- }).wait();
+    for(int i = 0; i < N; i++)
+    {
+         std::cout << b[i];
+    }
 ```
 
-and even :
-
-```c++
-
- queue_device.submit([&] (sycl::handler &h) {
-         h.parallel_for(sycl::range<1> {N}, [=](sycl::id<1> idx) {
-              int i = idx[0];
-              b[i] = a[i];
-              });
- }).wait();
-```
-
-Depending on the programming style preferred.
+### Freeing Allocated Memory
 
 
-** 
+
