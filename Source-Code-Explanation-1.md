@@ -3,7 +3,7 @@
 **NOTE:** To read this page, it is advisable to have another window linking the source codes opened. 
 
 
-This first program makes use of the unified shared memory style for data and memory management. It features two dynamically allocated arrays, a and b, the sender and receiver array respectively.
+This first program makes use of the unified shared memory (usm) style for data and memory management. It illustrates the one of the three modes of usm memory allocation - `malloc_shared`. It features two dynamically allocated arrays, a and b, the sender and receiver array respectively.
 
 On a selected device, the value of the sender array is copied into the receiver array. 
 
