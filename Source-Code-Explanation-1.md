@@ -1,4 +1,4 @@
-# 5.0. src/usm_hello_world.cpp
+# 5.0. src/hello_world_usm.cpp
 
 **NOTE:** To read this page, it is advisable to have another window linking the source codes opened. 
 
