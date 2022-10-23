@@ -1,0 +1,226 @@
+# 6.0. src/hello_world_usm2.cpp
+
+**NOTE:** To read this page, it is advisable to have another window linking the source codes opened. 
+
+
+This first program makes use of the unified shared memory style for data and memory management. It features two dynamically allocated arrays, a and b, the sender and receiver array respectively.
+
+On a selected device, the value of the sender array is copied into the receiver array. 
+
+Finally, the value of the receiver array is printed on the host. 
+
+
+# 6.1. Preprocessor directives
+
+* THE SYCL HEADER FILE
+
+```c++ 
+#include <CL/sycl.hpp>
+
+```
+
+**Line 30 :**  Contains the inclusion of the SYCL header file which controls every SYCL constructs in the program. One, might wonder why I do not explicitly include the standard c++ library for input and output (since the value of the receiver array will be outputted). This is because, the `CL/sycl.hpp` header includes other c++ header files (remember dpc++ is based on c++); so, by including it, we get all of the additional c++ header files it includes.
+
+# 6.2. The main function
+
+**Lines 33 - 128 :**  Is a collection of statements that make up the main function.
+
+## 5.2.1. Error Handling
+
+**Lines 34 - 126 :** This is the try{}catch{} block for catching both synchronous and asynchronous errors. The synchronous error handler is given from lines 34 - 126, it catches host program related errors, while the asynchronous error handler is a user-defined object and is given from lines 40 - 49, and it catches device related errors. 
+
+* Synchronous error handler
+
+```c++
+
+try{
+     ...
+
+}catch(sycl::exception const &e) {
+                std::cout << "Unexpected exception caught during synchronous operation:\n" << e.what() << std::endl;
+                std::terminate();
+```
+
+* Asynchronous error handler
+
+```c++
+
+ auto async_error_handler = [&] (sycl::exception_list exceptions) {
+		        for (auto const& e : exceptions) {
+			        try{
+				        std::rethrow_exception(e);
+			        } catch(sycl::exception const& e) {
+				std::cout << "Unexpected exception caught during asynchronous operation:\n" << e.what() << std::endl;
+				std::terminate();
+			        }
+		        }
+	        }; 
+```
+
+## 6.2.2. Device Selection and Information 
+
+**Line 52:** This line selects a gpu device using the queue mechanism (A queue is created to select the gpu device on which the copy will be performed on). Notice also the inclusion of the asynchronous error handler object. 
+
+```c++
+        // select device
+	sycl::queue queue_device{sycl::gpu_selector{}};
+```
+
+**Lines 55 - 57:** This line outputs the gpu device information.
+
+```c++
+          std::cout << "DEVICE = "
+          << queue_device.get_device().get_info<sycl::info::device::name>()
+          << '\n' << std::endl;
+```
+
+## 6.2.3. Setting Up Host Storage 
+
+Recall: The host code is the driver code for the device code.
+
+**Line 37:** This is the size of the dynamically allocated arrays a and b.
+
+**Lines 60 - 61:** Arrays a and b (The sender and receiver array) are one dimensional arrays allocated dynamically on the gpu device using the malloc_shared. The implication of using the malloc_shared as opposed to malloc_device and malloc_host is that the allocated memory is shared and accessible by the device and host. So, there would be no need for a memory copy from the device to the host when computation on the device is finished.
+
+```c++
+        // dynamically allocate arrays
+        char *a = sycl::malloc_shared<char>(N , queue_device);
+	char *b = sycl::malloc_shared<char>(N , queue_device);
+```
+
+**Lines 66 - 80:**  This part of the program performs a null array check on the host device. If memory allocated is not empty, it sets the allocated memory to zeroes on the device, since memory allocated by malloc is filled with garbage value. The .wait() method is a coarse-grained synchronization method, ensuring that .memset() completes its action.
+
+```c++
+               if(a != NULL){
+                queue_device.memset(a, 0, N).wait();
+                }else{
+                        std::cout << "Could not allocate memory!\n" << std::endl;
+                        std::cout << "Array a is NULL! Exiting...\n" << std::endl;
+                        exit(EXIT_FAILURE);
+                }
+
+                if(b != NULL){
+                queue_device.memset(b, 0, N).wait();
+                }else{
+                        std::cout << "Could not allocate memory!\n" << std::endl;
+                        std::cout << "Array b is NULL! Exiting...\n" << std::endl;
+                        exit(EXIT_FAILURE);
+                }
+
+```
+
+**Lines 83 - 97:** This part of the program is a simple for loop for filling the sender array, a with the string characters *Hello World!*.
+
+```c++
+                for(int i = 0; i < N; i++)
+                {
+                        a[0] = 'H';
+                        a[1] = 'e';
+                        a[2] = 'l';
+                        a[3] = 'l';
+                        a[4] = 'o';
+                        a[5] = ' ';
+                        a[6] = 'W';
+                        a[7] = 'o';
+                        a[8] = 'r';
+                        a[9] = 'l';
+                        a[10] = 'd';
+                        a[11] = '!';
+                }
+```
+
+## 6.2.4. Device Code Computation 
+
+**Lines 100 - 108:** This part of the program is the device code. Let's break things down - 
+```c++
+               // define kernel to do array copy on selected device
+                sycl::range<1> size{N};
+                {
+                        queue_device.submit([&] (sycl::handler &h) {
+                                h.parallel_for(size, [=](sycl::id<1> idx) {
+                                        int i = idx[0];
+                                        b[i] = a[i];
+                                        });
+                                }).wait();
+                }
+``` 
+
+* Data size - The `sycl::range<>` in **line 100** is used to define the size of work to be done in the kernel code. The style in which it is used to encapsulate the device code is not a compulsory style; the device code can otherwise be written as - 
+```c++
+ queue_device.submit([&] (sycl::handler &h) {
+         h.parallel_for(N, [=](sycl::id<1> idx) {
+              int i = idx[0];
+              b[i] = a[i];
+              });
+ }).wait();
+```
+as well as:
+
+```c++
+ queue_device.submit([&] (sycl::handler &h) {
+         h.parallel_for(sycl::range(N), [=](sycl::id<1> idx) {
+              int i = idx[0];
+              b[i] = a[i];
+              });
+ }).wait();
+```
+
+and even :
+
+```c++
+ queue_device.submit([&] (sycl::handler &h) {
+         h.parallel_for(sycl::range<1> {N}, [=](sycl::id<1> idx) {
+              int i = idx[0];
+              b[i] = a[i];
+              });
+ }).wait();
+```
+
+Depending on the programming style preferred.
+
+* Creating a command group handler - For encapsulating all actions (function calls, data dependencies) to be performed by the device. A command group is useful for preventing data race conditions as it helps it helps the device know the correct order of code execution. 
+```c++
+     queue_device.submit([&] (sycl::handler &h) 
+```
+
+* DPC++ Kernel - **Line 103** is the start of a DPC++ kernel; the kernel is expressed as a `Basic data-parallel kernel` and represented as a `Lambda Expression`. The method used in distribution of work (data) is the `parallel-for` method. 
+```c++
+  h.parallel_for(size, [=](sycl::id<1> idx) {
+```
+
+* Kernel Code - **Lines 104 - 105** represent the kernel code (device code). This code does a simple computation - Copy the content of the sender array, a, to the receiving array, b.
+```c++
+ int i = idx[0];
+ b[i] = a[i];
+```
+
+* End of DPC++ Device Code - **Line 105** is the end of the kernel code; **Line 106** is the end of the kernel code as well as the end of the device code. A coarse-grain synchronization method `.wait()` is used to ensure actions (- computation) in the DPC++ kernel is completed. 
+
+## 6.2.5. Accessing Device Code On Host Device 
+
+The memory allocated for the receiving array is done with `malloc_shared`; this type of memory is shared and accessible by the device and host. Therefore, data stored in the receiving array can be accessed directly from the host as shown in **lines 112 - 115**
+
+```c++
+    for(int i = 0; i < N; i++)
+    {
+         std::cout << b[i];
+    }
+```
+
+## 6.2.6. Freeing Allocated Memory 
+
+**Lines 118 - 120** frees memory allocated to both the sender array, a, and receiving array, b.
+
+```c++
+    // free allocated memory
+    sycl::free(a, queue_device);
+    sycl::free(b, queue_device);
+```
+
+# 6.3. Expected Result
+
+
+
+
+
+
