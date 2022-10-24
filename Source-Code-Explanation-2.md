@@ -5,9 +5,9 @@
 
 Unlike the first program that illustrates homogenous programming, this second program illustrates heterogeneous programming and makes use of the unified shared memory (usm) style for data and memory management. It illustrates the three modes of usm memory allocation `malloc_shared`, `malloc_device` and `malloc_host`.
 
-The program features three dynamically allocated arrays, a, b and c, the sender, receiver and copy array respectively.
+The program features three dynamically allocated arrays, a, b and c, the sender, receiver and copy arrays respectively.
 
-On a selected device, the value of the sender array, a is copied into the receiver array, b. Finally, the value of the receiver array, b is copied into the copy array, c and printed on the host device. 
+On a selected device, the value of the sender array, a is copied into the receiver array, b. Finally, the value of the receiver array, b is copied into the copy array, c and value of array c is printed on the host device. 
 
 # 6.1. Preprocessor directives
 
@@ -58,7 +58,7 @@ try{
 
 ## 6.2.2. Device Selection and Information 
 
-**Lines 51 - 52:** Two queues are created to select the host and gpu device respectively. The line 51 selects the host device whereas line 52 selects the gpu device using the queue mechanism. Notice also the inclusion of the asynchronous error handler object. 
+**Lines 51 - 52:** Two queues are created to select the host and gpu devices respectively. The line 51 selects the host device whereas line 52 selects the gpu device using the queue mechanism. Notice also the inclusion of the asynchronous error handler object. 
 
 ```c++
         // select device
@@ -66,21 +66,24 @@ try{
         sycl::queue queue_gpu{sycl::gpu_selector(), async_error_handler};
 ```
 
-**Lines 55 - 57:** This line outputs the gpu device information.
+**Lines 55 - 60:** Outputs the host and gpu devices information respectively.
 
 ```c++
-          std::cout << "DEVICE = "
-          << queue_device.get_device().get_info<sycl::info::device::name>()
-          << '\n' << std::endl;
+          std::cout << "HOST DEVICE = "
+                    << queue_device.get_device().get_info<sycl::info::device::name>()
+                    << '\n' << std::endl;
+          std::cout << "GPU DEVICE = "
+                    << queue_device.get_device().get_info<sycl::info::device::name>()
+                    << '\n' << std::endl;
 ```
 
 ## 6.2.3. Setting Up Host Storage 
 
 Recall: The host code is the driver code for the device code.
 
-**Line 37:** This is the size of the dynamically allocated arrays a and b.
+**Line 36:**  This is the size of the dynamically allocated arrays a, b and c.
 
-**Lines 60 - 61:** Arrays a and b (The sender and receiver array) are one dimensional arrays allocated dynamically on the gpu device using the malloc_shared. The implication of using the malloc_shared as opposed to malloc_device and malloc_host is that the allocated memory is shared and accessible by the device and host. So, there would be no need for a memory copy from the device to the host when computation on the device is finished.
+**Lines 63 - 65:** Arrays a and b (The sender and receiver array) are one dimensional arrays allocated dynamically on the gpu device using the malloc_shared. The implication of using the malloc_shared as opposed to malloc_device and malloc_host is that the allocated memory is shared and accessible by the device and host. So, there would be no need for a memory copy from the device to the host when computation on the device is finished.
 
 ```c++
         // dynamically allocate arrays
