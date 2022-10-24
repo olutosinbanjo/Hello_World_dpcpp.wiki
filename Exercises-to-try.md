@@ -12,7 +12,7 @@ Print the result of vector C on the host device.
 
 The printed statement should read : 
 
-This is vector addition program with DPC++ - A + B = C 
+This is vector addition program with DPC++, A + B = C 
 
 The result is C = [ 7, 9, 11, 13, 15]
 
@@ -37,7 +37,7 @@ Print the result of vector C on the host device.
 
 The printed statement should read : 
 
-This is vector multiplication program with DPC++ - A * B = C 
+This is vector multiplication program with DPC++, A * B = C 
 
 The result is C = [ 6, 14, 24, 36, 50]
 
