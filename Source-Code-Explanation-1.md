@@ -63,7 +63,7 @@ try{
 
 ```c++
         // select device
-	sycl::queue queue_device{sycl::gpu_selector{}};
+	sycl::queue queue_device{sycl::gpu_selector(), async_error_handler};
 ```
 
 **Lines 55 - 57:** This line outputs the gpu device information.
