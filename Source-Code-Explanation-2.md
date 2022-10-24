@@ -3,7 +3,7 @@
 **NOTE:** To read this page, it is advisable to have another window linking the source codes opened. 
 
 
-This second program makes use of the unified shared memory (usm) style for data and memory management. It illustrates the three modes of usm memory allocation `malloc_shared`, `malloc_device` and `malloc_host`.
+Unlike the first program that illustrates homogenous programming, this second program illustrates heterogeneous program and makes use of the unified shared memory (usm) style for data and memory management. It illustrates the three modes of usm memory allocation `malloc_shared`, `malloc_device` and `malloc_host`.
 
 The program features three dynamically allocated arrays, a, b and c, the sender, receiver and copy array respectively.
 
@@ -18,15 +18,15 @@ On a selected device, the value of the sender array, a is copied into the receiv
 
 ```
 
-**Line 30 :**  Contains the inclusion of the SYCL header file which controls every SYCL constructs in the program. One, might wonder why I do not explicitly include the standard c++ library for input and output (since the value of the receiver array will be outputted). This is because, the `CL/sycl.hpp` header includes other c++ header files (remember dpc++ is based on c++); so, by including it, we get all of the additional c++ header files it includes.
+**Line 20 :**  Contains the inclusion of the SYCL header file which controls every SYCL constructs in the program. One, might wonder why I do not explicitly include the standard c++ library for input and output (since the value of the receiver array will be outputted). This is because, the `CL/sycl.hpp` header includes other c++ header files (remember dpc++ is based on c++); so, by including it, we get all of the additional c++ header files it includes.
 
 # 6.2. The main function
 
-**Lines 33 - 128 :**  Is a collection of statements that make up the main function.
+**Lines 32 - 144 :**  Is a collection of statements that make up the main function.
 
 ## 5.2.1. Error Handling
 
-**Lines 34 - 126 :** This is the try{}catch{} block for catching both synchronous and asynchronous errors. The synchronous error handler is given from lines 34 - 126, it catches host program related errors, while the asynchronous error handler is a user-defined object and is given from lines 40 - 49, and it catches device related errors. 
+**Lines 33 - 141 :** This is the try{}catch{} block for catching both synchronous and asynchronous errors. The synchronous error handler is given from lines 33 - 141, it catches host program related errors, while the asynchronous error handler is a user-defined object and is given from lines 39 - 48, and it catches device related errors. 
 
 * Synchronous error handler
 
@@ -58,7 +58,7 @@ try{
 
 ## 6.2.2. Device Selection and Information 
 
-**Line 52:** This line selects a gpu device using the queue mechanism (A queue is created to select the gpu device on which the copy will be performed on). Notice also the inclusion of the asynchronous error handler object. 
+**Lines 51 - 52:** Two queues are created to select the host and gpu device respectively. The line 51 selects the host device whereas line 52 selects the gpu device using the queue mechanism. Notice also the inclusion of the asynchronous error handler object. 
 
 ```c++
         // select device
