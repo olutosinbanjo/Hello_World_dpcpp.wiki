@@ -7,7 +7,7 @@ This first program makes use of the unified shared memory (usm) style for data a
 
 On a selected device, the value of the sender array is copied into the receiver array. 
 
-Finally, the value of the receiver array is printed on the host. 
+Finally, the value of the receiver array is printed on the host device. 
 
 
 # 5.1. Preprocessor directives
