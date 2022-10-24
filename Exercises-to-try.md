@@ -2,9 +2,9 @@
 
 These exercises should be done with the E-2176G processor available on the Intel DevCloud.
 
-## Vector Add 
+## 1. Vector Add 
 
-1. Given vector A, [1, 2, 3, 4, 5] and another vector B, [6, 7, 8, 9, 10] as well as a result vector C, [     ]. 
+Given vector A, [1, 2, 3, 4, 5] and another vector B, [6, 7, 8, 9, 10] as well as a result vector C, [     ]. 
 
 Using a Unified Shared Memory approach, write a DPC++ kernel to add vectors A and B and store the result in vector C.
 
@@ -27,7 +27,7 @@ Try to write separate programs using the following memory allocation rules -
 3. Vector A = malloc_host, vector B = malloc_host, vector C = malloc_device (hint: you will need another vector to access result C on the host device).
 
 
-## Vector Multiply
+## 2. Vector Multiply
 
 Given vector A, [1, 2, 3, 4, 5] and another vector B, [6, 7, 8, 9, 10] as well as a result vector C, [     ]. 
 
