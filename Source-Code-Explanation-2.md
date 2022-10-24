@@ -83,7 +83,7 @@ Recall: The host code is the driver code for the device code.
 
 **Line 36:**  This is the size of the dynamically allocated arrays a, b and c.
 
-**Lines 63 - 65:** Arrays a and b (The sender and receiver array) are one dimensional arrays allocated dynamically on the gpu device using the malloc_shared. The implication of using the malloc_shared as opposed to malloc_device and malloc_host is that the allocated memory is shared and accessible by the device and host. So, there would be no need for a memory copy from the device to the host when computation on the device is finished.
+**Lines 63 - 65:** Arrays a and b, (the sender and receiver array) are one dimensional arrays allocated dynamically on the gpu device using the `malloc_shared` and `malloc_device` respectively. By now, we already know the implication of using the malloc_shared as opposed to malloc_device and malloc_host (the allocated memory is shared and accessible by the device and host. So, there would be no need for a memory copy from the device to the host when computation on the device is finished). However, for memory allocated on the device using `malloc_device`, 
 
 ```c++
         // dynamically allocate arrays
