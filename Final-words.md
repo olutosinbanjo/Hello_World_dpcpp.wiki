@@ -15,5 +15,7 @@ I hope the user finds this series useful. Comments and feedbacks are welcomed.
 Thank you!
 
 Oluwatosin Odubanjo.
+
 Intel Software Innovator.
+
 olutosinbanjo@gmail.com.
