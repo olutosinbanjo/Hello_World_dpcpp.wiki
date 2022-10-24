@@ -7,10 +7,7 @@ This second program makes use of the unified shared memory (usm) style for data 
 
 The program features three dynamically allocated arrays, a, b and c, the sender, receiver and copy array respectively.
 
-On a selected device, the data of the of the sender array is copied into the receiver array. And 
-
-Finally, the value of the receiver array is printed on the host. 
-
+On a selected device, the value of the sender array, a is copied into the receiver array, b. Finally, the value of the receiver array, b is copied into the copy array, c and printed on the host device. 
 
 # 6.1. Preprocessor directives
 
