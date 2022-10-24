@@ -16,6 +16,6 @@ Thank you!
 
 Oluwatosin Odubanjo.
 
-Intel Software Innovator.
+oneAPI Innovator.
 
 olutosinbanjo@gmail.com.
