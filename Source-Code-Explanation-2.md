@@ -3,7 +3,7 @@
 **NOTE:** To read this page, it is advisable to have another window linking the source codes opened. 
 
 
-Unlike the first program that illustrates homogenous programming, this second program illustrates heterogeneous program and makes use of the unified shared memory (usm) style for data and memory management. It illustrates the three modes of usm memory allocation `malloc_shared`, `malloc_device` and `malloc_host`.
+Unlike the first program that illustrates homogenous programming, this second program illustrates heterogeneous programming and makes use of the unified shared memory (usm) style for data and memory management. It illustrates the three modes of usm memory allocation `malloc_shared`, `malloc_device` and `malloc_host`.
 
 The program features three dynamically allocated arrays, a, b and c, the sender, receiver and copy array respectively.
 
@@ -62,7 +62,8 @@ try{
 
 ```c++
         // select device
-	sycl::queue queue_device{sycl::gpu_selector{}};
+	sycl::queue queue_host{sycl::host_selector(), async_error_handler};
+        sycl::queue queue_gpu{sycl::gpu_selector(), async_error_handler};
 ```
 
 **Lines 55 - 57:** This line outputs the gpu device information.
