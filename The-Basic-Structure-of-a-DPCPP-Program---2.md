@@ -148,7 +148,7 @@ int main()
          *
          *********************************************************/
 
-       // This is the start of code executed on the device
+       // The next i8 lines (including comments) represents code executed on the device
 
        // start of command group
        queue_gpu.submit([&] (handler &h) {
@@ -156,7 +156,7 @@ int main()
                         // The device code has exactly one, 1, action - the kernel launch
                         // ...
 
-                        // This is the start of the DPC++ kernel - the kernel lauch
+                        // This is the start of the DPC++ kernel - the kernel launch
 			h.parallel_for(5, [=](id<1> idx) {
                                 // start of kernel code	
 				int i = idx[0];
@@ -169,7 +169,7 @@ int main()
 			}).wait();   // coarse-grained synchronization to ensure that the command group finishes execution
      // end of command group
 
-     // This is the end of code executed on the device
+     // Host code
 
     // do something with array b on host
     ...
