@@ -2,12 +2,13 @@
 
 **NOTE:** To read this page, it is advisable to have another window linking the source codes opened. 
 
+This third program is the Buffer version of the first program explained (hello_world_usm.cpp). 
 
-Unlike the first program that illustrates homogenous programming, this second program illustrates heterogeneous programming and makes use of the unified shared memory (usm) style for data and memory management. It illustrates the three modes of usm memory allocation `malloc_shared`, `malloc_device` and `malloc_host`.
+It illustrates homogenous programming and makes use of the Buffer style for data and memory management. Respective Buffers are created from two, 2, dynamically allocated arrays, a and b, the sender, receiver arrays respectively.
 
-The program features three dynamically allocated arrays, a, b and c, the sender, receiver and copy arrays respectively.
+The buffer method for data and memory management is different from the unified shared memory method. In the former, data cannot be accessed directly from a buffer object except with the help of data accessor object, while in the latter, data can be accessed directly.
 
-On a selected device, the value of the sender array, a is copied into the receiver array, b. Finally, the value of the receiver array, b is copied into the copy array, c and value of array c is printed on the host device. 
+In this program, on a selected device, the data of the sender array as well as the receiver array, b, is accessed with accessor objects.  Data in the sender accessor object is then copied into the receiver accessor object. Finally, the data of the receiver accessor array, b is accessed via a host accessor and then printed on the host device. 
 
 # 6.1. Preprocessor directives
 
@@ -18,7 +19,7 @@ On a selected device, the value of the sender array, a is copied into the receiv
 
 ```
 
-**Line 20 :**  Contains the inclusion of the SYCL header file which controls every SYCL constructs in the program. One, might wonder why I do not explicitly include the standard c++ library for input and output (since the value of the receiver array will be outputted). This is because, the `CL/sycl.hpp` header includes other c++ header files (remember dpc++ is based on c++); so, by including it, we get all of the additional c++ header files it includes.
+**Line 29 :**  Contains the inclusion of the SYCL header file which controls every SYCL constructs in the program. One, might wonder why I do not explicitly include the standard c++ library for input and output (since the value of the receiver array will be outputted). This is because, the `CL/sycl.hpp` header includes other c++ header files (remember dpc++ is based on c++); so, by including it, we get all of the additional c++ header files it includes.
 
 # 6.2. The main function
 
