@@ -78,7 +78,11 @@ Having signed up for a free devcloud account: please do the following:
           
          >> Request for a gpu computational node to access the Intel® Xeon® E-2176G CPU and its integrated graphics - Intel® UHD Graphics P630 [0x3e96]embedded P360 GPU
          
-         login-node     $ qsub -I -l nodes=1:gpu:ppn=2 -d .
+         login-node     $ pbsnodes | grep -B4 "e-2176g"         [ for a list of e-2176g nodes; choose a node that is free and running ]
+
+         [ You can also decide to use the gen9 or gen11 processor; in this case replace e-2176g with gen9 or gen11 ]
+
+         login-node     $ qsub -I -l nodes=s**-n**:gpu:ppn=2 -d .
          
          >> Clean directory
          
@@ -132,9 +136,13 @@ Read about the Intel® Xeon® E-2176G CPU [here](https://www.intel.com/content/w
           
           login-node      $ cd Hello_World_dpcpp-main
           
-          >> Request for a gpu computational node
+          >> Request for a gpu computational node to access the Intel® Xeon® E-2176G CPU and its integrated graphics - Intel® UHD Graphics P630 [0x3e96]embedded P360 GPU
           
-          login-node     $ qsub -I -l nodes=1:gpu:ppn=2 -d .
+          login-node     $ pbsnodes | grep -B4 "e-2176g"         [ for a list of e-2176g nodes; choose a node that is free and running ]
+
+          login-node     $ qsub -I -l nodes=s**-n**:gpu:ppn=2 -d .
+
+          [ You can also decide to use the gen9 or gen11 processor; in this case replace e-2176g with gen9 or gen11 ]
           
           >> Clean directory
          
