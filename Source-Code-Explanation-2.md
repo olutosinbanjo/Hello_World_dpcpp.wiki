@@ -147,7 +147,7 @@ However, for memory allocated on the device using `malloc_device`, memory is all
 
 ## 6.2.4. Device Code Computation 
 
-**Lines 112 - 120:** This part of the program is the device code. Let's break things down - 
+**Lines 112 - 120:** This part of the program is where the code execution control is transferred to the device. Let's break things down - 
 ```c++
                // define kernel to do array copy on selected device
                 sycl::range<1> size{N};
