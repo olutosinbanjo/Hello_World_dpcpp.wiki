@@ -52,11 +52,13 @@ A DPC++ kernel is a parallel execution environment for computational code execut
 
 In a heterogeneous application can have multiple queues each performing different tasks (- such as kernels, data movements) [section 4.7. kernel-based programming]. It is therefore important in DPC++, to see every action requested by the host program through queue as a task which can be ordered (or scheduled). Doing this, enables the program run complex sequences of kernels correctly and efficiently. 
 
-The mechanism used to achieving proper sequencing of queues is called a `Task graph`. The `task graph` works using a `command group`; it ensures that a program will execute correctly based on the dependences expressed. Dependences could be expressed with the use of `in-order queues`, `out-of-order queues`, `events` and `buffers & accessors`. (Later we will see how to use buffers and accessors, I do not cover in-order and out-of-order queues and events, see the DPC++ textbook, chapter 8, for more details). 
+The mechanism used to achieve proper sequencing of queues is called a `Task graph`. The `task graph` works using a `command group`; it ensures that a program will execute correctly based on the dependences expressed. Dependences could be expressed with the use of `in-order queues`, `out-of-order queues`, `events` and `buffers & accessors`. (Later we will see how to use buffers and accessors, I do not cover in-order and out-of-order queues and events, see the DPC++ textbook, chapter 8, for more details); (also see, chapter 2, page 54 - for more information on a command group - which is useful for encapsulating all actions (kernel launches - code execution, data dependencies, explicit memory operations: update_host, fill, copy) to be performed by the device.)
+
+* Example to illustrate task graph in DPC++
 
 For example, take a program with three kernels - A, B and C.
 
-Given that the order of execution of the program is A <- B , C.  (<- means depends on).
+Given that the order of execution of the program is A <- B, C.  (<- means depends on).
 
 There will be 2! + 1 ways (= 3 Ways) to correctly execute this program  (! - factorial and A -> B = 2! , C = 1 )
 
