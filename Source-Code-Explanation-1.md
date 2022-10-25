@@ -131,7 +131,7 @@ Recall: The host code is the driver code for the device code.
 
 ## 5.2.4. Device Code Computation 
 
-**Lines 100 - 108:** This part of the program is the device code. Let's break things down - 
+**Lines 100 - 108:** This part of the program is where the code execution control is transferred to the device. Let's break things down - 
 ```c++
                // define kernel to do array copy on selected device
                 sycl::range<1> size{N};
