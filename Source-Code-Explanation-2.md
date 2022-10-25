@@ -218,26 +218,37 @@ The command group in this code, has exactly one, 1, action in it - a kernel laun
 
 ## 6.2.5. Accessing Device Code On Host Device 
 
-The memory allocated for the receiving array is done with `malloc_shared`; this type of memory is shared and accessible by the device and host. Therefore, data stored in the receiving array can be accessed directly from the host as shown in **lines 112 - 115**
+**Lines 124 - 131:** The memory allocated for the receiving array, b, is done with `malloc_device`; this type of memory is only accessible by the device. Therefore, data stored in the receiving array, b, should be copied to a host memory by using the explicit memory operation - `memcpy` and appropriately synchronized. Only after the `memcpy` and a synchronization method can data be made available on the host device. 
 
 ```c++
+    queue_gpu.memcpy(c, b, N * sizeof(char)).wait();
+
     for(int i = 0; i < N; i++)
     {
-         std::cout << b[i];
+         std::cout << c[i];
     }
 ```
 
 ## 6.2.6. Freeing Allocated Memory 
 
-**Lines 118 - 120** frees memory allocated to both the sender array, a, and receiving array, b.
+**Lines 134 - 136** frees memory allocated to the sender array, a, receiver array, b and copy array, c.
 
 ```c++
     // free allocated memory
-    sycl::free(a, queue_device);
-    sycl::free(b, queue_device);
+    sycl::free(a, queue_gpu);
+    sycl::free(b, queue_gpu);
+    sycl::free(b, queue_host);
 ```
 
 # 6.3. Expected Result
+
+```
+HOST DEVICE = Intel(R) Xeon(R) E-2146G CPU @ 3.50GHz
+
+GPU DEVICE = Intel(R) UHD Graphics P630 [0x3e96]
+
+Hello World!
+```
 
 
 
