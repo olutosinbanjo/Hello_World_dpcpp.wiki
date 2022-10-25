@@ -221,8 +221,17 @@ Read about the Intel® Xeon® E-2176G CPU [here](https://www.intel.com/content/w
          compute-node   $ cd ..
          
          compute-node   $ ./clean.sh
-         
 
+# 1.5. Following the Source Code Explanations
+
+To follow the source code explanations, it is advisable to have another window linking the source codes opened, as shown in the image below:
+
+         
+<p align="center">
+
+<img width = " " src="https://github.com/olutosinbanjo/Hello_World_dpcpp/blob/3dbd3bb998d57e52dd37d33d9ced57c36858e635/images/Screenshot%20(764).png" alt="source code explanation">
+
+</p>
 
 
 
