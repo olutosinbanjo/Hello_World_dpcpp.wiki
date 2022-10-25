@@ -197,7 +197,7 @@ The command group in this code, has exactly one, 1, action in it - a kernel laun
  b[i] = a[i];
 ```
 
-* End of DPC++ Device Code - **Line 105** is the end of the kernel code; **Line 106** is the end of the kernel code as well as the end of the device code. A coarse-grain synchronization method `.wait()` is used to ensure actions (- computation) in the DPC++ kernel is completed. 
+* End of DPC++ Device Code - **Line 106** is the end of the kernel code; **Line 106** is also the end of the device code. A coarse-grain synchronization method `.wait()` is used to ensure actions in the device code is completed. The device code in this program has only one, 1, action - the kernel launch which contains the kernel code. 
 
 ## 5.2.5. Accessing Device Code On Host Device 
 
