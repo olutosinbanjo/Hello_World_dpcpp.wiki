@@ -222,6 +222,12 @@ The memory allocated for the receiving array is done with `malloc_shared`; this 
 
 # 5.3. Expected Result
 
+```
+DEVICE = Intel(R) UHD Graphics P630 [0x3e96]
+
+Hello World!
+```
+
 
 
 
