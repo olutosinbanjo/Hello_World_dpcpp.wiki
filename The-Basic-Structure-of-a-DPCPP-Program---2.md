@@ -158,7 +158,7 @@ int main()
 				int i = idx[0];
 				// compute something with arrays a and b in parallel
                                 ...
-                                // This is the end of the kernel code
+                                // end of the kernel code
 				}); // This is the end of the DPC++ kernel
                        // This is the end of device code
 			}).wait();   // coarse-grained synchronization to ensure that the command group finishes execution
