@@ -148,8 +148,6 @@ int main()
          *
          *********************************************************/
 
-       // The next i8 lines (including comments) represents code executed on the device
-
        // start of command group
        queue_gpu.submit([&] (handler &h) {
                         // This is start of device code
