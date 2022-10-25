@@ -64,7 +64,7 @@ Having signed up for a free devcloud account: please do the following:
 
          local-terminal $ ssh devcloud
          
-         >> git colne repository
+         >> git clone repository
 
          login-node     $ git clone https://github.com/olutosinbanjo/Hello_World_dpcpp.git 
           
@@ -80,10 +80,11 @@ Having signed up for a free devcloud account: please do the following:
          
          login-node     $ pbsnodes | grep -B4 "e-2176g"         [ for a list of e-2176g nodes; choose a node that is free and running ]
 
-         [ You can also decide to use the gen9 or gen11 processor; in this case replace e-2176g with gen9 or gen11 ]
-
          login-node     $ qsub -I -l nodes=s**-n**:gpu:ppn=2 -d .
          
+         [ You can also decide to use the gen9 or gen11 processor; in this case replace e-2176g with gen9 or gen11 and do
+           qsub -I -l nodes=s**-n**:gen9:ppn=2 -d or qsub -I -l nodes=s**-n**:gen11:ppn=2]
+
          >> Clean directory
          
          compute-node   $ ./clean.sh
@@ -142,7 +143,8 @@ Read about the Intel® Xeon® E-2176G CPU [here](https://www.intel.com/content/w
 
           login-node     $ qsub -I -l nodes=s**-n**:gpu:ppn=2 -d .
 
-          [ You can also decide to use the gen9 or gen11 processor; in this case replace e-2176g with gen9 or gen11 ]
+          [ You can also decide to use the gen9 or gen11 processor; in this case replace e-2176g with gen9 or gen11 and do
+           qsub -I -l nodes=s**-n**:gen9:ppn=2 -d or qsub -I -l nodes=s**-n**:gen11:ppn=2]
           
           >> Clean directory
          
