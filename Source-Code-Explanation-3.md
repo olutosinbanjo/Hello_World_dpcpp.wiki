@@ -27,7 +27,7 @@ In this program, on a selected device, the data of the sender array as well as t
 
 ## 5.2.1. Error Handling
 
-**Lines 33 - 141 :** This is the try{}catch{} block for catching both synchronous and asynchronous errors. The synchronous error handler is given from lines 33 - 141, it catches host program related errors, while the asynchronous error handler is a user-defined object and is given from lines 39 - 48, and it catches device related errors. 
+**Lines 34 - 141 :** This is the try{}catch{} block for catching both synchronous and asynchronous errors. The synchronous error handler is given from lines 34 - 141, it catches host program related errors, while the asynchronous error handler is a user-defined object and is given from lines 40 - 49, and it catches device related errors. 
 
 * Synchronous error handler
 
@@ -59,21 +59,17 @@ try{
 
 ## 6.2.2. Device Selection and Information 
 
-**Lines 51 - 52:** Two queues are created to select the host and gpu devices respectively. The line 51 selects the host device whereas line 52 selects the gpu device using the queue mechanism. Notice also the inclusion of the asynchronous error handler object. 
+**Line 52:** A queue is created to select the gpu device. Notice also the inclusion of the asynchronous error handler object. 
 
 ```c++
         // select device
-	sycl::queue queue_host{sycl::host_selector(), async_error_handler};
-        sycl::queue queue_gpu{sycl::gpu_selector(), async_error_handler};
+	sycl::queue queue_device{sycl::gpu_selector(), async_error_handler};
 ```
 
-**Lines 55 - 60:** Outputs the host and gpu devices information respectively.
+**Lines 55 - 57:** Outputs the gpu device information.
 
 ```c++
-          std::cout << "HOST DEVICE = "
-                    << queue_device.get_device().get_info<sycl::info::device::name>()
-                    << '\n' << std::endl;
-          std::cout << "GPU DEVICE = "
+          std::cout << "DEVICE = "
                     << queue_device.get_device().get_info<sycl::info::device::name>()
                     << '\n' << std::endl;
 ```
@@ -82,26 +78,21 @@ try{
 
 Recall: The host code is the driver code for the device code.
 
-**Line 36:**  This is the size of the dynamically allocated arrays a, b and c.
+**Line 37:**  This is the size of the dynamically allocated arrays a, b and c.
 
-**Lines 63 - 65:** Arrays a and b, (the sender and receiver array) are one dimensional arrays allocated dynamically on the gpu device using the `malloc_shared` and `malloc_device` respectively. 
-
-By now, we already know the implication of using the malloc_shared as opposed to malloc_device and malloc_host (memory is allocated on either host or device, and is shared and accessible by the device and host. So, there would be no need for a memory copy from the device to the host when computation on the device is finished).
-
-However, for memory allocated on the device using `malloc_device`, memory is allocated on the device and only accessible by the device. To therefore, access this memory on the host, a host accessor must be utilized, hence the reason for the copy array, c, which is allocated using `malloc_host`.
+**Lines 60 - 61:** Arrays a and b, (the sender and receiver array) are one dimensional arrays allocated dynamically on the host device. Buffers will be created from the pointer data, a and b.
 
 ```c++
         // dynamically allocate arrays
-        char *a = sycl::malloc_shared<char>(N , queue_gpu);
-	char *b = sycl::malloc_device<char>(N , queue_gpu);
-        char *c = sycl::malloc_host<char>(N , queue_host);
+        char *a = (char*)malloc(N * sizeof(char));
+	char *b = (char*)malloc(N * sizeof(char));
 ```
 
-**Lines 70 - 92:**  This part of the program performs a null array check on arrays allocated on the host and gpu devices respectively. If memory allocated is not empty, it sets the allocated memory to zeroes on the gpu  device / host device, since memory allocated by malloc is filled with garbage value. The .wait() method is a coarse-grained synchronization method, ensuring that .memset() completes its action.
+**Lines 66 - 80:**  This part of the program performs a null array check on arrays allocated on the host device. If memory allocated is not empty, it sets the allocated memory to zeroes on the host device, since memory allocated by malloc is filled with garbage value.
 
 ```c++
                if(a != NULL){
-                queue_gpu.memset(a, 0, N).wait();
+               memset(a, 0, N);
                 }else{
                         std::cout << "Could not allocate memory!\n" << std::endl;
                         std::cout << "Array a is NULL! Exiting...\n" << std::endl;
@@ -109,24 +100,15 @@ However, for memory allocated on the device using `malloc_device`, memory is all
                 }
 
                 if(b != NULL){
-                queue_gpu.memset(b, 0, N).wait();
+                memset(b, 0, N);
                 }else{
                         std::cout << "Could not allocate memory!\n" << std::endl;
                         std::cout << "Array b is NULL! Exiting...\n" << std::endl;
                         exit(EXIT_FAILURE);
                 }
-
-                if(c != NULL){
-                queue_host.memset(b, 0, N).wait();
-                }else{
-                        std::cout << "Could not allocate memory!\n" << std::endl;
-                        std::cout << "Array c is NULL! Exiting...\n" << std::endl;
-                        exit(EXIT_FAILURE);
-                }
-
 ```
 
-**Lines 95 - 109:** This part of the program is a simple for loop for filling the sender array, a with the string characters *Hello World!*.
+**Lines 83 - 97:** This part of the program is a simple for loop for filling the sender array, a with the string characters *Hello World!*.
 
 ```c++
                 for(int i = 0; i < N; i++)
@@ -148,52 +130,31 @@ However, for memory allocated on the device using `malloc_device`, memory is all
 
 ## 6.2.4. Device Code Computation 
 
-**Lines 112 - 120:** This part of the program is where the code execution control is transferred to the device. Let's break things down - 
+**Lines 101 - 102:** 1-dimesional Buffers for data object that needs to be used on the device are created from the pointer data, a and b given in lines 60 and 61. Therefore, the data type of the Buffers are inherited from the pointer data. 
+
+**Lines 105 - 120:** This part of the program is where the code execution control is transferred to the device. Let's break things down - 
 ```c++
                // define kernel to do array copy on selected device
                 sycl::range<1> size{N};
                 {
                         queue_device.submit([&] (sycl::handler &h) {
+                                // create buffer accessors
+                                // data type of accessor is automatically inferred from type of buffer above
+                                auto a_accessor = a_buffer.get_access<sycl::access::mode::read>(h);
+                                auto b_accessor = b_buffer.get_access<sycl::access::mode::write>(h);
+                                //accessors can also be defined like this - notice the difference
+                                //sycl::accessor a_accessor(a_buffer, h, sycl::read_only);
+                                //sycl::accessor b_accessor(b_buffer, h, sycl::write_only);
                                 h.parallel_for(size, [=](sycl::id<1> idx) {
                                         int i = idx[0];
-                                        b[i] = a[i];
+                                        b_accessor[i] = a_accessor[i];
                                         });
-                                }).wait();
+                                });
                 }
 ``` 
 
-* Data size - The `sycl::range<>` in **line 112** is used to define the size of work to be done in the kernel code. The style in which it is used to encapsulate the device code is not a compulsory style; the device code can otherwise be written as - 
-```c++
- queue_device.submit([&] (sycl::handler &h) {
-         h.parallel_for(N, [=](sycl::id<1> idx) {
-              int i = idx[0];
-              b[i] = a[i];
-              });
- }).wait();
-```
-as well as:
+* Data size - The `sycl::range<>` in **line 105** is used to define the size of work to be done in the kernel code. The style in which it is used to encapsulate the device code is not a compulsory style; the device code can otherwise be written as given in previous code explanations. 
 
-```c++
- queue_device.submit([&] (sycl::handler &h) {
-         h.parallel_for(sycl::range(N), [=](sycl::id<1> idx) {
-              int i = idx[0];
-              b[i] = a[i];
-              });
- }).wait();
-```
-
-and even :
-
-```c++
- queue_device.submit([&] (sycl::handler &h) {
-         h.parallel_for(sycl::range<1> {N}, [=](sycl::id<1> idx) {
-              int i = idx[0];
-              b[i] = a[i];
-              });
- }).wait();
-```
-
-Depending on the programming style preferred.
 
 * Creating a command group handler - Line 114: A command group is useful for encapsulating all actions (kernel launches, data dependencies, explicit memory operations: update_host, fill, copy) to be performed by the device. A command group is useful for preventing data race conditions as it helps it helps the device know the correct order of code execution. 
 
