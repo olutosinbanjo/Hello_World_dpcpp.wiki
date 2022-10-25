@@ -83,19 +83,24 @@ Recall: The host code is the driver code for the device code.
 
 **Line 36:**  This is the size of the dynamically allocated arrays a, b and c.
 
-**Lines 63 - 65:** Arrays a and b, (the sender and receiver array) are one dimensional arrays allocated dynamically on the gpu device using the `malloc_shared` and `malloc_device` respectively. By now, we already know the implication of using the malloc_shared as opposed to malloc_device and malloc_host (the allocated memory is shared and accessible by the device and host. So, there would be no need for a memory copy from the device to the host when computation on the device is finished). However, for memory allocated on the device using `malloc_device`, 
+**Lines 63 - 65:** Arrays a and b, (the sender and receiver array) are one dimensional arrays allocated dynamically on the gpu device using the `malloc_shared` and `malloc_device` respectively. 
+
+By now, we already know the implication of using the malloc_shared as opposed to malloc_device and malloc_host (memory is allocated on either host or device, and is shared and accessible by the device and host. So, there would be no need for a memory copy from the device to the host when computation on the device is finished).
+
+However, for memory allocated on the device using `malloc_device`, memory is allocated on the device and only accessible by the device. To therefore, access this memory on the host, a host accessor must be utilized, hence the reason for the copy array, c, which is allocated using `malloc_host`.
 
 ```c++
         // dynamically allocate arrays
-        char *a = sycl::malloc_shared<char>(N , queue_device);
-	char *b = sycl::malloc_shared<char>(N , queue_device);
+        char *a = sycl::malloc_shared<char>(N , queue_gpu);
+	char *b = sycl::malloc_device<char>(N , queue_gpu);
+        char *c = sycl::malloc_host<char>(N , queue_host);
 ```
 
-**Lines 66 - 80:**  This part of the program performs a null array check on the host device. If memory allocated is not empty, it sets the allocated memory to zeroes on the device, since memory allocated by malloc is filled with garbage value. The .wait() method is a coarse-grained synchronization method, ensuring that .memset() completes its action.
+**Lines 70 - 92:**  This part of the program performs a null array check on arrays allocated on the host and gpu devices respectively. If memory allocated is not empty, it sets the allocated memory to zeroes on the gpu  device / host device, since memory allocated by malloc is filled with garbage value. The .wait() method is a coarse-grained synchronization method, ensuring that .memset() completes its action.
 
 ```c++
                if(a != NULL){
-                queue_device.memset(a, 0, N).wait();
+                queue_gpu.memset(a, 0, N).wait();
                 }else{
                         std::cout << "Could not allocate memory!\n" << std::endl;
                         std::cout << "Array a is NULL! Exiting...\n" << std::endl;
@@ -103,16 +108,24 @@ Recall: The host code is the driver code for the device code.
                 }
 
                 if(b != NULL){
-                queue_device.memset(b, 0, N).wait();
+                queue_gpu.memset(b, 0, N).wait();
                 }else{
                         std::cout << "Could not allocate memory!\n" << std::endl;
                         std::cout << "Array b is NULL! Exiting...\n" << std::endl;
                         exit(EXIT_FAILURE);
                 }
 
+                if(c != NULL){
+                queue_host.memset(b, 0, N).wait();
+                }else{
+                        std::cout << "Could not allocate memory!\n" << std::endl;
+                        std::cout << "Array c is NULL! Exiting...\n" << std::endl;
+                        exit(EXIT_FAILURE);
+                }
+
 ```
 
-**Lines 83 - 97:** This part of the program is a simple for loop for filling the sender array, a with the string characters *Hello World!*.
+**Lines 95 - 109:** This part of the program is a simple for loop for filling the sender array, a with the string characters *Hello World!*.
 
 ```c++
                 for(int i = 0; i < N; i++)
@@ -134,7 +147,7 @@ Recall: The host code is the driver code for the device code.
 
 ## 6.2.4. Device Code Computation 
 
-**Lines 100 - 108:** This part of the program is the device code. Let's break things down - 
+**Lines 112 - 120:** This part of the program is the device code. Let's break things down - 
 ```c++
                // define kernel to do array copy on selected device
                 sycl::range<1> size{N};
@@ -148,7 +161,7 @@ Recall: The host code is the driver code for the device code.
                 }
 ``` 
 
-* Data size - The `sycl::range<>` in **line 100** is used to define the size of work to be done in the kernel code. The style in which it is used to encapsulate the device code is not a compulsory style; the device code can otherwise be written as - 
+* Data size - The `sycl::range<>` in **line 112** is used to define the size of work to be done in the kernel code. The style in which it is used to encapsulate the device code is not a compulsory style; the device code can otherwise be written as - 
 ```c++
  queue_device.submit([&] (sycl::handler &h) {
          h.parallel_for(N, [=](sycl::id<1> idx) {
@@ -181,17 +194,20 @@ and even :
 
 Depending on the programming style preferred.
 
-* Creating a command group handler - For encapsulating all actions (function calls, data dependencies) to be performed by the device. A command group is useful for preventing data race conditions as it helps it helps the device know the correct order of code execution. 
+* Creating a command group handler - Line 114: A command group is useful for encapsulating all actions (kernel launches, data dependencies, explicit memory operations: update_host, fill, copy) to be performed by the device. A command group is useful for preventing data race conditions as it helps it helps the device know the correct order of code execution. 
+
+The command group in this code, has exactly one, 1, action in it - a kernel launch, given in line 115.
+
 ```c++
      queue_device.submit([&] (sycl::handler &h) 
 ```
 
-* DPC++ Kernel - **Line 103** is the start of a DPC++ kernel; the kernel is expressed as a `Basic data-parallel kernel` and represented as a `Lambda Expression`. The method used in distribution of work (data) is the `parallel-for` method. 
+* DPC++ Kernel - **Line 115** is the start of a DPC++ kernel; the kernel is expressed as a `Basic data-parallel kernel` and represented as a `Lambda Expression`. The method used in distribution of work (data) is the `parallel-for` method. 
 ```c++
   h.parallel_for(size, [=](sycl::id<1> idx) {
 ```
 
-* Kernel Code - **Lines 104 - 105** represent the kernel code (device code). This code does a simple computation - Copy the content of the sender array, a, to the receiving array, b.
+* Kernel Code - **Lines 116 - 117** represent the kernel code (device code). This code does a simple computation - Copy the content of the sender array, a, to the receiving array, b.
 ```c++
  int i = idx[0];
  b[i] = a[i];
