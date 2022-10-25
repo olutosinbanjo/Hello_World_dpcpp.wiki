@@ -169,7 +169,7 @@ Read about the Intel® Xeon® E-2176G CPU [here](https://www.intel.com/content/w
 
 ### 1.4.3. With JupyterLab*
 
-          You can also decide to connect the Intel DevCloud JupyterLab* rather than use a windows / linux / macOS terminal.
+          You can also decide to connect to the Intel DevCloud JupyterLab* rather than use a windows / linux / macOS terminal.
 
           To use the JupyterLab:
 
