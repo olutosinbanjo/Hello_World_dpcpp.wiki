@@ -80,7 +80,7 @@ Recall: The host code is the driver code for the device code.
 
 **Line 37:** This is the size of the dynamically allocated arrays a and b.
 
-**Lines 60 - 61:** Arrays a and b (The sender and receiver array) are one dimensional arrays allocated dynamically on the gpu device using the malloc_shared. The implication of using the malloc_shared as opposed to malloc_device and malloc_host is that the allocated memory is shared and accessible by the device and host. So, there would be no need for a memory copy from the device to the host when computation on the device is finished.
+**Lines 60 - 61:** Arrays a and b (The sender and receiver array) are one dimensional arrays allocated dynamically on the gpu device using the malloc_shared. The implication of using the malloc_shared as opposed to malloc_device and malloc_host here is that the allocated memory is shared and accessible by the device and host. So, there would be no need for a memory copy from the device to the host when computation on the device is finished.
 
 ```c++
         // dynamically allocate arrays
@@ -178,12 +178,15 @@ and even :
 
 Depending on the programming style preferred.
 
-* Creating a command group handler - For encapsulating all actions (function calls, data dependencies) to be performed by the device. A command group is useful for preventing data race conditions as it helps it helps the device know the correct order of code execution. 
+* Creating a command group handler - For encapsulating all actions (kernel lauches, data dependencies, explicit memory operations: update_host, fill, copy) to be performed by the device. A command group is useful for preventing data race conditions as it helps it helps the device know the correct order of code execution.
+
+The command group in this code, has exactly one, 1, action in it - a kernel launch, given in line 103.
+ 
 ```c++
      queue_device.submit([&] (sycl::handler &h) 
 ```
 
-* DPC++ Kernel - **Line 103** is the start of a DPC++ kernel; the kernel is expressed as a `Basic data-parallel kernel` and represented as a `Lambda Expression`. The method used in distribution of work (data) is the `parallel-for` method. 
+* DPC++ Kernel - **Line 103** is the start of a DPC++ kernel (the kernel launch); the kernel is expressed as a `Basic data-parallel kernel` and represented as a `Lambda Expression`. The method used in distribution of work (data) is the `parallel-for` method. 
 ```c++
   h.parallel_for(size, [=](sycl::id<1> idx) {
 ```
