@@ -60,6 +60,8 @@ Having signed up for a free devcloud account: please do the following:
 
 ## 1.4.1. With git clone - DevCloud 
 
+**NOTE:** I am sorry I talk more about windows / linux and not macOS, this is because I am more familiar with the former. But I believe you would not have any issues if you are using macOS as along as there is a terminal with which to access devcloud.
+
          >> On your local terminal (linux, cygwin, mingw64, e.t.c), communicate with your remote devcloud account (terminal - programming and runtime environment) :
 
          local-terminal $ ssh devcloud
@@ -165,6 +167,67 @@ Read about the Intel® Xeon® E-2176G CPU [here](https://www.intel.com/content/w
           compute-node   $ cd ..
          
           compute-node   $ ./clean-main.sh
+
+### 1.4.3. With JupyterLab*
+
+          You can also decide to connect the Intel DevCloud JupyterLab* rather than use a windows / linux / macOS terminal.
+
+          To use the JupyterLab:
+
+          >> Login to your account via [https://devcloud.intel.com/oneapi/get_started/](https://devcloud.intel.com/oneapi/get_started/)
+
+          >> Scroll the bar to the bottom of the page, to find the Connect with JupyterLab* section; then click on Launch JupyterLab*
+
+          >> As soon as you get connected, navigate to File -> New -> Terminal 
+
+          >> You should see a window with your login node `usename@s**-n**:-$`
+
+          >> git clone repository
+
+         login-node     $ git clone https://github.com/olutosinbanjo/Hello_World_dpcpp.git 
+          
+          ***OR***
+          
+         login-node     $ git clone git@github.com:olutosinbanjo/Hello_World_dpcpp.git
+         
+         >> change directory to repository folder
+          
+         login-node     $ cd Hello_World_dpcpp-main
+          
+         >> Request for a gpu computational node to access the Intel® Xeon® E-2176G CPU and its integrated graphics - Intel® UHD Graphics P630 [0x3e96]embedded P360 GPU
+         
+         login-node     $ pbsnodes | grep -B4 "e-2176g"         [ for a list of e-2176g nodes; choose a node that is free and running ]
+
+         login-node     $ qsub -I -l nodes=s**-n**:gpu:ppn=2 -d .
+         
+         [ You can also decide to use the gen9 or gen11 processor; in this case replace e-2176g with gen9 or gen11 and do
+           qsub -I -l nodes=s**-n**:gen9:ppn=2 -d or qsub -I -l nodes=s**-n**:gen11:ppn=2]
+
+         >> Clean directory
+         
+         compute-node   $ ./clean.sh
+         
+         >> build source files
+          
+         compute-node   $ ./build.sh
+         
+         >> execute object files
+          
+         compute-node   $ cd bin
+          
+         compute-node   $ ./executable
+         
+         >> clean directory
+          
+         compute-node   $ cd ..
+         
+         compute-node   $ ./clean.sh
+         
+
+
+
+
+
 
 
 Thank you!
