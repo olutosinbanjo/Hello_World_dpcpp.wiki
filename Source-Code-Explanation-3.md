@@ -130,13 +130,13 @@ Recall: The host code is the driver code for the device code.
 
 ## 6.2.4. Device Code Computation 
 
-**Lines 101 - 102:** 1-dimensional Buffers of `type char and size N = 12` for data object that needs to be used on the device are created from the pointer data, a and b given in lines 60 and 61.
+**Lines 101 - 102:** 1-dimensional buffers for data objects that needs to be used on the device are created from the host pointer data, a and b given in lines 60 and 61. The host pointer data a and b are passed to the buffer constructors and `sycl::range` is used to specify the size of the buffers, a_buffer and b_buffer.
 
-Notice, that I give 2 more ways of constructing buffers from the host pointer data. I would like to give the styles names - 
+Notice that I give 2 more ways of constructing buffers from the host pointer data. I would like to give the styles names - 
 
 1. Pass and Inherit Style - As shown in lines 101, 102, 105, 107, the data types of the buffers are inherited from the host pointer data passed to the buffer constructors. 
 
-2. Pass and Affirm Style - As shown in lines 109, 110, the data types of the buffers are affirmed, though same with the type of the host pointer data passed to the buffer constructors.
+2. Pass and Affirm Style - As shown in lines 109, 110, the data types of the buffers are affirmed, though same with the data types of the host pointer data passed to the buffer constructors.
 
 **Lines 105 - 120:** This part of the program is where the code execution control is transferred to the device. Let's break things down - 
 ```c++
