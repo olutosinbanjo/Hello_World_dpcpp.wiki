@@ -67,7 +67,11 @@ There are three methods for managing memory and data in DPC++ -
 * `malloc_device` : Memory allocated on device and accessible by device only.
 * `malloc_shared` : Memory allocated on either host or device, shared by host and device and accessible by host and device.
 
-2. Buffers - one-, two-, three- dimensional containers for data. Accessor objects are needed to access buffers in a DPC++ program. Daughter buffers (sub-buffers) can be created from parent buffers as a way of splitting data across multiple kernels.
+2. Buffers - one-, two-, three- dimensional containers for data. Accessor objects are needed to access data stored in buffers in a DPC++ program. Daughter buffers (sub-buffers) can be created from parent buffers as a way of splitting data across multiple kernels. Access modes of buffer accessor objects are in three, 3, modes:
+
+* `read` : Read-Only access.
+* `write` : Write-Only access preserving previous contents.
+* `read_write` : Read and Write access.
 
 3. Images - special type of buffer that provides extra functionality specific to image processing. 
 
