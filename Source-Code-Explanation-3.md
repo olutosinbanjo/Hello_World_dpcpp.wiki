@@ -172,11 +172,11 @@ The command group in this code, has exactly one, 3, actions in it - accessor cre
 
 * Creating buffer accessors - lines 118 - 119. Data stored in a buffer object cannot be accessed directly as in the case of unified memory approach. When working with buffers, we must create accessor objects that will allow us safely access data stored in a buffer. 
 
-Accessors specify that a kernel will read or write to a buffer. The implication of this is that data must also be available on the device, if it is not, the runtime must move it there before the kernel is executed. In this program, arrays a and b, have been allocated with `malloc_shared` and `malloc_device` respectively, so the runtime does not need to perform any extra data movement. However, the creation of the host data accessor (in line 132) requires the runtime to schedule a movement of buffer `b_buffer` back to the host before the accessor, `b_accessor` is available for use.
+Accessors specify that a kernel will read or write to a buffer. The implication of this is that data must also be available on the device, if it is not, the runtime must move it there before the kernel is executed. In this program, arrays a and b, have been respectively allocated dynamically with `malloc`, so the runtime does not need to perform any extra data movement. However, the creation of the host data accessor (in line 132) requires the runtime to schedule a movement of buffer `b_buffer` back to the host before the accessor, `b_accessor` is available for use.
 
 At this stage of explanation, I must also mention that a `buffer and an accessor programming style` can be used to have DPC++ manage data dependencies and waiting, in other words synchronization, automatically; in other words, a `buffer and an accessor programming style` provides implicit synchronization. Hence, using a synchronization method at the end of the device code is optional. But a synchronization method can still be used to enforce synchronization.
 
-In this, program, since we are copying the data of `a_buffer` into `b_buffer`, the access modes of their respective accessors `a_accessor` and `b_accessor` are read and write. The runtime reads data from `a_accessor` and then writes the data to `b_accessor`.
+In this, program, since we are copying the data of `a_buffer` into `b_buffer`, the access modes of their respective accessors `a_accessor` and `b_accessor` are read and write. The runtime reads data from `a_accessor` object and then writes the data to `b_accessor` object.
 
 
 ```c++
@@ -196,30 +196,41 @@ In this, program, since we are copying the data of `a_buffer` into `b_buffer`, t
  b_accessor[i] = a_accessor[i];
 ```
 
-* End of DPC++ Device Code - **Line 127* is the end of the kernel code; **Line 127** is also the end of the device code. As mentioned a buffer-accessor style programming handles synchronization automatically, therefore, I do not explicitly use a synchronization method to ensure actions in the device code are completed. The device code in this program has only one, 3, actions - 2 buffer accessor creations in lines 118 and 119 and the kernel launch which contains the kernel code in lines 115 - 117.
+* End of DPC++ Device Code - **Line 127** is the end of the kernel code; **Line 127** is also the end of the device code. As mentioned a buffer-accessor style programming handles synchronization automatically, therefore, I do not explicitly use a synchronization method to ensure actions in the device code are completed. The device code in this program has only one, 3, actions - 2 buffer accessor creations in **lines 118 and 119** and the kernel launch which contains the kernel code in **lines 115 - 117**.
 
 ## 6.2.5. Accessing Device Code On Host Device 
 
-**Lines 124 - 131:** The memory allocated for the receiving array, b, is done with `malloc_device`; this type of memory is only accessible by the device. Therefore, data stored in the receiving array, b, should be copied to a host memory by using the explicit memory operation - `memcpy` and appropriately synchronized. Only after the `memcpy` and a synchronization method can data be made available on the host device. 
+**Lines 134 - 139:** If a buffer was constructed from an existing host memory, there are two possibilities:
+
+1. The original memory may contain the updated value.
+
+2. The original memory may not contain the updated value.
+
+The implication of this for our program is that the result can be obtained from host pointer data - receiver array, b. However, for safety, we should access the updated value with a `host_accessor` object and then print the result on the host device. Again, there is no need for using a synchronization method, we can safely rely on the implicit synchronization advantage offered by the `buffer-accessor programming style`.
 
 ```c++
-    queue_gpu.memcpy(c, b, N * sizeof(char)).wait();
 
-    for(int i = 0; i < N; i++)
-    {
-         std::cout << c[i];
-    }
+     sycl::host_accessor B(b_buffer, sycl::read_only);
+
+     //print array on host
+     for(int i = 0; i < N; i++)
+     {
+          std::cout << B[i];
+     }
+     std::cout << '\n';
 ```
+
+
+
 
 ## 6.2.6. Freeing Allocated Memory 
 
-**Lines 134 - 136** frees memory allocated to the sender array, a, receiver array, b and copy array, c.
+**Lines 142 - 143** frees memory allocated to the host pointer data - sender array, a, and receiver array, b.
 
 ```c++
     // free allocated memory
-    sycl::free(a, queue_gpu);
-    sycl::free(b, queue_gpu);
-    sycl::free(b, queue_host);
+    free(a);
+    free(b);
 ```
 
 # 6.3. Expected Result
