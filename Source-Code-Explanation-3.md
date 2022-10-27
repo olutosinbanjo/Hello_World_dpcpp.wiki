@@ -170,20 +170,33 @@ The command group in this code, has exactly one, 3, actions in it - accessor cre
      queue_device.submit([&] (sycl::handler &h)    
 ```
 
-* Creating buffer accessors - lines 118 - 119
-* DPC++ Kernel - **Line 115** is the start of a DPC++ kernel (the kernel launch); the kernel is expressed as a `Basic data-parallel kernel` and represented as a `Lambda Expression`. The method used in distribution of work (data) is the `parallel-for` method. 
+* Creating buffer accessors - lines 118 - 119. Data stored in a buffer object cannot be accessed directly as in the case of unified memory approach. When working with buffers, we must create accessor objects that will allow us safely access data stored in a buffer. 
+
+Accessors specify that a kernel will read or write to a buffer. The implication of this is that data must also be available on the device, if it is not, the runtime must move it there before the kernel is executed. In this program, arrays a and b, have been allocated with `malloc_shared` and `malloc_device` respectively, so the runtime does not need to perform any extra data movement. However, the creation of the host data accessor (in line 132) requires the runtime to schedule a movement of buffer `b_buffer` back to the host before the accessor, `b_accessor` is available for use.
+
+At this stage of explanation, I must also mention that a `buffer and an accessor programming style` can be used to have DPC++ manage data dependencies and waiting, in other words synchronization, automatically; in other words, a `buffer and an accessor programming style` provides implicit synchronization. Hence, using a synchronization method at the end of the device code is optional. But a synchronization method can still be used to enforce synchronization.
+
+In this, program, since we are copying the data of `a_buffer` into `b_buffer`, the access modes of their respective accessors `a_accessor` and `b_accessor` are read and write. The runtime reads data from `a_accessor` and then writes the data to `b_accessor`.
+
+
+```c++
+    auto a_accessor = a_buffer.get_access<sycl::access::mode::read>(h);
+    auto b_accessor = b_buffer.get_access<sycl::access::mode::write>(h); 
+```
+
+* DPC++ Kernel - **Line 123** is the start of a DPC++ kernel (the kernel launch); the kernel is expressed as a `Basic data-parallel kernel` and represented as a `Lambda Expression`. The method used in distribution of work (data) is the `parallel-for` method. 
 
 ```c++
   h.parallel_for(size, [=](sycl::id<1> idx) {
 ```
 
-* Kernel Code - **Lines 116 - 118** represents the kernel code (device code). This code does a simple computation - Copy the content of the sender array, a, to the receiving array, b.
+* Kernel Code - **Lines 124 - 126** represents the kernel code (device code). This code does a simple computation - Copy the content of the sender accessor, a_accessor, to the receiving accessor, b_accessor.
 ```c++
  int i = idx[0];
- b[i] = a[i];
+ b_accessor[i] = a_accessor[i];
 ```
 
-* End of DPC++ Device Code - **Line 118** is the end of the kernel code; **Line 118** is also the end of the device code. A coarse-grain synchronization method `.wait()` in line 119, is used to ensure actions in the device code are completed. The device code in this program has only one, 1, action - the kernel launch which contains the kernel code in lines 115 - 117.
+* End of DPC++ Device Code - **Line 127* is the end of the kernel code; **Line 127** is also the end of the device code. As mentioned a buffer-accessor style programming handles synchronization automatically, therefore, I do not explicitly use a synchronization method to ensure actions in the device code are completed. The device code in this program has only one, 3, actions - 2 buffer accessor creations in lines 118 and 119 and the kernel launch which contains the kernel code in lines 115 - 117.
 
 ## 6.2.5. Accessing Device Code On Host Device 
 
@@ -212,9 +225,7 @@ The command group in this code, has exactly one, 3, actions in it - accessor cre
 # 6.3. Expected Result
 
 ```
-HOST DEVICE = Intel(R) Xeon(R) E-2146G CPU @ 3.50GHz
-
-GPU DEVICE = Intel(R) UHD Graphics P630 [0x3e96]
+DEVICE = Intel(R) UHD Graphics P630 [0x3e96]
 
 Hello World!
 ```
