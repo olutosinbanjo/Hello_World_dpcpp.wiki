@@ -35,7 +35,7 @@ Criteria for parallelism in array copy - it can be done simultaneously.
    4. If *n* > 1, at position B, on the call of the leader of the team, let the team after arranging the boxes shout *Hello World!*.
 
 
-➕ Conditions 1: Starting Position = A; only one box can be moved at a time; 
+➕ Conditions 1: Starting Position = A and only one box can be moved at a time. 
 ---
 
 Then:
@@ -59,7 +59,7 @@ Then:
 
 
 
-➕ **Condition 2 : Two boxes can be moved at a time**
+➕ **Condition 2 : Starting Position = A and two boxes can be moved at a time.**
 ---
 
 Then:
