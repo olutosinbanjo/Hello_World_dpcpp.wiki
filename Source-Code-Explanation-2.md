@@ -3,11 +3,11 @@
 **NOTE:** To read this page, it is advisable to have another window linking the source codes opened. 
 
 
-Unlike the first program that illustrates homogenous programming, this second program illustrates heterogeneous programming and makes use of the unified shared memory (usm) style for data and memory management. It illustrates the three modes of usm memory allocation `malloc_shared`, `malloc_device` and `malloc_host`.
+Unlike the first program that illustrates homogenous programming, this second program illustrates heterogeneous programming and makes use of the unified shared memory (usm) style for data and memory management. It illustrates the three modes of usm allocation `malloc_shared`, `malloc_device` and `malloc_host`.
 
 The program features three dynamically allocated arrays, a, b and c, the sender, receiver and copy arrays respectively.
 
-On a selected device, the value of the sender array, a is copied into the receiver array, b. Finally, the value of the receiver array, b is copied into the copy array, c and value of array c is printed on the host device. 
+On a selected device, the data of the sender array, a is copied into the receiver array, b. Finally, the data of the receiver array, b is copied into the copy array, c and data of array c is printed on the host device. 
 
 # 6.1. Preprocessor directives
 
