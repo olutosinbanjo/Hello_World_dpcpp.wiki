@@ -4,7 +4,7 @@
 
 This third program is the Buffer version of the first program explained (hello_world_usm.cpp). 
 
-It illustrates homogenous programming and makes use of the Buffer style for data and memory management. The buffer method for data and memory management is different from the unified shared memory method. In the former, data cannot be accessed directly from a buffer object except with the help of data accessor object, while in the latter, data can be accessed directly.
+It illustrates homogeneous programming and makes use of the Buffer style for data and memory management. The buffer method for data and memory management is different from the unified shared memory method. In the former, data cannot be accessed directly from a buffer object except with the help of data accessor object, while in the latter, data can be accessed directly.
 
 In this program, on the host device buffer objects are created from dynamically allocated arrays, host pointer a and host pointer b - the sender array and receiver array, respectively. Then on a selected device, data of the sender buffer object as well as the receiver buffer object is accessed with accessor objects. Furthermore, data in the sender accessor object is then copied into the receiver accessor object using the assignment operator, =. Finally, data of the receiver accessor object, is accessed via a host accessor and then printed on the host device. 
 
