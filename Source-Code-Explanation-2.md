@@ -24,7 +24,7 @@ On a selected device, the value of the sender array, a is copied into the receiv
 
 **Lines 32 - 144 :**  Is a collection of statements that make up the main function.
 
-## 5.2.1. Error Handling
+## 6.2.1. Error Handling
 
 **Lines 33 - 141 :** This is the try{}catch{} block for catching both synchronous and asynchronous errors. The synchronous error handler is given from lines 33 - 141, it catches host program related errors, while the asynchronous error handler is a user-defined object and is given from lines 39 - 48, and it catches device related errors. 
 
