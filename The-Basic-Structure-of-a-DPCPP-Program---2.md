@@ -144,7 +144,7 @@ int main()
        int *b = sycl::malloc_shared<int>(5 , queue_gpu);
 
         /* ******************************************************************
-         * At this point host code transfers code execution to the device.
+         * At this point, the host code transfers code execution to the device.
          * A basic data-parallel kernel is embedded in a queue. 
          * Multiple instances of i are executed simultaneously.
          * Instances of i applies to data in arrays, a and b, respectively.
