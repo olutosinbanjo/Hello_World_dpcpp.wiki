@@ -132,7 +132,7 @@ Recall: The host code is the driver code for the device code.
 
 Notice that I give 2 more ways of constructing buffers from the host pointer data. I would like to give the styles names - 
 
-1. Pass and Inherit Style - As shown in lines 101, 102, 105, 107, the data types of the buffers are inherited from the host pointer data passed to the buffer constructors. 
+1. Pass and Inherit Style - As shown in lines 101, 102, 106, 107, the data types of the buffers are inherited from the host pointer data passed to the buffer constructors. 
 
 2. Pass and Affirm Style - As shown in lines 109, 110, the data types of the buffers are affirmed, though same with the data types of the host pointer data passed to the buffer constructors.
 
@@ -159,14 +159,15 @@ Notice that I give 2 more ways of constructing buffers from the host pointer dat
 
 * Data size - The `sycl::range<>` in **line 113** is used to define the size of work to be done in the kernel code. The style in which it is used to encapsulate the device code is not a compulsory style; the device code can otherwise be written as given in previous code explanations. 
 
+* Creating a command group handler - Line 115: A command group is useful for encapsulating all actions (kernel launches, data dependencies, explicit memory operations: update_host, fill, copy) to be performed by the device. A command group is useful for preventing data race conditions as it helps it helps the device know the correct order of code execution. 
 
-* Creating a command group handler - Line 114: A command group is useful for encapsulating all actions (kernel launches, data dependencies, explicit memory operations: update_host, fill, copy) to be performed by the device. A command group is useful for preventing data race conditions as it helps it helps the device know the correct order of code execution. 
-
-The command group in this code, has exactly one, 3, actions in it - accessor creation for `a_buffer` data object, accessor creation for `b_buffer` data object and a kernel launch, given in lines 118, 119 and 123.
+The command group in this code, has exactly one, 3, actions in it - accessor creation for `a_buffer` data object, accessor creation for `b_buffer` data object and a kernel launch, given in lines 118, 119 and 123, respectively.
 
 ```c++
      queue_device.submit([&] (sycl::handler &h)    
 ```
+
+* DPC++ Device Code - The device code starts just after the command group handler creation, line 116 and ends at line 126.  As mentioned, a buffer-accessor style programming handles synchronization automatically, therefore, I do not explicitly use a synchronization method to ensure actions in the device code are completed. The device code in this program has only one, 3, actions - 2 buffer accessor creations in **lines 118 and 119** and the kernel launch which contains the kernel code in **lines 124 - 125**.
 
 * Creating buffer accessors - lines 118 - 119. Data stored in a buffer object cannot be accessed directly as in the case of unified memory approach. When working with buffers, we must create accessor objects that will allow us safely access data stored in a buffer. 
 
@@ -194,13 +195,11 @@ In this, program, since we are copying the data of `a_buffer` into `b_buffer`, t
  b_accessor[i] = a_accessor[i];
 ```
 
-* End of DPC++ Device Code - **Line 127** is the end of the kernel code; **Line 127** is also the end of the device code. As mentioned a buffer-accessor style programming handles synchronization automatically, therefore, I do not explicitly use a synchronization method to ensure actions in the device code are completed. The device code in this program has only one, 3, actions - 2 buffer accessor creations in **lines 118 and 119** and the kernel launch which contains the kernel code in **lines 115 - 117**.
-
-## 7.2.5. Accessing Device Code On Host Device 
+## 7.2.5. Accessing Device Data On Host Device 
 
 In Previous sections, we have already learnt that a buffer's object data cannot be directly accessed. An accessor object is required.
 
-**Lines 134 - 139:** Now, you are about to find out something interesting - if a buffer was constructed from an existing host memory, there are two possibilities:
+**Lines 132 - 139:** Now, you are about to find out something interesting - if a buffer was constructed from an existing host memory, there are two possibilities:
 
 1. The original memory may contain the updated data.
 (The original memory is the host memory. For our program, the original memories are sender array, b, and receiver array, b).
