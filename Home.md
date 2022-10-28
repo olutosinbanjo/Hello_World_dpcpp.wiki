@@ -6,8 +6,7 @@ Hello!
 
 The aim of this material is to explore the basic concepts of DPC++ with the most simple example!
 
-This material can be studied by anyone who is familiar with C/C++ and is interested in getting started with heterogeneous application development.
-
+DPC++ is based on C++, however, this material can be studied by anyone who is familiar with C/C++ and is interested in getting started with heterogeneous application development.
 
 # 1.1. Pre-requisite knowledge: 
 
@@ -16,10 +15,12 @@ Basic - Intermediate understanding of C/C++.
 
 # 1.2. Task
 
-To print out *Hello World!* using an array / vector copy.
+To print out *Hello World!* using a 1D-array copy with the assignment operator, =.
 
 Printing out Hello World! with a programming model as DPC++ might seem pretty basic. This may make some of the concepts shown here seem too much.
-However, keep in mind that these concepts are designed to be used for computational and data intensive as well as more complex programs, and will be of much use in such a context. Quotes:
+However, keep in mind that these concepts are designed to be used for computational and data intensive as well as more complex programs, and will be of much use in such a context. 
+
+Quotes for motivation:
 
 ✔️ **"Little drops of water make a might ocean." - Julia A. F. Carney.**
 
@@ -59,9 +60,9 @@ Having signed up for a free devcloud account: please do the following:
 
 ## 1.4.1. With git clone - DevCloud 
 
-**NOTE:** I am sorry I talk more about windows / linux and not macOS, this is because I am more familiar with the former. But I believe you would not have any issues if you are using macOS as along as there is a terminal with which to access devcloud.
+**NOTE:** I am sorry I talk more about windows / linux and not macOS, this is because I am more familiar with the former. But I believe you would not have any issues if you are using macOS as long as there is a terminal with which to access Devcloud / if you use the JupyterLab* access.
 
-         >> On your local terminal (linux, cygwin, mingw64, e.t.c), communicate with your remote devcloud account (terminal - programming and runtime environment) :
+         >> On your local terminal (linux, cygwin, mingw64, e.t.c), communicate with your remote Devcloud account (terminal - programming and runtime environment) :
 
          local-terminal $ ssh devcloud
          
@@ -171,7 +172,7 @@ Read about the Intel® Xeon® E-2176G CPU [here](https://www.intel.com/content/w
 
           You can also decide to connect to the Intel DevCloud JupyterLab* rather than use a windows / linux / macOS terminal.
 
-          To use the JupyterLab:
+          To use the JupyterLab*:
 
           >> Login to your account via [https://devcloud.intel.com/oneapi/get_started/](https://devcloud.intel.com/oneapi/get_started/)
 
@@ -234,11 +235,4 @@ To follow the source code explanations, it is advisable to have another window l
 </p>
 
 
-
-
-
-
 Thank you!
-
-
-
