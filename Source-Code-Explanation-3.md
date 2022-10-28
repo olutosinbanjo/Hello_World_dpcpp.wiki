@@ -128,7 +128,7 @@ Recall: The host code is the driver code for the device code.
 
 ## 7.2.4. Device Code Computation 
 
-**Lines 101 - 110** 1-dimensional buffers for data objects that needs to be used on the device are created from the host pointer data, a and b given in lines 60 and 61. The host pointer data a and b are passed to the buffer constructors and `sycl::range` is used to specify the size of the buffers, a_buffer and b_buffer.
+**Lines 101 - 110:** 1-dimensional buffers for data objects that needs to be used on the device are created from the host pointer data, a and b given in lines 60 and 61. The host pointer data a and b are passed to the buffer constructors and `sycl::range` is used to specify the size of the buffers, a_buffer and b_buffer.
 
 Notice that I give 2 more ways of constructing buffers from the host pointer data. I would like to give the styles names - 
 
@@ -159,7 +159,7 @@ Notice that I give 2 more ways of constructing buffers from the host pointer dat
 
 * Data size - The `sycl::range<>` in **line 113** is used to define the size of work to be done in the kernel code. The style in which it is used to encapsulate the device code is not a compulsory style; the device code can otherwise be written as given in previous code explanations. 
 
-* Creating a command group handler - Line 115: A command group is useful for encapsulating all actions (kernel launches, data dependencies, explicit memory operations: update_host, fill, copy) to be performed by the device. A command group is useful for preventing data race conditions as it helps it helps the device know the correct order of code execution. 
+* Creating a command group handler - **Line 115:** A command group is useful for encapsulating all actions (kernel launches, data dependencies, explicit memory operations: update_host, fill, copy) to be performed by the device. A command group is useful for preventing data race conditions as it helps it helps the device know the correct order of code execution. 
 
 The command group in this code, has exactly one, 3, actions in it - accessor creation for `a_buffer` data object, accessor creation for `b_buffer` data object and a kernel launch, given in lines 118, 119 and 123, respectively.
 
