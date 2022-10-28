@@ -1,6 +1,6 @@
 # 7.0. src/hello_world_buffer.cpp
 
-**NOTE:** To read this page, it is advisable to have another window linking the source codes opened. 
+**NOTE:** To read this page, it is advisable to have another window linking the source codes opened. You can find the source code [here](https://github.com/olutosinbanjo/Hello_World_dpcpp/blob/727a4c955257ef5a988aec3bd58fb08524ea5299/src/hello_world_buffer.cpp).
 
 This third program is the Buffer version of the first program explained (hello_world_usm.cpp). 
 
