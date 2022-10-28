@@ -182,6 +182,7 @@ In this, program, since we are copying the data of `a_buffer` into `b_buffer`, t
     auto a_accessor = a_buffer.get_access<sycl::access::mode::read>(h);
     auto b_accessor = b_buffer.get_access<sycl::access::mode::write>(h); 
 ```
+**Notice that I have also given an alternative way to declare accessors in lines 121 and 122.
 
 * DPC++ Kernel - **Line 123** is the start of a DPC++ kernel (the kernel launch); the kernel is expressed as a `Basic data-parallel kernel` and represented as a `Lambda Expression`. The method used in distribution of work (data) is the `parallel-for` method. 
 
