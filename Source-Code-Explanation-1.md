@@ -1,7 +1,7 @@
 # 5.0. src/hello_world_usm.cpp
 
 **NOTE:** To read this page, it is advisable to have another window linking the source codes opened. 
-You can find the source code [here](https://github.com/olutosinbanjo/Hello_World_dpcpp/blob/727a4c955257ef5a988aec3bd58fb08524ea5299/src/hello_world_usm.cpp)
+You can find the source code [here](https://github.com/olutosinbanjo/Hello_World_dpcpp/blob/727a4c955257ef5a988aec3bd58fb08524ea5299/src/hello_world_usm.cpp).
 
 This first program illustrates homogeneous programming and makes use of the unified shared memory (usm) style for data and memory management. It illustrates one, 1, of the three, 3, modes of usm memory allocation - `malloc_shared`. It features two dynamically allocated arrays, a and b, the sender and receiver array respectively.
 
