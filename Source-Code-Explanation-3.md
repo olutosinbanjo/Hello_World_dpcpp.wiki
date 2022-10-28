@@ -10,7 +10,7 @@ The buffer method for data and memory management is different from the unified s
 
 In this program, on a selected device, the data of the sender array as well as the receiver array, b, is accessed with accessor objects.  Data in the sender accessor object is then copied into the receiver accessor object. Finally, the data of the receiver accessor array, b is accessed via a host accessor and then printed on the host device. 
 
-# 6.1. Preprocessor directives
+# 7.1. Preprocessor directives
 
 * THE SYCL HEADER FILE
 
@@ -21,11 +21,11 @@ In this program, on a selected device, the data of the sender array as well as t
 
 **Line 29 :**  Contains the inclusion of the SYCL header file which controls every SYCL constructs in the program. One, might wonder why I do not explicitly include the standard c++ library for input and output (since the value of the receiver array will be outputted). This is because, the `CL/sycl.hpp` header includes other c++ header files (remember dpc++ is based on c++); so, by including it, we get all of the additional c++ header files it includes.
 
-# 6.2. The main function
+# 7.2. The main function
 
 **Lines 32 - 144 :**  Is a collection of statements that make up the main function.
 
-## 5.2.1. Error Handling
+## 7.2.1. Error Handling
 
 **Lines 34 - 141 :** This is the try{}catch{} block for catching both synchronous and asynchronous errors. The synchronous error handler is given from lines 34 - 141, it catches host program related errors, while the asynchronous error handler is a user-defined object and is given from lines 40 - 49, and it catches device related errors. 
 
@@ -57,7 +57,7 @@ try{
 	        }; 
 ```
 
-## 6.2.2. Device Selection and Information 
+## 7.2.2. Device Selection and Information 
 
 **Line 52:** A queue is created to select the gpu device. Notice also the inclusion of the asynchronous error handler object. 
 
@@ -74,7 +74,7 @@ try{
                     << '\n' << std::endl;
 ```
 
-## 6.2.3. Setting Up Host Storage 
+## 7.2.3. Setting Up Host Storage 
 
 Recall: The host code is the driver code for the device code.
 
@@ -128,7 +128,7 @@ Recall: The host code is the driver code for the device code.
                 }
 ```
 
-## 6.2.4. Device Code Computation 
+## 7.2.4. Device Code Computation 
 
 **Lines 101 - 110** 1-dimensional buffers for data objects that needs to be used on the device are created from the host pointer data, a and b given in lines 60 and 61. The host pointer data a and b are passed to the buffer constructors and `sycl::range` is used to specify the size of the buffers, a_buffer and b_buffer.
 
@@ -198,7 +198,7 @@ In this, program, since we are copying the data of `a_buffer` into `b_buffer`, t
 
 * End of DPC++ Device Code - **Line 127** is the end of the kernel code; **Line 127** is also the end of the device code. As mentioned a buffer-accessor style programming handles synchronization automatically, therefore, I do not explicitly use a synchronization method to ensure actions in the device code are completed. The device code in this program has only one, 3, actions - 2 buffer accessor creations in **lines 118 and 119** and the kernel launch which contains the kernel code in **lines 115 - 117**.
 
-## 6.2.5. Accessing Device Code On Host Device 
+## 7.2.5. Accessing Device Code On Host Device 
 
 In Previous sections, we have already learnt that a buffer's object data cannot be directly accessed. An accessor object is required.
 
@@ -237,7 +237,7 @@ However, for safety, we should access the updated data with the `host_accessor` 
      std::cout << '\n';
 ```
 
-## 6.2.6. Freeing Allocated Memory 
+## 7.2.6. Freeing Allocated Memory 
 
 **Lines 142 - 143** frees memory allocated to the host pointer data - sender array, a, and receiver array, b. Since, the program uses `malloc` for allocating memory dynamically, the `free` function associated with `malloc` is used to free the memory region / space of sender array, a, and receiver array, b
 
@@ -247,7 +247,7 @@ However, for safety, we should access the updated data with the `host_accessor` 
     free(b);
 ```
 
-# 6.3. Expected Result
+# 7.3. Expected Result
 
 ```
 DEVICE = Intel(R) UHD Graphics P630 [0x3e96]
