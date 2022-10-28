@@ -21,11 +21,11 @@ In this program, on the host device buffer objects are created from std::vector 
 
 **Line 30 :**  Contains the inclusion of the SYCL header file which controls every SYCL constructs in the program. One, might wonder why I do not explicitly include the standard c++ library for input and output (since the value of the receiver array will be outputted). This is because, the `CL/sycl.hpp` header includes other c++ header files (remember dpc++ is based on c++); so, by including it, we get all of the additional c++ header files it includes.
 
-# 6.2. The main function
+# 8.2. The main function
 
 **Lines 33 - 125 :**  Is a collection of statements that make up the main function.
 
-## 5.2.1. Error Handling
+## 8.2.1. Error Handling
 
 **Lines 34 - 123 :** This is the try{}catch{} block for catching both synchronous and asynchronous errors. The synchronous error handler is given from lines 34 - 123, it catches host program related errors, while the asynchronous error handler is a user-defined object and is given from lines 40 - 49, and it catches device related errors. 
 
@@ -57,7 +57,7 @@ try{
 	        }; 
 ```
 
-## 6.2.2. Device Selection and Information 
+## 8.2.2. Device Selection and Information 
 
 **Line 52:** A queue is created to select the gpu device. Notice also the inclusion of the asynchronous error handler object. 
 
@@ -74,7 +74,7 @@ try{
                     << '\n' << std::endl;
 ```
 
-## 6.2.3. Setting Up Host Storage 
+## 8.2.3. Setting Up Host Storage 
 
 Recall: The host code is the driver code for the device code.
 
@@ -114,7 +114,7 @@ Recall: The host code is the driver code for the device code.
 		}
 ```
 
-## 6.2.4. Device Code Computation 
+## 8.2.4. Device Code Computation 
 
 **Lines 87 - 88** 1-dimensional buffers for data objects that needs to be used on the device are created from the vector data, a and b given in lines 61 and 62. The vector data, a.data() and b.data() are passed to the buffer constructors and `sycl::range` is used to specify the size of the buffers, a_buffer and b_buffer.
 
@@ -182,7 +182,7 @@ In this, program, since we are copying the data of `a_buffer` into `b_buffer`, t
  b_accessor[i] = a_accessor[i];
 ```
 
-## 6.2.5. Accessing Device Code On Host Device 
+## 8.2.5. Accessing Device Code On Host Device 
 
 In Previous sections, we have already learnt that a buffer's object data cannot be directly accessed. An accessor object is required.
 
@@ -221,7 +221,7 @@ However, for safety, we should access the updated data with the `host_accessor` 
      std::cout << '\n';
 ```
 
-# 6.3. Expected Result
+# 8.3. Expected Result
 
 ```
 DEVICE = Intel(R) UHD Graphics P630 [0x3e96]
