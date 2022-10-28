@@ -7,7 +7,7 @@ Unlike the first program that illustrates homogenous programming, this second pr
 
 The program features three dynamically allocated arrays, a, b and c, the sender array, receiver array and copy array, respectively.
 
-On a selected device, the data of the sender array, a is copied into the receiver array, b. Finally, the data of the receiver array, b is copied into the copy array, c and data of array c is printed on the host device. 
+On a selected device, the data of the sender array, a is copied into the receiver array, b, using the assignment operator, =. Finally, the data of the receiver array, b is copied into the copy array, c using a memory copy operation, and data of array c is printed on the host device. 
 
 # 6.1. Preprocessor directives
 
