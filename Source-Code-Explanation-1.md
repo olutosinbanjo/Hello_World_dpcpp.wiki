@@ -5,9 +5,9 @@
 
 This first program illustrates homogeneous programming and makes use of the unified shared memory (usm) style for data and memory management. It illustrates the one of the three modes of usm memory allocation - `malloc_shared`. It features two dynamically allocated arrays, a and b, the sender and receiver array respectively.
 
-On a selected device, the value of the sender array is copied into the receiver array. 
+On a selected device, the data of the sender array is copied into the receiver array. 
 
-Finally, the value of the receiver array is printed on the host device. 
+Finally, the data of the receiver array is printed on the host device. 
 
 
 # 5.1. Preprocessor directives
