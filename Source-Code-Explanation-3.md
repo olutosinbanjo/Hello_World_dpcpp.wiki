@@ -167,7 +167,7 @@ The command group in this code, has exactly one, 3, actions in it - accessor cre
      queue_device.submit([&] (sycl::handler &h)    
 ```
 
-* DPC++ Device Code - The device code starts just after the command group handler creation, line 116 and ends at line 126.  As mentioned, a buffer-accessor style programming handles synchronization automatically, therefore, I do not explicitly use a synchronization method to ensure actions in the device code are completed. The device code in this program has only one, 3, actions - 2 buffer accessor creations in **lines 118 and 119** and the kernel launch which contains the kernel code in **lines 124 - 125**.
+* DPC++ Device Code - The device code starts just after the command group handler creation, line 116 and ends at line 126.  As mentioned, a buffer-accessor style programming handles synchronization automatically, therefore, I do not explicitly use a synchronization method to ensure actions in the device code are completed. The device code in this program has only one, 3, actions - 2 buffer accessor creations in **lines 118 and 119** and the kernel launch in line 123 which contains the kernel code in **lines 124 - 125**.
 
 * Creating buffer accessors - lines 118 - 119. Data stored in a buffer object cannot be accessed directly as in the case of unified memory approach. When working with buffers, we must create accessor objects that will allow us safely access data stored in a buffer. 
 
