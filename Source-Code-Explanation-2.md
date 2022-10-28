@@ -1,6 +1,6 @@
 # 6.0. src/hello_world_usm2.cpp
 
-**NOTE:** To read this page, it is advisable to have another window linking the source codes opened. 
+**NOTE:** To read this page, it is advisable to have another window linking the source codes opened. You can find the source code [here](https://github.com/olutosinbanjo/Hello_World_dpcpp/blob/727a4c955257ef5a988aec3bd58fb08524ea5299/src/hello_world_usm2.cpp).
 
 
 Unlike the first program that illustrates homogenous programming, this second program illustrates heterogeneous programming and makes use of the unified shared memory (usm) style for data and memory management. It illustrates the three modes of usm allocation `malloc_shared`, `malloc_device` and `malloc_host`.
