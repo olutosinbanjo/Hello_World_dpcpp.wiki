@@ -7,7 +7,7 @@ Unlike the first program that illustrates homogenous programming, this second pr
 
 The program features three dynamically allocated arrays, a, b and c, the sender array, receiver array and copy array, respectively.
 
-On a selected device, the data of the sender array, a is copied into the receiver array, b, using the assignment operator, =. Finally, the data of the receiver array, b is copied into the copy array, c using a memory copy operation, and data of array c is printed on the host device. 
+On a selected device, the data of the sender array, a, is copied into the receiver array, b, using the assignment operator, =. Finally, the data of the receiver array, b is copied into the copy array, c, using a memory copy operation, and data of array c is printed on the host device. 
 
 # 6.1. Preprocessor directives
 
@@ -18,7 +18,7 @@ On a selected device, the data of the sender array, a is copied into the receive
 
 ```
 
-**Line 20 :**  Contains the inclusion of the SYCL header file which controls every SYCL constructs in the program. One, might wonder why I do not explicitly include the standard c++ library for input and output (since the value of the receiver array will be outputted). This is because, the `CL/sycl.hpp` header includes other c++ header files (remember dpc++ is based on c++); so, by including it, we get all of the additional c++ header files it includes.
+**Line 29 :**  Contains the inclusion of the SYCL header file which controls every SYCL constructs in the program. One, might wonder why I do not explicitly include the standard c++ library (iostream) for input and output (since the value of the receiver array will be outputted). This is because, the `CL/sycl.hpp` header includes other c++ header files (remember dpc++ is based on c++); so, by including it, we get all of the additional c++ header files it includes.
 
 # 6.2. The main function
 
@@ -85,7 +85,7 @@ Recall: The host code is the driver code for the device code.
 
 **Lines 63 - 65:** Arrays a and b, (the sender and receiver array) are one dimensional arrays allocated dynamically on the gpu device using the `malloc_shared` and `malloc_device` respectively. 
 
-By now, we already know the implication of using the malloc_shared as opposed to malloc_device and malloc_host (memory is allocated on either host or device, and is shared and accessible by the device and host. So, there would be no need for a memory copy from the device to the host when computation on the device is finished).
+By now, we already know the implication of using the malloc_shared as opposed to malloc_device and malloc_host (memory is allocated on either host or device and is shared and accessible by the device and host. So, there would be no need for an explicit memory copy operation from the device to the host when computation on the device is finished).
 
 However, for memory allocated on the device using `malloc_device`, memory is allocated on the device and only accessible by the device. To therefore, access this memory on the host, a host accessor must be utilized, hence the reason for the copy array, c, which is allocated using `malloc_host`.
 
@@ -202,6 +202,8 @@ The command group in this code, has exactly one, 1, action in it - a kernel laun
      queue_device.submit([&] (sycl::handler &h) 
 ```
 
+* DPC++ Device Code - The device code starts just after the command group handler creation, line 114 and ends at line 118.  A coarse-grain synchronization method `.wait()` in line 119, is used to ensure actions in the device code are completed. The device code in this program has only one, 1, action - the kernel launch in line 115 which contains the kernel code in lines 116 - 117.
+
 * DPC++ Kernel - **Line 115** is the start of a DPC++ kernel (the kernel launch); the kernel is expressed as a `Basic data-parallel kernel` and represented as a `Lambda Expression`. The method used in distribution of work (data) is the `parallel-for` method. 
 
 ```c++
@@ -214,9 +216,7 @@ The command group in this code, has exactly one, 1, action in it - a kernel laun
  b[i] = a[i];
 ```
 
-* End of DPC++ Device Code - **Line 118** is the end of the kernel code; **Line 118** is also the end of the device code. A coarse-grain synchronization method `.wait()` in line 119, is used to ensure actions in the device code are completed. The device code in this program has only one, 1, action - the kernel launch which contains the kernel code in lines 115 - 117.
-
-## 6.2.5. Accessing Device Code On Host Device 
+## 6.2.5. Accessing Device Data On Host Device 
 
 **Lines 124 - 131:** The memory allocated for the receiving array, b, is done with `malloc_device`; this type of memory is only accessible by the device. Therefore, data stored in the receiving array, b, should be copied to a host memory by using the explicit memory operation - `memcpy` and appropriately synchronized. Only after the `memcpy` and a synchronization method can data be made available on the host device. 
 
