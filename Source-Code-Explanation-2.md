@@ -194,7 +194,7 @@ and even :
 
 Depending on the programming style preferred.
 
-* Creating a command group handler - Line 114: A command group is useful for encapsulating all actions (kernel launches, data dependencies, explicit memory operations: update_host, fill, copy) to be performed by the device. A command group is useful for preventing data race conditions as it helps it helps the device know the correct order of code execution. 
+* Creating a command group handler - **Line 114** - A command group is useful for encapsulating all actions (kernel launches, data dependencies, explicit memory operations: update_host, fill, copy) to be performed by the device. A command group is useful for preventing data race conditions as it helps it helps the device know the correct order of code execution. 
 
 The command group in this code, has exactly one, 1, action in it - a kernel launch, given in line 115.
 
