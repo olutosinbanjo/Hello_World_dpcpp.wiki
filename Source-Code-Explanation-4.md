@@ -2,7 +2,7 @@
 
 **NOTE:** To read this page, it is advisable to have another window linking the source codes opened. 
 
-Congratulations! This is the fourth and last study program. 
+Congratulations! This is the fourth and last study source code.
 
 It is also the Buffer version of the first program explained (hello_world_usm.cpp). 
 
@@ -81,7 +81,7 @@ Recall: The host code is the driver code for the device code.
 **Line 37:**  This is the size of the dynamically sized 1D-arrays - std::vectors a and b.
 **std::vector - is a sequence container that encapsulates dynamic size arrays.**
 
-**Lines 61 - 62:** Arrays a and b, (the sender and receiver array) are one dimensional arrays allocated on the host device using std::vector. Buffers will be created from the vector data, `a.data()` and `b.data()`.
+**Lines 61 - 62:** Arrays a and b (the sender and receiver array) are one dimensional arrays allocated on the host device using std::vector. Buffers will be created from the vector data, `a.data()` and `b.data()`.
 
 ```c++
         std::vector<char> a(N);
@@ -144,13 +144,15 @@ The `Pass and Inherit Style` as well as `Pass and Affirm Style` for constructing
 * Data size - The `sycl::range<>` in **line 91** is used to define the size of work to be done in the kernel code. The style in which it is used to encapsulate the device code is not a compulsory style; the device code can otherwise be written as given in previous code explanations. 
 
 
-* Creating a command group handler - Line 114: A command group is useful for encapsulating all actions (kernel launches, data dependencies, explicit memory operations: update_host, fill, copy) to be performed by the device. A command group is useful for preventing data race conditions as it helps it helps the device know the correct order of code execution. 
+* Creating a command group handler - Line 93: A command group is useful for encapsulating all actions (kernel launches, data dependencies, explicit memory operations: update_host, fill, copy) to be performed by the device. A command group is useful for preventing data race conditions as it helps it helps the device know the correct order of code execution. 
 
 The command group in this code, has exactly one, 3, actions in it - accessor creation for `a_buffer` data object, accessor creation for `b_buffer` data object and a kernel launch, given in lines 96, 97 and 101.
 
 ```c++
      queue_device.submit([&] (sycl::handler &h)    
 ```
+
+* DPC++ Device Code - The device code starts just after the command group handler creation, line 94 and ends at line 104. As mentioned earlier, a buffer-accessor style programming handles synchronization automatically, therefore, I do not explicitly use a synchronization method to ensure actions in the device code are completed. The device code in this program has only one, 3, actions - 2 buffer accessor creations in **lines 96 and 97** and the kernel launch in line 101 which contains the kernel code in **lines 102 - 103**.
 
 * Creating buffer accessors - lines 96 - 97. Data stored in a buffer object cannot be accessed directly as in the case of unified memory approach. When working with buffers, we must create accessor objects that will allow us safely access data stored in a buffer. 
 
@@ -167,9 +169,6 @@ In this, program, since we are copying the data of `a_buffer` into `b_buffer`, t
 ```
 **Notice that I have also given an alternative way to declare accessors in lines 99 and 100.**
 
-
-* DPC++ Device Code - The device code starts just after the command group handler creation, line 94 and ends at line 104. As mentioned earlier, a buffer-accessor style programming handles synchronization automatically, therefore, I do not explicitly use a synchronization method to ensure actions in the device code are completed. The device code in this program has only one, 3, actions - 2 buffer accessor creations in **lines 96 and 97** and the kernel launch which contains the kernel code in **lines 102 - 103**.
-
 * DPC++ Kernel - **Line 101** is the start of a DPC++ kernel (the kernel launch); the kernel is expressed as a `Basic data-parallel kernel` and represented as a `Lambda Expression`. The method used in distribution of work (data) is the `parallel-for` method. 
 
 ```c++
@@ -182,7 +181,7 @@ In this, program, since we are copying the data of `a_buffer` into `b_buffer`, t
  b_accessor[i] = a_accessor[i];
 ```
 
-## 8.2.5. Accessing Device Code On Host Device 
+## 8.2.5. Accessing Device Data On Host Device 
 
 In Previous sections, we have already learnt that a buffer's object data cannot be directly accessed. An accessor object is required.
 
