@@ -206,7 +206,18 @@ In this, program, since we are copying the data of `a_buffer` into `b_buffer`, t
 
 2. The original memory may not contain the updated value.
 
-The implication of this for our program is that the result can be obtained from host pointer data - receiver array, b. However, for safety, we should access the updated value with a `host_accessor` object and then print the result on the host device. Again, there is no need for using a synchronization method, we can safely rely on the implicit synchronization advantage offered by the `buffer-accessor programming style`.
+The implication of this for our program is that the result can be obtained from host pointer data - receiver array, b. 
+
+```c++
+     //print receiver array on host
+     for(int i = 0; i < N; i++)
+     {
+          std::cout << b[i];
+     }
+     std::cout << '\n';
+```
+
+However, for safety, we should access the updated value with a `host_accessor` object and then print the result on the host device. Again, there is no need for using a synchronization method, we can safely rely on the implicit synchronization advantage offered by the `buffer-accessor programming style`.
 
 ```c++
 
@@ -219,9 +230,6 @@ The implication of this for our program is that the result can be obtained from 
      }
      std::cout << '\n';
 ```
-
-
-
 
 ## 6.2.6. Freeing Allocated Memory 
 
