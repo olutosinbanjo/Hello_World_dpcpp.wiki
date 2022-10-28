@@ -35,7 +35,7 @@ Criteria for parallelism in array copy - it can be done simultaneously.
    4. If *n* > 1, at position B, on the call of the leader of the team, let the team after arranging the boxes shout *Hello World!*.
 
 
-➕ **Conditions 1: Starting Position = A; only one box can be moved at a time; **
+➕ Conditions 1: Starting Position = A; only one box can be moved at a time; 
 ---
 
 Then:
@@ -44,14 +44,16 @@ Then:
 
   ✔️ If there are 6 persons, the task will take 2UsT for COPY + 1UT for PICKUP + 1UT for WT + 1UT for SHT = 5UsT.
 
-      **There would be no idle persons, 6 persons would be re-used twice. For the first copy time, the 6 persons at position A move *Hello * to 
-        position B; for the pickup time, the same 6 persons go back to position A and move *World!* to position B, this gives rise to the second copy 
-        time. **
+        There would be no idle persons, 6 persons would be re-used twice. For the first copy time, 
+        the 6 persons at position A move *Hello * to position B; for the pickup time, 
+        the same 6 persons go back to position A and move *World!* to position B, 
+        this gives rise to the second copy time. 
 
   ✔️ If there are 9 persons, the task will take 2UsT for COPY + 1UT for PICKUP + 1UT for ID + 1UT for WT + 1UT for SHT = 6UsT. 
 
-     **1 Unit of time for Idleness because 9 persons first move *Hello Wor* to position B (first copy time) and then 6 persons wait at position B (idle 
-       time), while 3 persons go back to position A (pickup time) to pickup *ld!* and then move *ld!* to position B (second copy time).
+       1 Unit of time for Idleness because 9 persons first move *Hello Wor* to position B (first copy time) 
+       and then 6 persons wait at position B (idle time), while 3 persons go back to position A (pickup time) 
+       to pickup *ld!* and then move *ld!* to position B (second copy time).
 
   ✔️ If there are 12 persons, the task will take 1UT for COPY + 1UT for WT + 1UT for SHT = 3UsT.
 
