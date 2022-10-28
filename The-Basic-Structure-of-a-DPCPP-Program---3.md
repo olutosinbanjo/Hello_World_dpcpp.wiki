@@ -2,7 +2,7 @@
 
 In DPC++ two kinds of exceptions otherwise referred to as errors can be handled - 
 
-* Synchronous errors - Errors that occur as the host program executes an operation, such as an API call or object constructor.
+* Synchronous errors - Errors that occur as the host program executes an operation, such as an API call or an object constructor.
 * Asynchronous errors - Errors that occur on a device or when trying to launch work on a device.
 
 For synchronous errors, DPC++ uses the C++ exception handling mechanism - a try{...}catch statement for handling exceptions thrown by the runtime in the host CPU - host code exceptions (including DPC++ synchronous exceptions). 
@@ -13,8 +13,6 @@ On the other hand, asynchronous exception handling is achieved by creating an er
 **NOTE:** Easy pointer for differentiating synchronous errors from asynchronous errors:
  * Synchronous error - host code error
  *  Asynchronous error - device code error 
-
-In this material, only synchronous error handling is considered. If you wish to see how asynchronous errors are handled, see the source files in this [project](https://github.com/olutosinbanjo/oneMKL_getrs).
 
 ```c++
 
@@ -55,14 +53,12 @@ int main()
        int *a = sycl::malloc_shared<int>(5 , queue_gpu);
        int *b = sycl::malloc_shared<int>(5 , queue_gpu);
 
-        /* *******************************************************
-         * At this point code is offloaded to the device.
-         * This is a queue;
-         * a basic data-parallel kernel is embedded in a queue 
-         * multiple instances of i are executed simultaneously
-         * instances of i applies to data in arrays a and b
-         *
-         *********************************************************/
+        /* ********************************************************************
+         * At this point, the host code transfers code execution to the device.
+         * A basic data-parallel kernel is embedded in a queue. 
+         * Multiple instances of i are executed simultaneously.
+         * Instances of i applies to data in arrays a and b
+         **********************************************************************/
 
        // start of command group
        queue_gpu.submit([&] (handler &h) {
@@ -101,7 +97,7 @@ int main()
 
 A DPC++ source file is a C++ source file. It is saved with a c++ extension - *.cpp, *.cc . 
 
-It is compiled with `dpcpp` compiler - `dpcpp -o object_file source_file`
+It is compiled with `dpcpp` compiler - `dpcpp -o <name_object_file> <name_source_file>`
 
 The following DPC++ optimizations are available to use when compiling a DPC++ program - `-fsycl -fsycl-device-code-split=per_kernel`
 
@@ -123,4 +119,4 @@ clean:
       rm -i $(OBJECT_FILE)  
           
 ```
-To execute a DPC++ program, the source file is compiled and the object file is then executed by entering `./OBJECT_FILE` in a command line.
+To execute a DPC++ program, the source file is compiled, and the object file is then executed by entering `./OBJECT_FILE` in a command line.
