@@ -8,13 +8,13 @@ Device management comes in handy when dealing with heterogeneous systems - where
 
 As a way of handling device-code (also architecture-code) mapping, DPC++ uses `queues`. *Queues* are device-code managers, they are used to specify on what device a code should run. They encapsulate device specific codes. Codes could be computation, data accesses, as we would soon see. To be able to use queues in dpc++ one must know the following :
 
-1. The use of device selection with `sycl::queue queue_device{sycl::device_selector{}}`.
+1. The use of device selection with `sycl::queue queue_device{sycl::device_selector()}`.
 
 * `sycl::queue` is the queue class in the sycl namespace;
 
-* `queue_device` is a user defined object (it can be anything - queue_cpu, queue_gpu, cpu, gpu), a type of `sycl::queue` to be used throughout the program when referring to a selected device. For example executing a particular section of code on the selected device - this is done by submitting the code to the queue using `queue.submit()`
+* `queue_device` is a user defined object (it can be anything - queue_cpu, queue_gpu, cpu, gpu), a type of `sycl::queue` to be used throughout the program when referring to a selected device. For example, executing a particular section of code on the selected device - this is done by submitting the code to the queue using `queue.submit()`
 
-* `sycl::device_selector{}` is the device class in the sycl namespace. `device` can be `default`, `cpu`, `gpu`, `accelerator`, INTEL::fpga_selector, depending on what device a code is to run.
+* `sycl::device_selector()` is the device class in the sycl namespace. `device` can be `default`, `cpu`, `gpu`, `accelerator`, INTEL::fpga_selector, depending on what device a code is to run on.
 
 * The information about the device on which a specific code is run can be obtained using the `get_info` member function.
 
@@ -77,9 +77,9 @@ There are three methods for managing memory and data in DPC++ -
 
 ## 4.7. Kernel-based programming
 
-Since DPC++ is about writing data parallel codes for specific devices, programming in DPC++ is kernel based as opposed to loop based (seen in C/C++). A a kernel is not a loop and does not have iterations. In a kernel, a unit (single) computation is defined which can be executed by a number of instances which applies to different input data. A parallel kernel, executes multiple instances of the computation simultaneously. 
+Since DPC++ is about writing data parallel codes for specific devices, programming in DPC++ is kernel based as opposed to loop based (seen in C/C++). A kernel is not a loop and does not have iterations. In a kernel, a unit (single) computation is defined which can be executed by a number of instances which applies to different input data. A parallel kernel executes multiple instances of the computation simultaneously. 
 
-Kernels in DPC++ are codes for specific devices and are defined through calls to `parallel_for` or `single_task` method. They are designed to - 1. focus on the distribution of data and 2. focus on massively parallel computations, and as such features such as dynamic memory allocations, error/exception handling,  declaration of function pointers and static variables, runtime time information and dynamic polymorphism are not supported in kernel code. These features if used should be implemented outside the kernel code - on the host code. Read more [reference [2], page 14]. 
+Kernels in DPC++ are codes for specific devices and are defined through calls to `parallel_for`, `single_task` or `parallel_for_work_group` method. They are designed to - 1. focus on the distribution of data and 2. focus on massively parallel computations, and as such features such as dynamic memory allocations, error/exception handling, declaration of function pointers and static variables, runtime time information and dynamic polymorphism are not supported in kernel code. These features if used should be implemented outside the kernel code - in the host code. Read more [reference [2], page 14]. 
 
 
 Furthermore, in DPC++, kernels can be expressed in three styles as well as represented in three ways:
@@ -110,7 +110,7 @@ The codes in this material use kernels represented as lambda expressions. Dig de
 
 The aim of synchronization is to synergize device code with host code. Synchronization ensures that device data is available on host and also ensures correctness of output on host. In DPC++, synchronization of queue objects can be categorized under two methods:
 
-* Coarse-grained method - The use of `wait()`, `wait_and_throw()`. These methods block execution until every submitted command group (submitted where ? To the queue) has finished its task.
+* Coarse-grained method - The use of `wait()`, `wait_and_throw()`. These methods block execution until every submitted command group (submitted where ? To the device via the queue mechanism) has finished its task.
 
 * Fine-grained method - The use of - `wait` on events; the static method `wait` on an events class, `sycl::host_accessors`, `use_mutex` when creating buffers.
 
@@ -143,14 +143,12 @@ int main()
        int *a = sycl::malloc_shared<int>(5 , queue_gpu);
        int *b = sycl::malloc_shared<int>(5 , queue_gpu);
 
-        /* *******************************************************
-         * At this point code is offloaded to the device.
-         * This is a queue;
-         * a basic data-parallel kernel is embedded in a queue 
-         * multiple instances of i are executed simultaneously
-         * instances of i applies to data in arrays a and b
-         *
-         *********************************************************/
+        /* ******************************************************************
+         * At this point host code transfers code execution to the device.
+         * A basic data-parallel kernel is embedded in a queue. 
+         * Multiple instances of i are executed simultaneously.
+         * Instances of i applies to data in arrays, a and b, respectively.
+         ********************************************************************/
 
        // start of command group
        queue_gpu.submit([&] (handler &h) {
