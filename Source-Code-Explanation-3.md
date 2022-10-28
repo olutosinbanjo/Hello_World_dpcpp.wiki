@@ -200,15 +200,20 @@ In this, program, since we are copying the data of `a_buffer` into `b_buffer`, t
 
 ## 6.2.5. Accessing Device Code On Host Device 
 
-**Lines 134 - 139:** If a buffer was constructed from an existing host memory, there are two possibilities:
+In Previous sections, we have already learnt that a buffer's object data cannot be directly accessed. An accessor object is required.
 
-1. The original memory may contain the updated value.
+**Lines 134 - 139:** Now, you are about to find out something interesting - if a buffer was constructed from an existing host memory, there are two possibilities:
 
-2. The original memory may not contain the updated value.
+1. The original memory may contain the updated data.
+(The original memory is the host memory. For our program, the original memories are sender array, b, and receiver array, b).
 
-The implication of this for our program is that the result can be obtained from host pointer data - receiver array, b. 
+2. The original memory may not contain the updated data.
+
+The implication of this for our program is that after we have created a host accessor object to access data stored in buffer, `b_buffer`, the final result can be obtained from the host pointer data - receiver array, b. 
 
 ```c++
+     sycl::host_accessor B(b_buffer, sycl::read_only);
+
      //print receiver array on host
      for(int i = 0; i < N; i++)
      {
@@ -216,8 +221,9 @@ The implication of this for our program is that the result can be obtained from 
      }
      std::cout << '\n';
 ```
+**You can edit the program and see if you get the correct result with the host pointer data - receiver array, b (I obtained the right output).**
 
-However, for safety, we should access the updated value with a `host_accessor` object and then print the result on the host device. Again, there is no need for using a synchronization method, we can safely rely on the implicit synchronization advantage offered by the `buffer-accessor programming style`.
+However, for safety, we should access the updated data with the `host_accessor` object and then print the result on the host device. Again, there is no need for using a synchronization method, we can safely rely on the implicit synchronization advantage offered by the `buffer-accessor programming style`.
 
 ```c++
 
@@ -233,7 +239,7 @@ However, for safety, we should access the updated value with a `host_accessor` o
 
 ## 6.2.6. Freeing Allocated Memory 
 
-**Lines 142 - 143** frees memory allocated to the host pointer data - sender array, a, and receiver array, b.
+**Lines 142 - 143** frees memory allocated to the host pointer data - sender array, a, and receiver array, b. Since, the program uses `malloc` for allocating memory dynamically, the `free` function associated with `malloc` is used to free the memory region / space of sender array, a, and receiver array, b
 
 ```c++
     // free allocated memory
