@@ -1,4 +1,4 @@
-# 4.0. Basic structure of a DPC++ program
+# 4.0. Basic structure of a DPC++ program - Part 1
 
 DPC++ addresses problems that can be expressed as a data parallel computation. So, when we study how to use DPC++, we are studying how to efficiently solve a data-parallel problem with DPC++ programming.
 
