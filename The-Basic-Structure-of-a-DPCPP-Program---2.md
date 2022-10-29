@@ -1,4 +1,4 @@
-5.0 Basic Structure of a DPC++ Program - Part 2
+# 5.0 Basic Structure of a DPC++ Program - Part 2
 
 Here we continue with the basic structure of a DPC++ Program.
 
