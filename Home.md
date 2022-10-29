@@ -17,7 +17,7 @@ Basic - Intermediate understanding of C/C++.
 
 # 1.2. Task
 
-To print out *Hello World!* using a 1D-array copy with the assignment operator, =.
+To print out *Hello World!* using a 1D-array copy.
 
 Printing out Hello World! with a programming model as DPC++ might seem pretty basic. This may make some of the concepts shown here seem too much.
 However, keep in mind that these concepts are designed to be used for computational and data intensive as well as more complex programs, and will be of much use in such a context. 
