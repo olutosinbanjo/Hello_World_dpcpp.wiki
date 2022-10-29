@@ -1,4 +1,4 @@
-# 6.0. src/hello_world_usm2.cpp
+# 8.0. src/hello_world_usm2.cpp
 
 **NOTE:** To read this page, it is advisable to have another window linking the source codes opened. You can find the source code [here](https://github.com/olutosinbanjo/Hello_World_dpcpp/blob/727a4c955257ef5a988aec3bd58fb08524ea5299/src/hello_world_usm2.cpp).
 
@@ -9,7 +9,7 @@ The program features three dynamically allocated arrays, a, b and c, the sender 
 
 On a selected device, the data of the sender array, a, is copied into the receiver array, b, using the assignment operator, =. Finally, the data of the receiver array, b is copied into the copy array, c, using a memory copy operation, and data of array c is printed on the host device. 
 
-# 6.1. Preprocessor directives
+# 8.1. Preprocessor Directives
 
 * THE SYCL HEADER FILE
 
@@ -20,11 +20,11 @@ On a selected device, the data of the sender array, a, is copied into the receiv
 
 **Line 29 :**  Contains the inclusion of the SYCL header file which controls every SYCL constructs in the program. One, might wonder why I do not explicitly include the standard c++ library (iostream) for input and output (since the value of the receiver array will be outputted). This is because, the `CL/sycl.hpp` header includes other c++ header files (remember dpc++ is based on c++); so, by including it, we get all of the additional c++ header files it includes.
 
-# 6.2. The main function
+# 8.2. The main Function
 
 **Lines 32 - 144 :**  Is a collection of statements that make up the main function.
 
-## 6.2.1. Error Handling
+## 8.2.1. Error Handling
 
 **Lines 33 - 141 :** This is the try{}catch{} block for catching both synchronous and asynchronous errors. The synchronous error handler is given from lines 33 - 141, it catches host program related errors, while the asynchronous error handler is a user-defined object and is given from lines 39 - 48, and it catches device related errors. 
 
@@ -56,7 +56,7 @@ try{
 	        }; 
 ```
 
-## 6.2.2. Device Selection and Information 
+## 8.2.2. Device Selection and Information 
 
 **Lines 51 - 52:** Two queues are created to select the host and gpu devices respectively. The line 51 selects the host device whereas line 52 selects the gpu device using the queue mechanism. Notice also the inclusion of the asynchronous error handler object. 
 
@@ -77,7 +77,7 @@ try{
                     << '\n' << std::endl;
 ```
 
-## 6.2.3. Setting Up Host Storage 
+## 8.2.3. Setting Up Host Storage 
 
 Recall: The host code is the driver code for the device code.
 
@@ -145,7 +145,7 @@ However, for memory allocated on the device using `malloc_device`, memory is all
                 }
 ```
 
-## 6.2.4. Device Code Computation 
+## 8.2.4. Device Code Computation 
 
 **Lines 112 - 120:** This part of the program is where the code execution control is transferred to the device. Let's break things down - 
 ```c++
@@ -161,7 +161,7 @@ However, for memory allocated on the device using `malloc_device`, memory is all
                 }
 ``` 
 
-* Data size - The `sycl::range<>` in **line 112** is used to define the size of work to be done in the kernel code. The style in which it is used to encapsulate the device code is not a compulsory style; the device code can otherwise be written as - 
+* DATA SIZE - The `sycl::range<>` in **line 112** is used to define the size of work to be done in the kernel code. The style in which it is used to encapsulate the device code is not a compulsory style; the device code can otherwise be written as - 
 ```c++
  queue_device.submit([&] (sycl::handler &h) {
          h.parallel_for(N, [=](sycl::id<1> idx) {
@@ -194,7 +194,7 @@ and even :
 
 Depending on the programming style preferred.
 
-* Creating a command group handler - **Line 114:**  A command group is useful for encapsulating all actions (kernel launches, data dependencies, explicit memory operations: update_host, fill, copy) to be performed by the device. A command group is useful for preventing data race conditions as it helps it helps the device know the correct order of code execution. 
+* CREATING A COMMAND GROUP HANDLER - **Line 114:**  A command group is useful for encapsulating all actions (kernel launches, data dependencies, explicit memory operations: update_host, fill, copy) to be performed by the device. A command group is useful for preventing data race conditions as it helps it helps the device know the correct order of code execution. 
 
 The command group in this code, has exactly one, 1, action in it - a kernel launch, given in line 115.
 
@@ -202,21 +202,21 @@ The command group in this code, has exactly one, 1, action in it - a kernel laun
      queue_device.submit([&] (sycl::handler &h) 
 ```
 
-* DPC++ Device Code - The device code starts just after the command group handler creation, line 114 and ends at line 118.  A coarse-grain synchronization method `.wait()` in line 119, is used to ensure actions in the device code are completed. The device code in this program has only one, 1, action - the kernel launch in line 115 which contains the kernel code in lines 116 - 117.
+* DPC++ DEVICE CODE - The device code starts just after the command group handler creation, line 114 and ends at line 118.  A coarse-grain synchronization method `.wait()` in line 119, is used to ensure actions in the device code are completed. The device code in this program has only one, 1, action - the kernel launch in line 115 which contains the kernel code in lines 116 - 117.
 
-* DPC++ Kernel - **Line 115** is the start of a DPC++ kernel (the kernel launch); the kernel is expressed as a `Basic data-parallel kernel` and represented as a `Lambda Expression`. The method used in distribution of work (data) is the `parallel-for` method. 
+* DPC++ KERNEL - **Line 115** is the start of a DPC++ kernel (the kernel launch); the kernel is expressed as a `Basic data-parallel kernel` and represented as a `Lambda Expression`. The method used in distribution of work (data) is the `parallel-for` method. 
 
 ```c++
   h.parallel_for(size, [=](sycl::id<1> idx) {
 ```
 
-* Kernel Code - **Lines 116 - 118** represents the kernel code (device code). This code does a simple computation - Copy the content of the sender array, a, to the receiving array, b.
+* KERNEL CODE - **Lines 116 - 118** represents the kernel code (device code). This code does a simple computation - Copy the content of the sender array, a, to the receiving array, b.
 ```c++
  int i = idx[0];
  b[i] = a[i];
 ```
 
-## 6.2.5. Accessing Device Data On Host Device 
+## 8.2.5. Accessing Device Data On Host Device 
 
 **Lines 124 - 131:** The memory allocated for the receiving array, b, is done with `malloc_device`; this type of memory is only accessible by the device. Therefore, data stored in the receiving array, b, should be copied to a host memory by using the explicit memory operation - `memcpy` and appropriately synchronized. Only after the `memcpy` and a synchronization method can data be made available on the host device. 
 
@@ -229,7 +229,7 @@ The command group in this code, has exactly one, 1, action in it - a kernel laun
     }
 ```
 
-## 6.2.6. Freeing Allocated Memory 
+## 8.2.6. Freeing Allocated Memory 
 
 **Lines 134 - 136** frees memory allocated to the sender array, a, receiver array, b and copy array, c.
 
@@ -240,7 +240,7 @@ The command group in this code, has exactly one, 1, action in it - a kernel laun
     sycl::free(b, queue_host);
 ```
 
-# 6.3. Expected Result
+# 8.3. Expected Result
 
 ```
 HOST DEVICE = Intel(R) Xeon(R) E-2146G CPU @ 3.50GHz
