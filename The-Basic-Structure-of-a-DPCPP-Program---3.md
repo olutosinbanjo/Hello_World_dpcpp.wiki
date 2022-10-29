@@ -1,4 +1,8 @@
-## 4.8. Error handling
+# 6.0 Basic Structure of a DPC++ Program - Part 3
+
+This is the last part of the study of the basic structure of a DPC++ program.
+
+## 6.1. Error Handling
 
 In DPC++ two kinds of exceptions otherwise referred to as errors can be handled - 
 
@@ -93,7 +97,7 @@ int main()
 }
 
 ```
-## 4.9. Compiling and executing a DPC++ program
+## 4.9. Compiling and Executing a DPC++ Program
 
 A DPC++ source file is a C++ source file. It is saved with a c++ extension - *.cpp, *.cc . 
 
