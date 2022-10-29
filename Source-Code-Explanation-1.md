@@ -145,7 +145,7 @@ Recall: The host code is the driver code for the device code.
                 }
 ``` 
 
-* Data size - The `sycl::range<>` in **line 100** is used to define the size of work to be done in the kernel code. The style in which it is used to encapsulate the device code is not a compulsory style; the device code can otherwise be written as - 
+* DATA SIZE - The `sycl::range<>` in **line 100** is used to define the size of work to be done in the kernel code. The style in which it is used to encapsulate the device code is not a compulsory style; the device code can otherwise be written as - 
 
 ```c++
  queue_device.submit([&] (sycl::handler &h) {
@@ -179,7 +179,7 @@ and even :
 
 Depending on the programming style preferred.
 
-* Creating a command group handler - **Line 102:** For encapsulating all actions (kernel lauches, data dependencies, explicit memory operations: update_host, fill, copy) to be performed by the device. A command group is useful for preventing data race conditions as it helps the device know the correct order of code execution.
+* CREATING A COMMAND GROUP HANDLER - **Line 102:** For encapsulating all actions (kernel lauches, data dependencies, explicit memory operations: update_host, fill, copy) to be performed by the device. A command group is useful for preventing data race conditions as it helps the device know the correct order of code execution.
 
 The command group in this code, has exactly one, 1, action in it - a kernel launch, given in line 103.
  
@@ -187,14 +187,14 @@ The command group in this code, has exactly one, 1, action in it - a kernel laun
      queue_device.submit([&] (sycl::handler &h) 
 ```
 
-* DPC++ Device Code - The device code starts just after the command group handler creation, line 103 and ends at line 106. A coarse-grain synchronization method `.wait()` is used to ensure actions in the device code are completed. The device code in this program has only one, 1, action - the kernel launch in line 103 which contains the kernel code in lines 104 - 105.
+* DPC++ DEVICE CODE - The device code starts just after the command group handler creation, line 103 and ends at line 106. A coarse-grain synchronization method `.wait()` is used to ensure actions in the device code are completed. The device code in this program has only one, 1, action - the kernel launch in line 103 which contains the kernel code in lines 104 - 105.
 
-* DPC++ Kernel - **Line 103** is the start of a DPC++ kernel (the kernel launch); the kernel is expressed as a `Basic data-parallel kernel` and represented as a `Lambda Expression`. The method used in distribution of work (data) is the `parallel-for` method. 
+* DPC++ KERNEL - **Line 103** is the start of a DPC++ kernel (the kernel launch); the kernel is expressed as a `Basic data-parallel kernel` and represented as a `Lambda Expression`. The method used in distribution of work (data) is the `parallel-for` method. 
 ```c++
   h.parallel_for(size, [=](sycl::id<1> idx) {
 ```
 
-* Kernel Code - **Lines 104 - 105** represent the kernel code (device code). This code does a simple computation - Copy the content of the sender array, a, to the receiving array, b.
+* KERNEL CODE - **Lines 104 - 105** represent the kernel code (device code). This code does a simple computation - Copy the content of the sender array, a, to the receiving array, b.
 ```c++
  int i = idx[0];
  b[i] = a[i];
