@@ -97,7 +97,7 @@ int main()
 }
 
 ```
-## 4.9. Compiling and Executing a DPC++ Program
+## 6.2. Compiling and Executing a DPC++ Program
 
 A DPC++ source file is a C++ source file. It is saved with a c++ extension - *.cpp, *.cc . 
 
