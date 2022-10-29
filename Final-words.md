@@ -3,8 +3,8 @@ As earlier mentioned, the intention of this series is to show and learn the conc
 The examples used are based on - 
 * Array send and receive
 * Array send, receive and copy; 
-* Array ...
-* Array ...
+* Array send and receive
+* Array send and receive
 
 These examples have been demonstrated with four, 4 source codes using both the unified memory shared approach as well as the buffer approach of memory and data management peculiar to DPC++. They have been thoroughly explained, so that it is easy to understand and so that the explanation steps shown can be used to write other DPC++ programs.
 
