@@ -1,4 +1,4 @@
-# 4.0. Basic structure of a DPC++ program - Part 1
+# 4.0. Basic Structure of a DPC++ Program - Part 1
 
 DPC++ addresses problems that can be expressed as a data parallel computation. So, when we study how to use DPC++, we are studying how to efficiently solve a data-parallel problem with DPC++ programming.
 
@@ -6,7 +6,7 @@ DPC++ is especially adapted for heterogeneous computing systems - a suite of pro
 
 In this section, we look at the basic structure of a DPC++ program.
  
-## 4.1. Header File and namespace
+## 4.1. Header File and Namespace
 
 As of now, the feature specifications in DPC++ are based on SYCL* 2020 and SYCL *1.2.1. In a DPC++ program, the header file is `<CL/sycl.hpp>`, which must be included at the beginning of any DPC++ source file to include all SYCL constructs in the file. <!--It contains the functions, data type and macros used in DPC++. -->
 
@@ -28,7 +28,7 @@ In the example of a heterogeneous system having CPU-GPU architectures, the CPU i
 
 Thus far, in heterogeneous systems, the host is always the CPU, and devices are co-processors (such as - GPU, FPGA, DSP, ASIC, AI chip e.t.c) which need the host in order to do work (computation). In a heterogeneous code, the host offloads (or - transfers, submits) specific code to the device, hence, the host code is the driver code of the device code.
 
-## 4.3. Offloading Code to A Device 
+## 4.3. Offloading Code to a Device 
 
 Offloading refers to the host transferring / submitting work to a device. Work here refers to actions that have been requested by the host program to be done on a device. Actions submitted to a device is termed *device code*; a device code can include different tasks : 1. A kernel code (computational work on device) 2. Data transfer task (such as a memory copy) 3. Other memory operations for more control in a program (such as - data access specifications, memory fill) 4. Some SYCL function queries.
 
