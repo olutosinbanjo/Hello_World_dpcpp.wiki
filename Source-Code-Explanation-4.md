@@ -1,4 +1,4 @@
-# 8.0. src/hello_world_buffer2.cpp
+# 10.0. src/hello_world_buffer2.cpp
 
 **NOTE:** To read this page, it is advisable to have another window linking the source codes opened. You can find the source code [here](https://github.com/olutosinbanjo/Hello_World_dpcpp/blob/727a4c955257ef5a988aec3bd58fb08524ea5299/src/hello_world_buffer2.cpp).
 
@@ -10,7 +10,7 @@ It illustrates homogenous programming and makes use of the Buffer style for data
 
 In this program, on the host device buffer objects are created from std::vector data, vector a and vector b - the sender array and receiver array, respectively. Then on a selected device, data of the sender buffer object as well as the receiver buffer object is accessed with accessor objects. Furthermore, data in the sender accessor object is then copied into the receiver accessor object using the assignment operator, =. Finally, data of the receiver accessor object, is accessed via a host accessor and then printed on the host device.
 
-# 8.1. Preprocessor directives
+# 10.1. Preprocessor Directives
 
 * THE SYCL HEADER FILE
 
@@ -21,11 +21,11 @@ In this program, on the host device buffer objects are created from std::vector 
 
 **Line 30 :**  Contains the inclusion of the SYCL header file which controls every SYCL constructs in the program. One, might wonder why I do not explicitly include the standard c++ library for input and output (since the value of the receiver array will be outputted). This is because, the `CL/sycl.hpp` header includes other c++ header files (remember dpc++ is based on c++); so, by including it, we get all of the additional c++ header files it includes.
 
-# 8.2. The main function
+# 10.2. The main Function
 
 **Lines 33 - 125 :**  Is a collection of statements that make up the main function.
 
-## 8.2.1. Error Handling
+## 10.2.1. Error Handling
 
 **Lines 34 - 123 :** This is the try{}catch{} block for catching both synchronous and asynchronous errors. The synchronous error handler is given from lines 34 - 123, it catches host program related errors, while the asynchronous error handler is a user-defined object and is given from lines 40 - 49, and it catches device related errors. 
 
@@ -57,7 +57,7 @@ try{
 	        }; 
 ```
 
-## 8.2.2. Device Selection and Information 
+## 10.2.2. Device Selection and Information 
 
 **Line 52:** A queue is created to select the gpu device. Notice also the inclusion of the asynchronous error handler object. 
 
@@ -74,7 +74,7 @@ try{
                     << '\n' << std::endl;
 ```
 
-## 8.2.3. Setting Up Host Storage 
+## 10.2.3. Setting Up Host Storage 
 
 Recall: The host code is the driver code for the device code.
 
@@ -114,7 +114,7 @@ Recall: The host code is the driver code for the device code.
 		}
 ```
 
-## 8.2.4. Device Code Computation 
+## 10.2.4. Device Code Computation 
 
 **Lines 87 - 88:** 1-dimensional buffers for data objects that needs to be used on the device are created from the vector data, a and b given in lines 61 and 62. The vector data, a.data() and b.data() are passed to the buffer constructors and `sycl::range` is used to specify the size of the buffers, a_buffer and b_buffer.
 
@@ -141,10 +141,9 @@ The `Pass and Inherit Style` as well as `Pass and Affirm Style` for constructing
                 }
 ``` 
 
-* Data size - The `sycl::range<>` in **line 91** is used to define the size of work to be done in the kernel code. The style in which it is used to encapsulate the device code is not a compulsory style; the device code can otherwise be written as given in previous code explanations. 
+* DATA SIZE - The `sycl::range<>` in **line 91** is used to define the size of work to be done in the kernel code. The style in which it is used to encapsulate the device code is not a compulsory style; the device code can otherwise be written as given in previous code explanations. 
 
-
-* Creating a command group handler - **Line 93:** A command group is useful for encapsulating all actions (kernel launches, data dependencies, explicit memory operations: update_host, fill, copy) to be performed by the device. A command group is useful for preventing data race conditions as it helps it helps the device know the correct order of code execution. 
+* CREATING A COMMAND GROUP HANDLER - **Line 93:** A command group is useful for encapsulating all actions (kernel launches, data dependencies, explicit memory operations: update_host, fill, copy) to be performed by the device. A command group is useful for preventing data race conditions as it helps it helps the device know the correct order of code execution. 
 
 The command group in this code, has exactly one, 3, actions in it - accessor creation for `a_buffer` data object, accessor creation for `b_buffer` data object and a kernel launch, given in lines 96, 97 and 101.
 
@@ -152,9 +151,9 @@ The command group in this code, has exactly one, 3, actions in it - accessor cre
      queue_device.submit([&] (sycl::handler &h)    
 ```
 
-* DPC++ Device Code - The device code starts just after the command group handler creation, line 94 and ends at line 104. As mentioned earlier, a buffer-accessor style programming handles synchronization automatically, therefore, I do not explicitly use a synchronization method to ensure actions in the device code are completed. The device code in this program has only one, 3, actions - 2 buffer accessor creations in **lines 96 and 97** and the kernel launch in line 101 which contains the kernel code in **lines 102 - 103**.
+* DPC++ DEVICE CODE - The device code starts just after the command group handler creation, line 94 and ends at line 104. As mentioned earlier, a buffer-accessor style programming handles synchronization automatically, therefore, I do not explicitly use a synchronization method to ensure actions in the device code are completed. The device code in this program has only one, 3, actions - 2 buffer accessor creations in **lines 96 and 97** and the kernel launch in line 101 which contains the kernel code in **lines 102 - 103**.
 
-* Creating buffer accessors - lines 96 - 97. Data stored in a buffer object cannot be accessed directly as in the case of unified memory approach. When working with buffers, we must create accessor objects that will allow us safely access data stored in a buffer. 
+* CREATING BUFFER ACCESSORS - lines 96 - 97. Data stored in a buffer object cannot be accessed directly as in the case of unified memory approach. When working with buffers, we must create accessor objects that will allow us safely access data stored in a buffer. 
 
 Accessors specify that a kernel will read or write to a buffer. The implication of this is that data must also be available on the device, if it is not, the runtime must move it there before the kernel is executed. In this program, 1D-arrays a and b, have been respectively allocated with `std::vector`, so the runtime does not need to perform any extra data movement. However, the creation of the host data accessor (in line 110) requires the runtime to schedule a movement of buffer `b_buffer` back to the host before the accessor, `b_accessor` is available for use.
 
@@ -175,13 +174,13 @@ In this, program, since we are copying the data of `a_buffer` into `b_buffer`, t
   h.parallel_for(size, [=](sycl::id<1> idx) {
 ```
 
-* DPC++ Kernel Code - **Lines 102 - 103** represents the kernel code (device code). This code does a simple computation - Copy the content of the sender accessor, a_accessor, to the receiving accessor, b_accessor, using the assignment operator.
+* DPC++ KERNEL CODE - **Lines 102 - 103** represents the kernel code (device code). This code does a simple computation - Copy the content of the sender accessor, a_accessor, to the receiving accessor, b_accessor, using the assignment operator.
 ```c++
  int i = idx[0];
  b_accessor[i] = a_accessor[i];
 ```
 
-## 8.2.5. Accessing Device Data On Host Device 
+## 10.2.5. Accessing Device Data On Host Device 
 
 In Previous sections, we have already learnt that a buffer's object data cannot be directly accessed. An accessor object is required.
 
@@ -220,7 +219,7 @@ However, for safety, we should access the updated data with the `host_accessor` 
      std::cout << '\n';
 ```
 
-# 8.3. Expected Result
+# 10.3. Expected Result
 
 ```
 DEVICE = Intel(R) UHD Graphics P630 [0x3e96]
