@@ -1,4 +1,4 @@
-# 5.0. src/hello_world_usm.cpp
+# 7.0. src/hello_world_usm.cpp
 
 **NOTE:** To read this page, it is advisable to have another window linking the source codes opened. 
 You can find the source code [here](https://github.com/olutosinbanjo/Hello_World_dpcpp/blob/727a4c955257ef5a988aec3bd58fb08524ea5299/src/hello_world_usm.cpp).
@@ -10,7 +10,7 @@ On a selected device, the data of the sender array is copied into the receiver a
 Finally, the data of the receiver array is printed on the host device. 
 
 
-# 5.1. Preprocessor directives
+# 7.1. Preprocessor Directives
 
 * THE SYCL HEADER FILE
 
@@ -21,11 +21,11 @@ Finally, the data of the receiver array is printed on the host device.
 
 **Line 30 :**  Contains the inclusion of the SYCL header file which controls every SYCL constructs in the program. One, might wonder why I do not explicitly include the standard c++ library (iostream) for input and output (since the value of the receiver array will be outputted). This is because, the `CL/sycl.hpp` header includes other c++ header files (remember dpc++ is based on c++); so, by including it, we get all of the additional c++ header files it includes.
 
-# 5.2. The main function
+# 7.2. The main Function
 
 **Lines 33 - 128 :** Is a collection of statements that make up the main function.
 
-## 5.2.1. Error Handling
+## 7.2.1. Error Handling
 
 **Lines 34 - 126 :** This is the try{}catch{} block for catching both synchronous and asynchronous errors. The synchronous error handler is given from lines 34 - 126, it catches host program related errors, while the asynchronous error handler is a user-defined object and is given from lines 40 - 49, and it catches device related errors. 
 
@@ -57,7 +57,7 @@ try{
 	        }; 
 ```
 
-## 5.2.2. Device Selection and Information 
+## 7.2.2. Device Selection and Information 
 
 **Line 52:** This line selects a gpu device using the queue mechanism (A queue is created to select the gpu device on which the copy will be performed on). Notice also the inclusion of the asynchronous error handler object. 
 
@@ -74,7 +74,7 @@ try{
           << '\n' << std::endl;
 ```
 
-## 5.2.3. Setting Up Host Storage 
+## 7.2.3. Setting Up Host Storage 
 
 Recall: The host code is the driver code for the device code.
 
@@ -129,7 +129,7 @@ Recall: The host code is the driver code for the device code.
                 }
 ```
 
-## 5.2.4. Device Code Computation 
+## 7.2.4. Device Code Computation 
 
 **Lines 100 - 108:** This part of the program is where the code execution control is transferred to the device. Let's break things down - 
 ```c++
@@ -200,7 +200,7 @@ The command group in this code, has exactly one, 1, action in it - a kernel laun
  b[i] = a[i];
 ```
 
-## 5.2.5. Accessing Device Data On Host Device 
+## 7.2.5. Accessing Device Data On Host Device 
 
 The memory allocated for the receiving array is done with `malloc_shared`; this type of memory is shared and accessible by the device and host. Therefore, data stored in the receiving array can be accessed directly from the host as shown in **lines 112 - 115**
 
@@ -211,7 +211,7 @@ The memory allocated for the receiving array is done with `malloc_shared`; this 
     }
 ```
 
-## 5.2.6. Freeing Allocated Memory 
+## 7.2.6. Freeing Allocated Memory 
 
 **Lines 118 - 120** frees memory allocated to both the sender array, a, and receiving array, b.
 
@@ -221,7 +221,7 @@ The memory allocated for the receiving array is done with `malloc_shared`; this 
     sycl::free(b, queue_device);
 ```
 
-# 5.3. Expected Result
+# 7.3. Expected Result
 
 ```
 DEVICE = Intel(R) UHD Graphics P630 [0x3e96]
