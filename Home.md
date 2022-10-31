@@ -78,7 +78,7 @@ Having signed up for a free devcloud account: please do the following:
          
          >> change directory to repository folder
           
-         login-node     $ cd Hello_World_dpcpp-main
+         login-node     $ cd Hello_World_dpcpp
           
          >> Request for a gpu computational node to access the Intel® Xeon® E-2176G CPU and its integrated graphics - Intel® UHD Graphics P630 [0x3e96]embedded P360 GPU
          
