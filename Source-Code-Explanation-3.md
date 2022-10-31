@@ -8,6 +8,8 @@ It illustrates homogeneous programming and makes use of the Buffer style for dat
 
 In this program, on the host device buffer objects are created from dynamically allocated arrays, host pointer a and host pointer b - the sender array and receiver array, respectively. Then on a selected device, data of the sender buffer object as well as the receiver buffer object is accessed with accessor objects. Furthermore, data in the sender accessor object is then copied into the receiver accessor object using the assignment operator, =. Finally, data of the receiver accessor object, is accessed via a host accessor and then printed on the host device. 
 
+*See also [hello_world_buffer.cc](https://github.com/olutosinbanjo/Hello_World_dpcpp/blob/eaa135282096bbd99499f1ff82b65666d787055b/src/hello_world_buffer.cc), for instance of buffer objects created from statically allocated arrays.*
+
 # 9.1. Preprocessor Directives
 
 * THE SYCL HEADER FILE
