@@ -82,7 +82,7 @@ DEVICE = Intel(R) UHD Graphics P630 [0x3e96]
 
 This is a vector addition program with DPC++
 
-The result is, c = [ 7 9 11 13 15 ]
+The result is, c = [ 6 14 24 36 50 ]
 ```
 
 # In case you get stuck, Don't worry 🤓
