@@ -1,6 +1,6 @@
 # Exercises
 
-These exercises should be done with the E-2176G processor available on the Intel DevCloud.
+These exercises should be done with the E-2176G processor available on the Intel DevCloud (You can also try it on the gen9 and gen11 processors).
 
 ## 1. Vector Add 
 
@@ -89,12 +89,14 @@ The result is, c = [ 6 14 24 36 50 ]
 
 In case you get stuck at a point during these exercises, check the exercise folder of this repository for the source codes corresponding to each instance - 
 
-1. vector_add_instance1.cpp
+1. [vector_add_instance1.cpp](https://github.com/olutosinbanjo/Hello_World_dpcpp/blob/b69e2465a9978be95085de3d3bfdbdb1721b68fc/exercises/vector_add_instance1.cpp)
 
-2. vector_add_instance2.cpp
+2. [vector_add_instance2.cpp](https://github.com/olutosinbanjo/Hello_World_dpcpp/blob/b69e2465a9978be95085de3d3bfdbdb1721b68fc/exercises/vector_add_instance2.cpp)
 
-3. vector_add_instance3.cpp
+3. [vector_add_instance3.cpp](https://github.com/olutosinbanjo/Hello_World_dpcpp/blob/b69e2465a9978be95085de3d3bfdbdb1721b68fc/exercises/vector_add_instance3.cpp)
 
-4. vector_multiply_malloc.cpp (buffer created from pointer data)
+4. [vector_multiply1.cpp](https://github.com/olutosinbanjo/Hello_World_dpcpp/blob/b69e2465a9978be95085de3d3bfdbdb1721b68fc/exercises/vector_multiply1.cpp)
 
-5. vector_multiply_vector.cpp (buffer created from vector)
+5. [vector_multiply2.cpp](https://github.com/olutosinbanjo/Hello_World_dpcpp/blob/b69e2465a9978be95085de3d3bfdbdb1721b68fc/exercises/vector_multiply2.cpp)
+
+6. [vector_multiply3.cpp](https://github.com/olutosinbanjo/Hello_World_dpcpp/blob/b69e2465a9978be95085de3d3bfdbdb1721b68fc/exercises/vector_multiply3.cpp)
