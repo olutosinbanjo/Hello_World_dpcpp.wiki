@@ -12,9 +12,9 @@ Print the result of vector C on the host device.
 
 The printed statement should read : 
 
-This is vector addition program with DPC++, A + B = C 
+This is a vector addition program with DPC++
 
-The result is C = [ 7, 9, 11, 13, 15]
+The result is c = [  7, 9, 11, 13, 15 ]
 
 * **Memory Allocation Rules:**
 
@@ -37,9 +37,9 @@ Print the result of vector C on the host device.
 
 The printed statement should read : 
 
-This is vector multiplication program with DPC++, A * B = C 
+This is a vector multiplication program with DPC++
 
-The result is C = [ 6, 14, 24, 36, 50]
+The result is C = [ 6, 14, 24, 36, 50 ]
 
 * **Data Access Modes**:
 
