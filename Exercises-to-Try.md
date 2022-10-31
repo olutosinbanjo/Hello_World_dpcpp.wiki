@@ -14,7 +14,7 @@ The printed statement should read :
 
 This is a vector addition program with DPC++
 
-The result is c = [  7, 9, 11, 13, 15 ]
+The result is c, = [  7, 9, 11, 13, 15 ]
 
 * **Memory Allocation Rules:**
 
@@ -39,7 +39,7 @@ The printed statement should read :
 
 This is a vector multiplication program with DPC++
 
-The result is C = [ 6, 14, 24, 36, 50 ]
+The result is c, = [ 6, 14, 24, 36, 50 ]
 
 * **Data Access Modes**:
 
