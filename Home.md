@@ -6,7 +6,7 @@ Hello!
 
 The aim of this material is to explore the basic concepts of DPC++ with the most simple example!
 
-DPC++ is based on C++, however, this material can be studied by anyone who is familiar with C/C++ and is interested in getting started with heterogeneous application development. (If you are familiar with only C, get ready to look up some C++ concepts, also after this study this material, get ready to study C++ to program in DPC++).
+DPC++ is based on C++, however, this material can be studied by anyone who is familiar with C/C++ and is interested in getting started with heterogeneous application development. (If you are familiar with only C, get ready to look up some C++ concepts, also after this study material, get ready to study C++ to program in DPC++).
 
 😃 Happy Learning! 😃
 
